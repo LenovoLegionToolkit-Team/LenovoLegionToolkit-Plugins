@@ -1,0 +1,576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AcousticOffsetAddRpm" xml:space="preserve">
+    <value>音響オフセット値</value>
+  </data>
+  <data name="AcousticOffsetAddRpmDesc" xml:space="preserve">
+    <value>共鳴音を抑えるために副ファンへ加算する目標 RPM オフセットです。</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpm" xml:space="preserve">
+    <value>音響オフセット差分</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpmDesc" xml:space="preserve">
+    <value>音響オフセットが作動するファン間の目標 RPM 差の上限です。</value>
+  </data>
+  <data name="AcousticTuning" xml:space="preserve">
+    <value>音響オフセット</value>
+  </data>
+  <data name="AddNodeTooltip" xml:space="preserve">
+    <value>新しいノードを追加</value>
+  </data>
+  <data name="Advanced" xml:space="preserve">
+    <value>詳細</value>
+  </data>
+  <data name="AlwaysWriteRpm" xml:space="preserve">
+    <value>常に RPM を書き込む</value>
+  </data>
+  <data name="AlwaysWriteRpmDesc" xml:space="preserve">
+    <value>速度変化の有無にかかわらず、毎計算サイクルで目標 RPM を EC へ強制書き込みします。</value>
+  </data>
+  <data name="WriteRpmInHundreds" xml:space="preserve">
+    <value>100 RPM 単位で書き込む</value>
+  </data>
+  <data name="WriteRpmInHundredsDesc" xml:space="preserve">
+    <value>100 単位の値を期待して生の RPM だと最大値に固定されるファームウェア向けに 100 RPM 単位で書き込みます。</value>
+  </data>
+  <data name="ApplyToAllModes" xml:space="preserve">
+    <value>すべての電源モードに適用</value>
+  </data>
+  <data name="ApplyToAllModesDesc" xml:space="preserve">
+    <value>すべての電源モードでカスタムファン制御を有効にします。</value>
+  </data>
+  <data name="CalcInterval" xml:space="preserve">
+    <value>RPM 計算間隔</value>
+  </data>
+  <data name="CalcIntervalDesc" xml:space="preserve">
+    <value>速度再計算間の最小遅延時間 (ms) です。</value>
+  </data>
+  <data name="CalcScheduling" xml:space="preserve">
+    <value>計算スケジュール</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="ClearCacheOnLeave" xml:space="preserve">
+    <value>カスタムモード終了時にキャッシュを消去</value>
+  </data>
+  <data name="ClearCacheOnLeaveDesc" xml:space="preserve">
+    <value>カスタムファン制御を無効にした際にキャッシュ済みの RPM と温度状態を消去します。</value>
+  </data>
+  <data name="CpuFan" xml:space="preserve">
+    <value>CPU ファン</value>
+  </data>
+  <data name="CriticalTemp" xml:space="preserve">
+    <value>限界温度</value>
+  </data>
+  <data name="FanRange" xml:space="preserve">
+    <value>ファン範囲</value>
+  </data>
+  <data name="MinimumSpeedPercent" xml:space="preserve">
+    <value>最低ファン速度</value>
+  </data>
+  <data name="SafetyFloorLegend" xml:space="preserve">
+    <value>温度安全下限</value>
+  </data>
+  <data name="MinimumSpeedPercentDesc" xml:space="preserve">
+    <value>カーブが指定できる最低ファン速度を最大 RPM に対する割合で設定します。</value>
+  </data>
+  <data name="MinimumSpeedPercentTooltip" xml:space="preserve">
+    <value>0 から 100 を受け付け、ハードウェアが独自の下限を強制しない限り 0 でファンを停止できます。</value>
+  </data>
+  <data name="WriteRpmInHundredsTooltip" xml:space="preserve">
+    <value>速度ステップが 100 RPM の機種では自動で有効になり、他の機種で有効にすると書き込みで最大速度になる場合を除きファンが停止します。</value>
+  </data>
+  <data name="FanRangeTooltip" xml:space="preserve">
+    <value>ハードウェアが報告するこのファンへ指令可能な最低および最高速度です。</value>
+  </data>
+  <data name="FanSpeedStepTooltip" xml:space="preserve">
+    <value>速度はこの RPM 刻みで変化します。</value>
+  </data>
+  <data name="FanSpeedStep" xml:space="preserve">
+    <value>速度ステップ</value>
+  </data>
+  <data name="CriticalTempDesc" xml:space="preserve">
+    <value>この温度しきい値 (°C) に達すると現在のカーブに関係なく最大ファン速度を強制します。</value>
+  </data>
+  <data name="CriticalTempSafety" xml:space="preserve">
+    <value>安全とオーバーライド</value>
+  </data>
+  <data name="CurrentSpeed" xml:space="preserve">
+    <value>現在の速度</value>
+  </data>
+  <data name="DebugMode" xml:space="preserve">
+    <value>デバッグモード</value>
+  </data>
+  <data name="DebugModeDesc" xml:space="preserve">
+    <value>有効にすると詳細な診断情報と動作ログを出力します。</value>
+  </data>
+  <data name="DeleteNode" xml:space="preserve">
+    <value>このノードを削除</value>
+  </data>
+  <data name="DerivativeLookaheadSeconds" xml:space="preserve">
+    <value>予測先読み時間</value>
+  </data>
+  <data name="DerivativeLookaheadSecondsDesc" xml:space="preserve">
+    <value>急上昇を検知した際に将来の温度を予測する時間幅 (秒) です。</value>
+  </data>
+  <data name="CustomFanPowerModeWarningDescription" xml:space="preserve">
+    <value>カスタムファンカーブは有効ですが、カスタムモードへ切り替えるか設定で「すべての電源モードに適用」を有効にするまで動作しません。</value>
+  </data>
+  <data name="DerivativeSpikeThreshold" xml:space="preserve">
+    <value>温度急変しきい値</value>
+  </data>
+  <data name="DerivativeSpikeThresholdDesc" xml:space="preserve">
+    <value>予測冷却を発動させるために必要な温度変化率しきい値 (°C/秒) です。</value>
+  </data>
+  <data name="EmaAlpha" xml:space="preserve">
+    <value>EMA 平滑化係数</value>
+  </data>
+  <data name="EmaAlphaDesc" xml:space="preserve">
+    <value>指数移動平均フィルターにおける新しい温度値の重みを制御し、値が小さいほど滑らかですが応答が遅くなります。</value>
+  </data>
+  <data name="EmaDesc" xml:space="preserve">
+    <value>指数移動平均 (EMA) フィルターを使用して温度読み取り値の変動を滑らかにします。</value>
+  </data>
+  <data name="EnableAcousticOffset" xml:space="preserve">
+    <value>音響オフセット</value>
+  </data>
+  <data name="EnableAcousticOffsetDesc" xml:space="preserve">
+    <value>ファンの目標速度が近すぎる場合に速度オフセットを加えてうなり音や共鳴を抑えます。</value>
+  </data>
+  <data name="EnableCurve" xml:space="preserve">
+    <value>カスタムファンカーブ</value>
+  </data>
+  <data name="EnableCurveDesc" xml:space="preserve">
+    <value>無効にすると BIOS の標準自動ファン制御に戻ります。</value>
+  </data>
+  <data name="EnableCustomFanCurve" xml:space="preserve">
+    <value>カスタムファンカーブ</value>
+  </data>
+  <data name="EnableEma" xml:space="preserve">
+    <value>温度平滑化</value>
+  </data>
+  <data name="EnableHysteresis" xml:space="preserve">
+    <value>ヒステリシス</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApply" xml:space="preserve">
+    <value>書き込み抑制を有効化</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>目標 RPM の変化が指定しきい値未満の場合に WMI 更新を抑制します。</value>
+  </data>
+  <data name="EnablePredictiveEngine" xml:space="preserve">
+    <value>予測エンジン</value>
+  </data>
+  <data name="EnableSmartAuto" xml:space="preserve">
+    <value>Smart Auto (実験的)</value>
+  </data>
+  <data name="EnableSpinUp" xml:space="preserve">
+    <value>スピンアップブースト</value>
+  </data>
+  <data name="EnableSpinUpDesc" xml:space="preserve">
+    <value>静止摩擦に打ち勝つため、低い目標へ落ち着く前にファンを一時的に高回転させます。</value>
+  </data>
+  <data name="EnableStepDownGlide" xml:space="preserve">
+    <value>段階的減速</value>
+  </data>
+  <data name="EnableThermalSafetyNet" xml:space="preserve">
+    <value>温度セーフティネット</value>
+  </data>
+  <data name="FanSpeed" xml:space="preserve">
+    <value>ファン速度</value>
+  </data>
+  <data name="ForceRefreshOnEnable" xml:space="preserve">
+    <value>有効化時に強制更新</value>
+  </data>
+  <data name="ForceRefreshOnEnableDesc" xml:space="preserve">
+    <value>カスタムカーブ有効化時にハードウェア冷却状態を即座に同期します。</value>
+  </data>
+  <data name="ForceRefreshOnSwitch" xml:space="preserve">
+    <value>モード切替時に強制更新</value>
+  </data>
+  <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
+    <value>電源モード切替後にカスタムファンカーブ目標を再適用します。</value>
+  </data>
+  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
+    <value>目標 0 時に強制書き込み</value>
+  </data>
+  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
+    <value>ファンを確実に停止させるため目標 RPM が 0 のときに EC への書き込みを強制します。</value>
+  </data>
+  <data name="FullSpeedActive" xml:space="preserve">
+    <value>最大速度中...</value>
+  </data>
+  <data name="FuzzyLogicEngine" xml:space="preserve">
+    <value>ファジー論理</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>全般</value>
+  </data>
+  <data name="GpuFan" xml:space="preserve">
+    <value>GPU ファン</value>
+  </data>
+  <data name="Hysteresis" xml:space="preserve">
+    <value>ヒステリシス</value>
+  </data>
+  <data name="HysteresisDeadzoneTemp" xml:space="preserve">
+    <value>ヒステリシス不感帯温度</value>
+  </data>
+  <data name="HysteresisDeadzoneTempDesc" xml:space="preserve">
+    <value>ノード付近での温度変動による回転数のふらつきを防ぐ温度バッファ (°C) です。</value>
+  </data>
+  <data name="HysteresisDesc" xml:space="preserve">
+    <value>温度変化が小さいときに目標速度を維持してファン動作を安定させます。</value>
+  </data>
+  <data name="IgnoreZeroTemp" xml:space="preserve">
+    <value>ゼロ温度を無視</value>
+  </data>
+  <data name="IgnoreZeroTempDesc" xml:space="preserve">
+    <value>温度センサーが一時的にゼロを返した際に速度計算をスキップします。</value>
+  </data>
+  <data name="LiveMonitor" xml:space="preserve">
+    <value>ライブモニター</value>
+  </data>
+  <data name="MaxSpeed" xml:space="preserve">
+    <value>最大速度</value>
+  </data>
+  <data name="MaxSpeedTooltip" xml:space="preserve">
+    <value>すべてのファンを最大速度で動作させます。</value>
+  </data>
+  <data name="MinimumRpmChangeToApply" xml:space="preserve">
+    <value>適用する最小 RPM 変化量</value>
+  </data>
+  <data name="MinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>WMI 呼び出し負荷を減らすため、目標 RPM 変化がこの値未満の場合は WMI 書き込みを抑制します。</value>
+  </data>
+  <data name="ModeSwitch" xml:space="preserve">
+    <value>モード切替</value>
+  </data>
+  <data name="ModeSwitchTitle" xml:space="preserve">
+    <value>モード切替時の動作</value>
+  </data>
+  <data name="PredictiveEngine" xml:space="preserve">
+    <value>予測エンジン</value>
+  </data>
+  <data name="PredictiveEngineDesc" xml:space="preserve">
+    <value>温度上昇率から急上昇を予測し、先回りしてファンを加速させます。</value>
+  </data>
+  <data name="ProbingHardware" xml:space="preserve">
+    <value>ハードウェアを検出中...</value>
+  </data>
+  <data name="RecoverCurve" xml:space="preserve">
+    <value>カスタムカーブを復元</value>
+  </data>
+  <data name="RefreshCount" xml:space="preserve">
+    <value>更新回数</value>
+  </data>
+  <data name="RefreshCountDesc" xml:space="preserve">
+    <value>電源モード切替後に実行する更新サイクル回数です。</value>
+  </data>
+  <data name="RefreshInterval" xml:space="preserve">
+    <value>更新間隔</value>
+  </data>
+  <data name="RefreshIntervalDesc" xml:space="preserve">
+    <value>複数回の更新サイクル間の遅延時間 (ms) です。</value>
+  </data>
+  <data name="ResetToDefaults" xml:space="preserve">
+    <value>既定値にリセット</value>
+  </data>
+  <data name="ResetToDefaultsDesc" xml:space="preserve">
+    <value>すべてのカスタムファンカーブ設定を元の初期値に戻します。</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTemp" xml:space="preserve">
+    <value>安全最低ファン割合</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTempDesc" xml:space="preserve">
+    <value>安全最高温度に達した際に保証される最低ファン速度の割合です。</value>
+  </data>
+  <data name="SafeMaxTemp" xml:space="preserve">
+    <value>安全最高温度</value>
+  </data>
+  <data name="SafeMaxTempDesc" xml:space="preserve">
+    <value>セーフティネットが最大安全ファン速度下限を適用する温度しきい値 (°C) です。</value>
+  </data>
+  <data name="SafeMinTemp" xml:space="preserve">
+    <value>安全最低温度</value>
+  </data>
+  <data name="SafeMinTempDesc" xml:space="preserve">
+    <value>セーフティネットの速度下限が上昇を開始する温度しきい値 (°C) です。</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="SaveHint" xml:space="preserve">
+    <value>「保存」をクリックすると変更が直ちに適用されます。</value>
+  </data>
+  <data name="SensorAndCalc" xml:space="preserve">
+    <value>センサーと計算</value>
+  </data>
+  <data name="SensorInterval" xml:space="preserve">
+    <value>センサーポーリング間隔</value>
+  </data>
+  <data name="SensorIntervalDesc" xml:space="preserve">
+    <value>温度センサーデータを取得する間隔 (ms) です。</value>
+  </data>
+  <data name="SensorPolling" xml:space="preserve">
+    <value>センサーポーリング</value>
+  </data>
+  <data name="SensorSource" xml:space="preserve">
+    <value>センサーソース</value>
+  </data>
+  <data name="SensorSourceAverageCpuGpu" xml:space="preserve">
+    <value>CPU / GPU の平均</value>
+  </data>
+  <data name="SensorSourceDefault" xml:space="preserve">
+    <value>システム既定 (自動)</value>
+  </data>
+  <data name="SensorSourceDesc" xml:space="preserve">
+    <value>このファンカーブが監視する温度センサーを選択します。</value>
+  </data>
+  <data name="SensorSourceMaxCpuGpu" xml:space="preserve">
+    <value>CPU / GPU の最大</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="SettingsTooltip" xml:space="preserve">
+    <value>設定パネルを開きます。</value>
+  </data>
+  <data name="SmartAutoDashboardSubtitle" xml:space="preserve">
+    <value>自律サーマルコントローラーがリアルタイムの温度と消費電力からファン速度を管理しているため、手動ファンカーブは無効化されています。</value>
+  </data>
+  <data name="SmartAutoDashboardTitle" xml:space="preserve">
+    <value>自律サーマル制御</value>
+  </data>
+  <data name="SmartAutoDecision" xml:space="preserve">
+    <value>判定:</value>
+  </data>
+  <data name="SmartAutoDescription" xml:space="preserve">
+    <value>手動カーブをバイパスし、リアルタイムの温度と消費電力からファジー論理でファン速度を自律管理します。</value>
+  </data>
+  <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
+    <value>ハードウェアは非対応です。</value>
+  </data>
+  <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
+    <value>無効 (カスタムモードまたは「すべての電源モードに適用」が必要です)。</value>
+  </data>
+  <data name="SmartAutoPowerLoad" xml:space="preserve">
+    <value>消費電力:</value>
+  </data>
+  <data name="SmartAutoTargetOutput" xml:space="preserve">
+    <value>ファン速度:</value>
+  </data>
+  <data name="SmartAutoThermalState" xml:space="preserve">
+    <value>温度状態:</value>
+  </data>
+  <data name="SpinUpBoost" xml:space="preserve">
+    <value>スピンアップブースト</value>
+  </data>
+  <data name="SpinUpDesc" xml:space="preserve">
+    <value>停止しているファンを目標速度へ落ち着く前に一時的に高い初期 RPM で回して静止摩擦を克服します。</value>
+  </data>
+  <data name="SpinUpDuration" xml:space="preserve">
+    <value>スピンアップ時間</value>
+  </data>
+  <data name="SpinUpDurationDesc" xml:space="preserve">
+    <value>スピンアップブースト段階の継続時間 (ms) です。</value>
+  </data>
+  <data name="SpinUpRpm" xml:space="preserve">
+    <value>スピンアップ RPM</value>
+  </data>
+  <data name="SpinUpRpmDesc" xml:space="preserve">
+    <value>スピンアップブースト段階中に適用される目標 RPM です。</value>
+  </data>
+  <data name="StepDownGlideDesc" xml:space="preserve">
+    <value>急激な騒音変化を防ぐため段階的なファン減速を有効にします。</value>
+  </data>
+  <data name="StepDownGliding" xml:space="preserve">
+    <value>段階的減速</value>
+  </data>
+  <data name="StepDownRate" xml:space="preserve">
+    <value>段階的減速レート</value>
+  </data>
+  <data name="StepDownRateDesc" xml:space="preserve">
+    <value>冷却時に 1 秒あたり許可される最大 RPM 低下量です。</value>
+  </data>
+  <data name="StepDownSpamDelta" xml:space="preserve">
+    <value>減速保護差分</value>
+  </data>
+  <data name="StepDownSpamDeltaDesc" xml:space="preserve">
+    <value>減速中に WMI を更新する前に必要な最小目標 RPM 変化量です。</value>
+  </data>
+  <data name="SyncFanLevel" xml:space="preserve">
+    <value>ファンレベルを同期</value>
+  </data>
+  <data name="SyncFanLevelDesc" xml:space="preserve">
+    <value>すべてのファンを計算された最も高い目標速度に同期します。</value>
+  </data>
+  <data name="SystemFan" xml:space="preserve">
+    <value>システムファン</value>
+  </data>
+  <data name="TargetSpeed" xml:space="preserve">
+    <value>目標速度</value>
+  </data>
+  <data name="Temperature" xml:space="preserve">
+    <value>温度</value>
+  </data>
+  <data name="ThermalSafetyNetDesc" xml:space="preserve">
+    <value>温度上昇に合わせてファン速度を上げ続け、安全な最低ファン割合を維持します。</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>チューニング</value>
+  </data>
+  <data name="UiAndMonitoring" xml:space="preserve">
+    <value>UI と監視</value>
+  </data>
+  <data name="UiDebounceDelay" xml:space="preserve">
+    <value>UI 保存デバウンス遅延</value>
+  </data>
+  <data name="UiDebounceDelayDesc" xml:space="preserve">
+    <value>カーブノード調整後に設定変更をディスクへ保存するまでの遅延時間 (ms) です。</value>
+  </data>
+  <data name="UiUpdateInterval" xml:space="preserve">
+    <value>UI 更新間隔</value>
+  </data>
+  <data name="UiUpdateIntervalDesc" xml:space="preserve">
+    <value>監視パネルの更新間隔 (ms) です。</value>
+  </data>
+  <data name="UseCachedSnapshot" xml:space="preserve">
+    <value>強制更新にキャッシュスナップショットを使用</value>
+  </data>
+  <data name="UseCachedSnapshotDesc" xml:space="preserve">
+    <value>強制更新時に新しいポーリングサイクルを待たずキャッシュ済みセンサースナップショットを使用します。</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>カスタムファンカーブ (WMI)</value>
+  </data>
+  <data name="HardwareSensorsWarningDescription" xml:space="preserve">
+    <value>カスタムファンカーブを動作させるには設定でハードウェアセンサーのバックグラウンド監視を有効にする必要があります。</value>
+  </data>
+  <data name="PawnIOWarningDescription" xml:space="preserve">
+    <value>ハードウェアセンサーを使用するには先に PawnIO をインストールする必要があります！</value>
+  </data>
+  <data name="WriteEachCycle" xml:space="preserve">
+    <value>最大速度時に毎サイクル最大値を書き込む</value>
+  </data>
+  <data name="WriteEachCycleDesc" xml:space="preserve">
+    <value>最大速度モードで毎計算サイクル最大 RPM を書き込みます。</value>
+  </data>
+</root>

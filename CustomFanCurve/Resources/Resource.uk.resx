@@ -1,0 +1,576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AcousticOffsetAddRpm" xml:space="preserve">
+    <value>Значення акустичного зсуву</value>
+  </data>
+  <data name="AcousticOffsetAddRpmDesc" xml:space="preserve">
+    <value>Зсув цільових RPM для додаткового вентилятора, щоб зменшити гармонічний резонанс.</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpm" xml:space="preserve">
+    <value>Дельта акустичного зсуву</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpmDesc" xml:space="preserve">
+    <value>Максимальна різниця цільових RPM між вентиляторами, нижче якої спрацьовує акустичний зсув.</value>
+  </data>
+  <data name="AcousticTuning" xml:space="preserve">
+    <value>Акустичний зсув</value>
+  </data>
+  <data name="AddNodeTooltip" xml:space="preserve">
+    <value>Додати нову точку</value>
+  </data>
+  <data name="Advanced" xml:space="preserve">
+    <value>Розширені</value>
+  </data>
+  <data name="AlwaysWriteRpm" xml:space="preserve">
+    <value>Завжди записувати RPM</value>
+  </data>
+  <data name="AlwaysWriteRpmDesc" xml:space="preserve">
+    <value>Примусово записує цільові RPM в EC на кожному циклі розрахунку незалежно від зміни швидкості.</value>
+  </data>
+  <data name="WriteRpmInHundreds" xml:space="preserve">
+    <value>Записувати RPM у сотнях</value>
+  </data>
+  <data name="WriteRpmInHundredsDesc" xml:space="preserve">
+    <value>Примусово записує швидкість вентилятора в одиницях по 100 RPM замість звичайних RPM для прошивок, що очікують сотні інакше задирають оберти до максимуму.</value>
+  </data>
+  <data name="ApplyToAllModes" xml:space="preserve">
+    <value>Застосувати до всіх режимів живлення</value>
+  </data>
+  <data name="ApplyToAllModesDesc" xml:space="preserve">
+    <value>Увімкнути користувацьке керування вентиляторами в усіх режимах живлення.</value>
+  </data>
+  <data name="CalcInterval" xml:space="preserve">
+    <value>Інтервал розрахунку RPM</value>
+  </data>
+  <data name="CalcIntervalDesc" xml:space="preserve">
+    <value>Мінімальна затримка (мс) між перерахунками швидкості.</value>
+  </data>
+  <data name="CalcScheduling" xml:space="preserve">
+    <value>Планування розрахунків</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="ClearCacheOnLeave" xml:space="preserve">
+    <value>Очищати кеш при виході з користувацького режиму</value>
+  </data>
+  <data name="ClearCacheOnLeaveDesc" xml:space="preserve">
+    <value>Очищає кешований стан RPM і температур після вимкнення користувацького керування вентиляторами.</value>
+  </data>
+  <data name="CpuFan" xml:space="preserve">
+    <value>Вентилятор CPU</value>
+  </data>
+  <data name="CriticalTemp" xml:space="preserve">
+    <value>Критична температура</value>
+  </data>
+  <data name="FanRange" xml:space="preserve">
+    <value>Діапазон вентилятора</value>
+  </data>
+  <data name="MinimumSpeedPercent" xml:space="preserve">
+    <value>Мінімальна швидкість вентилятора</value>
+  </data>
+  <data name="SafetyFloorLegend" xml:space="preserve">
+    <value>Тепловий мінімум</value>
+  </data>
+  <data name="MinimumSpeedPercentDesc" xml:space="preserve">
+    <value>Задає найнижчу швидкість вентилятора для кривої у відсотках від максимальних RPM.</value>
+  </data>
+  <data name="MinimumSpeedPercentTooltip" xml:space="preserve">
+    <value>Приймає значення від 0 до 100, де 0 дозволяє вентилятору зупинятися, якщо обладнання не нав'язує власний мінімум.</value>
+  </data>
+  <data name="WriteRpmInHundredsTooltip" xml:space="preserve">
+    <value>Увімкнено автоматично за кроку швидкості 100 RPM, тоді як увімкнення на інших моделях зупинить вентилятори, якщо запис швидкості не виводить їх на максимум.</value>
+  </data>
+  <data name="FanRangeTooltip" xml:space="preserve">
+    <value>Найнижча та найвища швидкість для цього вентилятора згідно з даними обладнання.</value>
+  </data>
+  <data name="FanSpeedStepTooltip" xml:space="preserve">
+    <value>Швидкість змінюється з таким кроком RPM.</value>
+  </data>
+  <data name="FanSpeedStep" xml:space="preserve">
+    <value>Крок швидкості</value>
+  </data>
+  <data name="CriticalTempDesc" xml:space="preserve">
+    <value>Примусово вмикає максимальну швидкість вентиляторів незалежно від кривої при досягненні цього порогу (°C).</value>
+  </data>
+  <data name="CriticalTempSafety" xml:space="preserve">
+    <value>Безпека та перевизначення</value>
+  </data>
+  <data name="CurrentSpeed" xml:space="preserve">
+    <value>Поточна швидкість</value>
+  </data>
+  <data name="DebugMode" xml:space="preserve">
+    <value>Режим налагодження</value>
+  </data>
+  <data name="DebugModeDesc" xml:space="preserve">
+    <value>Записує детальну діагностику та журнал роботи коли увімкнено.</value>
+  </data>
+  <data name="DeleteNode" xml:space="preserve">
+    <value>Видалити цю точку</value>
+  </data>
+  <data name="DerivativeLookaheadSeconds" xml:space="preserve">
+    <value>Прогноз наперед</value>
+  </data>
+  <data name="DerivativeLookaheadSecondsDesc" xml:space="preserve">
+    <value>Інтервал часу (с) для прогнозування майбутньої температури при виявленні стрибка.</value>
+  </data>
+  <data name="CustomFanPowerModeWarningDescription" xml:space="preserve">
+    <value>Користувацька крива вентиляторів увімкнена, але неактивна до переходу в користувацький режим або увімкнення «Застосувати до всіх режимів живлення» в Налаштуваннях.</value>
+  </data>
+  <data name="DerivativeSpikeThreshold" xml:space="preserve">
+    <value>Поріг стрибка температури</value>
+  </data>
+  <data name="DerivativeSpikeThresholdDesc" xml:space="preserve">
+    <value>Поріг швидкості зміни температури (°C/с) для запуску прогнозного охолодження.</value>
+  </data>
+  <data name="EmaAlpha" xml:space="preserve">
+    <value>Коефіцієнт згладжування EMA</value>
+  </data>
+  <data name="EmaAlphaDesc" xml:space="preserve">
+    <value>Керує вагою нових показань температури у фільтрі експоненційного ковзного середнього, де менші значення дають сильніше згладжування та повільнішу реакцію.</value>
+  </data>
+  <data name="EmaDesc" xml:space="preserve">
+    <value>Згладжує коливання показань температури за допомогою фільтра експоненційного ковзного середнього (EMA).</value>
+  </data>
+  <data name="EnableAcousticOffset" xml:space="preserve">
+    <value>Акустичний зсув</value>
+  </data>
+  <data name="EnableAcousticOffsetDesc" xml:space="preserve">
+    <value>Зменшує биття та гармонічний резонанс, зміщуючи швидкість коли цілі вентиляторів надто близькі.</value>
+  </data>
+  <data name="EnableCurve" xml:space="preserve">
+    <value>Користувацька крива вентиляторів</value>
+  </data>
+  <data name="EnableCurveDesc" xml:space="preserve">
+    <value>Повертає стандартне автоматичне керування BIOS коли вимкнено.</value>
+  </data>
+  <data name="EnableCustomFanCurve" xml:space="preserve">
+    <value>Користувацька крива вентиляторів</value>
+  </data>
+  <data name="EnableEma" xml:space="preserve">
+    <value>Згладжування температури</value>
+  </data>
+  <data name="EnableHysteresis" xml:space="preserve">
+    <value>Гістерезис</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApply" xml:space="preserve">
+    <value>Увімкнути придушення запису</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>Пропускає оновлення WMI якщо зміна цільових RPM менша за вказаний поріг.</value>
+  </data>
+  <data name="EnablePredictiveEngine" xml:space="preserve">
+    <value>Прогнозний рушій</value>
+  </data>
+  <data name="EnableSmartAuto" xml:space="preserve">
+    <value>Smart Auto (Експериментально)</value>
+  </data>
+  <data name="EnableSpinUp" xml:space="preserve">
+    <value>Розгін при старті</value>
+  </data>
+  <data name="EnableSpinUpDesc" xml:space="preserve">
+    <value>Короткочасно розганяє вентилятори для подолання тертя спокою перед виходом на низькі оберти.</value>
+  </data>
+  <data name="EnableStepDownGlide" xml:space="preserve">
+    <value>Плавне зниження</value>
+  </data>
+  <data name="EnableThermalSafetyNet" xml:space="preserve">
+    <value>Теплова страховка</value>
+  </data>
+  <data name="FanSpeed" xml:space="preserve">
+    <value>Швидкість вентилятора</value>
+  </data>
+  <data name="ForceRefreshOnEnable" xml:space="preserve">
+    <value>Примусово оновити при увімкненні</value>
+  </data>
+  <data name="ForceRefreshOnEnableDesc" xml:space="preserve">
+    <value>Одразу синхронізує стан охолодження після увімкнення користувацької кривої.</value>
+  </data>
+  <data name="ForceRefreshOnSwitch" xml:space="preserve">
+    <value>Примусово оновити при зміні режиму</value>
+  </data>
+  <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
+    <value>Повторно застосовує цілі користувацької кривої після зміни режиму живлення.</value>
+  </data>
+  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
+    <value>Примусовий запис за цілі 0</value>
+  </data>
+  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
+    <value>Примусово записує 0 в EC щоб гарантувати повну зупинку вентиляторів.</value>
+  </data>
+  <data name="FullSpeedActive" xml:space="preserve">
+    <value>Максимум...</value>
+  </data>
+  <data name="FuzzyLogicEngine" xml:space="preserve">
+    <value>Нечітка логіка</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Загальні</value>
+  </data>
+  <data name="GpuFan" xml:space="preserve">
+    <value>Вентилятор GPU</value>
+  </data>
+  <data name="Hysteresis" xml:space="preserve">
+    <value>Гістерезис</value>
+  </data>
+  <data name="HysteresisDeadzoneTemp" xml:space="preserve">
+    <value>Мертва зона гістерезису</value>
+  </data>
+  <data name="HysteresisDeadzoneTempDesc" xml:space="preserve">
+    <value>Температурний буфер (°C) для запобігання коливанням обертів біля точки кривої.</value>
+  </data>
+  <data name="HysteresisDesc" xml:space="preserve">
+    <value>Згладжує роботу вентиляторів, утримуючи цільову швидкість за незначних змін температури.</value>
+  </data>
+  <data name="IgnoreZeroTemp" xml:space="preserve">
+    <value>Ігнорувати нульову температуру</value>
+  </data>
+  <data name="IgnoreZeroTempDesc" xml:space="preserve">
+    <value>Пропускає розрахунок швидкості коли датчики тимчасово повертають нуль.</value>
+  </data>
+  <data name="LiveMonitor" xml:space="preserve">
+    <value>Живий моніторинг</value>
+  </data>
+  <data name="MaxSpeed" xml:space="preserve">
+    <value>Макс. швидкість</value>
+  </data>
+  <data name="MaxSpeedTooltip" xml:space="preserve">
+    <value>Запускає всі вентилятори на максимальній швидкості.</value>
+  </data>
+  <data name="MinimumRpmChangeToApply" xml:space="preserve">
+    <value>Мінімальна зміна RPM для запису</value>
+  </data>
+  <data name="MinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>Пропускає запис у WMI якщо зміна цільових RPM менша за це значення для зменшення навантаження.</value>
+  </data>
+  <data name="ModeSwitch" xml:space="preserve">
+    <value>Зміна режиму</value>
+  </data>
+  <data name="ModeSwitchTitle" xml:space="preserve">
+    <value>Поведінка при зміні режиму</value>
+  </data>
+  <data name="PredictiveEngine" xml:space="preserve">
+    <value>Прогнозний рушій</value>
+  </data>
+  <data name="PredictiveEngineDesc" xml:space="preserve">
+    <value>Передбачає стрибки температури за швидкістю її зростання та завчасно прискорює вентилятори.</value>
+  </data>
+  <data name="ProbingHardware" xml:space="preserve">
+    <value>Визначення обладнання...</value>
+  </data>
+  <data name="RecoverCurve" xml:space="preserve">
+    <value>Відновити користувацьку криву</value>
+  </data>
+  <data name="RefreshCount" xml:space="preserve">
+    <value>Кількість оновлень</value>
+  </data>
+  <data name="RefreshCountDesc" xml:space="preserve">
+    <value>Кількість циклів оновлення після перемикання режиму живлення.</value>
+  </data>
+  <data name="RefreshInterval" xml:space="preserve">
+    <value>Інтервал оновлення</value>
+  </data>
+  <data name="RefreshIntervalDesc" xml:space="preserve">
+    <value>Затримка (мс) між повторними циклами оновлення.</value>
+  </data>
+  <data name="ResetToDefaults" xml:space="preserve">
+    <value>Скинути до стандартних</value>
+  </data>
+  <data name="ResetToDefaultsDesc" xml:space="preserve">
+    <value>Скидає всі налаштування користувацької кривої до початкових заводських значень.</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTemp" xml:space="preserve">
+    <value>Безпечний мінімальний відсоток</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTempDesc" xml:space="preserve">
+    <value>Гарантований мінімальний відсоток швидкості при досягненні безпечної максимальної температури.</value>
+  </data>
+  <data name="SafeMaxTemp" xml:space="preserve">
+    <value>Безпечна максимальна температура</value>
+  </data>
+  <data name="SafeMaxTempDesc" xml:space="preserve">
+    <value>Поріг температури (°C), за якого страховка задає максимальний безпечний мінімум обертів.</value>
+  </data>
+  <data name="SafeMinTemp" xml:space="preserve">
+    <value>Безпечна мінімальна температура</value>
+  </data>
+  <data name="SafeMinTempDesc" xml:space="preserve">
+    <value>Поріг температури (°C), вище якого страховка починає підвищувати мінімальну швидкість.</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Зберегти</value>
+  </data>
+  <data name="SaveHint" xml:space="preserve">
+    <value>Зміни набувають чинності одразу після натискання «Зберегти».</value>
+  </data>
+  <data name="SensorAndCalc" xml:space="preserve">
+    <value>Датчики та розрахунки</value>
+  </data>
+  <data name="SensorInterval" xml:space="preserve">
+    <value>Інтервал опитування датчиків</value>
+  </data>
+  <data name="SensorIntervalDesc" xml:space="preserve">
+    <value>Інтервал (мс) для зчитування даних температурних датчиків.</value>
+  </data>
+  <data name="SensorPolling" xml:space="preserve">
+    <value>Опитування датчиків</value>
+  </data>
+  <data name="SensorSource" xml:space="preserve">
+    <value>Джерело датчика</value>
+  </data>
+  <data name="SensorSourceAverageCpuGpu" xml:space="preserve">
+    <value>Середнє між CPU / GPU</value>
+  </data>
+  <data name="SensorSourceDefault" xml:space="preserve">
+    <value>Системний (Авто)</value>
+  </data>
+  <data name="SensorSourceDesc" xml:space="preserve">
+    <value>Вибирає температурний датчик, за яким стежить ця крива.</value>
+  </data>
+  <data name="SensorSourceMaxCpuGpu" xml:space="preserve">
+    <value>Максимум з CPU / GPU</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Налаштування</value>
+  </data>
+  <data name="SettingsTooltip" xml:space="preserve">
+    <value>Відкриває панель налаштувань.</value>
+  </data>
+  <data name="SmartAutoDashboardSubtitle" xml:space="preserve">
+    <value>Ручні криві вимкнено, оскільки автономний контролер керує швидкістю вентиляторів за температурою та енергоспоживанням у реальному часі.</value>
+  </data>
+  <data name="SmartAutoDashboardTitle" xml:space="preserve">
+    <value>Автономне керування охолодженням</value>
+  </data>
+  <data name="SmartAutoDecision" xml:space="preserve">
+    <value>Рішення:</value>
+  </data>
+  <data name="SmartAutoDescription" xml:space="preserve">
+    <value>Автономно керує швидкістю вентиляторів на основі нечіткої логіки за температурою та споживанням у реальному часі в обхід ручних кривих.</value>
+  </data>
+  <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
+    <value>Обладнання не підтримується.</value>
+  </data>
+  <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
+    <value>Неактивно (потрібен користувацький режим або «Застосувати до всіх режимів живлення»).</value>
+  </data>
+  <data name="SmartAutoPowerLoad" xml:space="preserve">
+    <value>Навантаження живлення:</value>
+  </data>
+  <data name="SmartAutoTargetOutput" xml:space="preserve">
+    <value>Швидкість вентилятора:</value>
+  </data>
+  <data name="SmartAutoThermalState" xml:space="preserve">
+    <value>Тепловий стан:</value>
+  </data>
+  <data name="SpinUpBoost" xml:space="preserve">
+    <value>Розгін при старті</value>
+  </data>
+  <data name="SpinUpDesc" xml:space="preserve">
+    <value>Короткочасно запускає зупинений вентилятор на підвищених початкових RPM для подолання тертя спокою перед переходом до цільової швидкості.</value>
+  </data>
+  <data name="SpinUpDuration" xml:space="preserve">
+    <value>Тривалість розгону</value>
+  </data>
+  <data name="SpinUpDurationDesc" xml:space="preserve">
+    <value>Тривалість (мс) фази стартового розгону.</value>
+  </data>
+  <data name="SpinUpRpm" xml:space="preserve">
+    <value>RPM розгону</value>
+  </data>
+  <data name="SpinUpRpmDesc" xml:space="preserve">
+    <value>Цільові RPM, що застосовуються під час фази стартового розгону.</value>
+  </data>
+  <data name="StepDownGlideDesc" xml:space="preserve">
+    <value>Забезпечує плавне сповільнення вентиляторів для уникнення різких змін шуму.</value>
+  </data>
+  <data name="StepDownGliding" xml:space="preserve">
+    <value>Плавне зниження</value>
+  </data>
+  <data name="StepDownRate" xml:space="preserve">
+    <value>Швидкість плавного зниження</value>
+  </data>
+  <data name="StepDownRateDesc" xml:space="preserve">
+    <value>Максимальне зниження RPM за секунду під час охолодження.</value>
+  </data>
+  <data name="StepDownSpamDelta" xml:space="preserve">
+    <value>Дельта захисту при спаданні</value>
+  </data>
+  <data name="StepDownSpamDeltaDesc" xml:space="preserve">
+    <value>Мінімальна зміна цільових RPM перед оновленням WMI під час сповільнення.</value>
+  </data>
+  <data name="SyncFanLevel" xml:space="preserve">
+    <value>Синхронізувати рівень вентиляторів</value>
+  </data>
+  <data name="SyncFanLevelDesc" xml:space="preserve">
+    <value>Синхронізує всі вентилятори за найвищою розрахованою швидкістю.</value>
+  </data>
+  <data name="SystemFan" xml:space="preserve">
+    <value>Системний вентилятор</value>
+  </data>
+  <data name="TargetSpeed" xml:space="preserve">
+    <value>Цільова швидкість</value>
+  </data>
+  <data name="Temperature" xml:space="preserve">
+    <value>Температура</value>
+  </data>
+  <data name="ThermalSafetyNetDesc" xml:space="preserve">
+    <value>Підвищує швидкість вентиляторів зі зростанням температури та утримує безпечний мінімум.</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>Тонке налаштування</value>
+  </data>
+  <data name="UiAndMonitoring" xml:space="preserve">
+    <value>Інтерфейс та моніторинг</value>
+  </data>
+  <data name="UiDebounceDelay" xml:space="preserve">
+    <value>Затримка збереження інтерфейсу</value>
+  </data>
+  <data name="UiDebounceDelayDesc" xml:space="preserve">
+    <value>Затримка (мс) перед записом змін на диск після переміщення точок кривої.</value>
+  </data>
+  <data name="UiUpdateInterval" xml:space="preserve">
+    <value>Інтервал оновлення інтерфейсу</value>
+  </data>
+  <data name="UiUpdateIntervalDesc" xml:space="preserve">
+    <value>Інтервал оновлення (мс) панелі моніторингу.</value>
+  </data>
+  <data name="UseCachedSnapshot" xml:space="preserve">
+    <value>Кешований знімок для примусового оновлення</value>
+  </data>
+  <data name="UseCachedSnapshotDesc" xml:space="preserve">
+    <value>Використовує кешований знімок датчиків замість очікування нового циклу опитування.</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Користувацька крива вентиляторів (WMI)</value>
+  </data>
+  <data name="HardwareSensorsWarningDescription" xml:space="preserve">
+    <value>Для роботи користувацької кривої в налаштуваннях має бути увімкнено фонове опитування апаратних датчиків.</value>
+  </data>
+  <data name="PawnIOWarningDescription" xml:space="preserve">
+    <value>Для використання апаратних датчиків спочатку потрібно встановити PawnIO!</value>
+  </data>
+  <data name="WriteEachCycle" xml:space="preserve">
+    <value>Максимум щоциклу на повній швидкості</value>
+  </data>
+  <data name="WriteEachCycleDesc" xml:space="preserve">
+    <value>Записувати максимальні RPM кожного циклу розрахунку в режимі повної швидкості.</value>
+  </data>
+</root>

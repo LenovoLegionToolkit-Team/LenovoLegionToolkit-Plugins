@@ -1,0 +1,576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AcousticOffsetAddRpm" xml:space="preserve">
+    <value>聲學偏移值</value>
+  </data>
+  <data name="AcousticOffsetAddRpmDesc" xml:space="preserve">
+    <value>套用至副風扇的目標轉速偏移量 (RPM)，用於減輕諧振噪音。</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpm" xml:space="preserve">
+    <value>聲學偏移觸發差值</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpmDesc" xml:space="preserve">
+    <value>觸發聲學偏移前，風扇之間的最大目標轉速差值 (RPM)。</value>
+  </data>
+  <data name="AcousticTuning" xml:space="preserve">
+    <value>聲學偏移</value>
+  </data>
+  <data name="AddNodeTooltip" xml:space="preserve">
+    <value>新增節點</value>
+  </data>
+  <data name="Advanced" xml:space="preserve">
+    <value>進階</value>
+  </data>
+  <data name="AlwaysWriteRpm" xml:space="preserve">
+    <value>始終寫入 RPM</value>
+  </data>
+  <data name="AlwaysWriteRpmDesc" xml:space="preserve">
+    <value>無論轉速是否變化，均在每個計算週期強制將目標轉速寫入 EC。</value>
+  </data>
+  <data name="WriteRpmInHundreds" xml:space="preserve">
+    <value>以百為單位寫入 RPM</value>
+  </data>
+  <data name="WriteRpmInHundredsDesc" xml:space="preserve">
+    <value>以 100 RPM 為單位寫入風扇轉速而非原始 RPM，適用於會將原始數值鉗位至最大值的韌體。</value>
+  </data>
+  <data name="ApplyToAllModes" xml:space="preserve">
+    <value>套用至所有電源模式</value>
+  </data>
+  <data name="ApplyToAllModesDesc" xml:space="preserve">
+    <value>在所有電源模式下啟用自訂風扇控制。</value>
+  </data>
+  <data name="CalcInterval" xml:space="preserve">
+    <value>RPM 計算間隔</value>
+  </data>
+  <data name="CalcIntervalDesc" xml:space="preserve">
+    <value>重新計算風扇轉速之間的最小延遲時間 (ms)。</value>
+  </data>
+  <data name="CalcScheduling" xml:space="preserve">
+    <value>計算排程</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="ClearCacheOnLeave" xml:space="preserve">
+    <value>離開自訂模式時清除快取</value>
+  </data>
+  <data name="ClearCacheOnLeaveDesc" xml:space="preserve">
+    <value>停用自訂風扇控制時清除快取的轉速與溫度狀態。</value>
+  </data>
+  <data name="CpuFan" xml:space="preserve">
+    <value>CPU 風扇</value>
+  </data>
+  <data name="CriticalTemp" xml:space="preserve">
+    <value>臨界溫度</value>
+  </data>
+  <data name="FanRange" xml:space="preserve">
+    <value>風扇範圍</value>
+  </data>
+  <data name="MinimumSpeedPercent" xml:space="preserve">
+    <value>最低風扇轉速</value>
+  </data>
+  <data name="SafetyFloorLegend" xml:space="preserve">
+    <value>熱安全下限</value>
+  </data>
+  <data name="MinimumSpeedPercentDesc" xml:space="preserve">
+    <value>設定風扇曲線可指令的最低轉速佔最大 RPM 的百分比。</value>
+  </data>
+  <data name="MinimumSpeedPercentTooltip" xml:space="preserve">
+    <value>接受 0 到 100，設為 0 可停用下限並允許風扇停轉，除非硬體強制套用自身的最低轉速。</value>
+  </data>
+  <data name="WriteRpmInHundredsTooltip" xml:space="preserve">
+    <value>當轉速步進為 100 RPM 時自動啟用，而在其他機型上啟用會導致風扇停轉，除非寫入轉速會使風扇全速運轉。</value>
+  </data>
+  <data name="FanRangeTooltip" xml:space="preserve">
+    <value>硬體回報的此風扇可指令最低與最高轉速。</value>
+  </data>
+  <data name="FanSpeedStepTooltip" xml:space="preserve">
+    <value>轉速以此 RPM 增量進行調整。</value>
+  </data>
+  <data name="FanSpeedStep" xml:space="preserve">
+    <value>轉速步進</value>
+  </data>
+  <data name="CriticalTempDesc" xml:space="preserve">
+    <value>達到此溫度閾值 (°C) 時，無視目前風扇曲線強制以最大轉速運作。</value>
+  </data>
+  <data name="CriticalTempSafety" xml:space="preserve">
+    <value>安全與覆寫</value>
+  </data>
+  <data name="CurrentSpeed" xml:space="preserve">
+    <value>目前轉速</value>
+  </data>
+  <data name="DebugMode" xml:space="preserve">
+    <value>偵錯模式</value>
+  </data>
+  <data name="DebugModeDesc" xml:space="preserve">
+    <value>啟用時輸出詳細的診斷與行為日誌。</value>
+  </data>
+  <data name="DeleteNode" xml:space="preserve">
+    <value>刪除此節點</value>
+  </data>
+  <data name="DerivativeLookaheadSeconds" xml:space="preserve">
+    <value>預測前瞻時間</value>
+  </data>
+  <data name="DerivativeLookaheadSecondsDesc" xml:space="preserve">
+    <value>偵測到溫度驟升時預測未來溫度的時間間隔 (s)。</value>
+  </data>
+  <data name="CustomFanPowerModeWarningDescription" xml:space="preserve">
+    <value>自訂風扇曲線已啟用但在此電源模式下未生效，請切換至自訂模式或在設定中啟用「套用至所有電源模式」。</value>
+  </data>
+  <data name="DerivativeSpikeThreshold" xml:space="preserve">
+    <value>溫度驟升閾值</value>
+  </data>
+  <data name="DerivativeSpikeThresholdDesc" xml:space="preserve">
+    <value>觸發預測性散熱所需的溫度變化率閾值 (°C/s)。</value>
+  </data>
+  <data name="EmaAlpha" xml:space="preserve">
+    <value>EMA 平滑係數</value>
+  </data>
+  <data name="EmaAlphaDesc" xml:space="preserve">
+    <value>控制指數移動平均濾波器中新溫度讀數的權重，數值越低平滑效果越強但反應越慢。</value>
+  </data>
+  <data name="EmaDesc" xml:space="preserve">
+    <value>使用指數移動平均 (EMA) 濾波器平滑溫度讀數的波動。</value>
+  </data>
+  <data name="EnableAcousticOffset" xml:space="preserve">
+    <value>聲學偏移</value>
+  </data>
+  <data name="EnableAcousticOffsetDesc" xml:space="preserve">
+    <value>當風扇目標轉速過於接近時套用速度偏移，以減輕拍頻與諧振噪音。</value>
+  </data>
+  <data name="EnableCurve" xml:space="preserve">
+    <value>自訂風扇曲線</value>
+  </data>
+  <data name="EnableCurveDesc" xml:space="preserve">
+    <value>停用時恢復預設 BIOS 自動風扇控制。</value>
+  </data>
+  <data name="EnableCustomFanCurve" xml:space="preserve">
+    <value>自訂風扇曲線</value>
+  </data>
+  <data name="EnableEma" xml:space="preserve">
+    <value>溫度平滑</value>
+  </data>
+  <data name="EnableHysteresis" xml:space="preserve">
+    <value>遲滯</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApply" xml:space="preserve">
+    <value>啟用寫入抑制</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>若目標轉速變化低於指定閾值，則抑制 WMI 更新。</value>
+  </data>
+  <data name="EnablePredictiveEngine" xml:space="preserve">
+    <value>預測引擎</value>
+  </data>
+  <data name="EnableSmartAuto" xml:space="preserve">
+    <value>智慧自動控制 (實驗性)</value>
+  </data>
+  <data name="EnableSpinUp" xml:space="preserve">
+    <value>啟動加速</value>
+  </data>
+  <data name="EnableSpinUpDesc" xml:space="preserve">
+    <value>在穩定至低目標轉速前，先短暫加速風扇以克服靜摩擦力。</value>
+  </data>
+  <data name="EnableStepDownGlide" xml:space="preserve">
+    <value>緩降平滑</value>
+  </data>
+  <data name="EnableThermalSafetyNet" xml:space="preserve">
+    <value>熱安全網</value>
+  </data>
+  <data name="FanSpeed" xml:space="preserve">
+    <value>風扇轉速</value>
+  </data>
+  <data name="ForceRefreshOnEnable" xml:space="preserve">
+    <value>啟用時強制重新整理</value>
+  </data>
+  <data name="ForceRefreshOnEnableDesc" xml:space="preserve">
+    <value>啟動自訂曲線時立即同步硬體散熱狀態。</value>
+  </data>
+  <data name="ForceRefreshOnSwitch" xml:space="preserve">
+    <value>切換模式時強制重新整理</value>
+  </data>
+  <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
+    <value>切換電源模式後重新套用自訂風扇曲線目標。</value>
+  </data>
+  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
+    <value>目標為 0 時強制寫入</value>
+  </data>
+  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
+    <value>目標轉速為 0 時強制寫入 EC 以確保風扇完全停轉。</value>
+  </data>
+  <data name="FullSpeedActive" xml:space="preserve">
+    <value>全速中...</value>
+  </data>
+  <data name="FuzzyLogicEngine" xml:space="preserve">
+    <value>模糊邏輯</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="GpuFan" xml:space="preserve">
+    <value>GPU 風扇</value>
+  </data>
+  <data name="Hysteresis" xml:space="preserve">
+    <value>遲滯</value>
+  </data>
+  <data name="HysteresisDeadzoneTemp" xml:space="preserve">
+    <value>遲滯死區溫度</value>
+  </data>
+  <data name="HysteresisDeadzoneTempDesc" xml:space="preserve">
+    <value>防止溫度在曲線節點附近波動時風扇轉速來回震盪的溫度緩衝閾值 (°C)。</value>
+  </data>
+  <data name="HysteresisDesc" xml:space="preserve">
+    <value>在溫度變化較小時維持目標轉速以平滑風扇表現。</value>
+  </data>
+  <data name="IgnoreZeroTemp" xml:space="preserve">
+    <value>忽略零溫度</value>
+  </data>
+  <data name="IgnoreZeroTempDesc" xml:space="preserve">
+    <value>溫度感測器暫時回傳零時略過轉速計算。</value>
+  </data>
+  <data name="LiveMonitor" xml:space="preserve">
+    <value>即時監控</value>
+  </data>
+  <data name="MaxSpeed" xml:space="preserve">
+    <value>最大轉速</value>
+  </data>
+  <data name="MaxSpeedTooltip" xml:space="preserve">
+    <value>以最大轉速運轉所有風扇。</value>
+  </data>
+  <data name="MinimumRpmChangeToApply" xml:space="preserve">
+    <value>最小 RPM 套用變化量</value>
+  </data>
+  <data name="MinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>若目標轉速變化小於此值則抑制寫入 WMI 以減少呼叫負擔。</value>
+  </data>
+  <data name="ModeSwitch" xml:space="preserve">
+    <value>模式切換</value>
+  </data>
+  <data name="ModeSwitchTitle" xml:space="preserve">
+    <value>模式切換行為</value>
+  </data>
+  <data name="PredictiveEngine" xml:space="preserve">
+    <value>預測引擎</value>
+  </data>
+  <data name="PredictiveEngineDesc" xml:space="preserve">
+    <value>根據溫度變化率預測升溫尖峰並主動提高風扇轉速。</value>
+  </data>
+  <data name="ProbingHardware" xml:space="preserve">
+    <value>正在偵測硬體...</value>
+  </data>
+  <data name="RecoverCurve" xml:space="preserve">
+    <value>恢復自訂曲線</value>
+  </data>
+  <data name="RefreshCount" xml:space="preserve">
+    <value>重新整理次數</value>
+  </data>
+  <data name="RefreshCountDesc" xml:space="preserve">
+    <value>切換電源模式後執行的重新整理週期次數。</value>
+  </data>
+  <data name="RefreshInterval" xml:space="preserve">
+    <value>重新整理間隔</value>
+  </data>
+  <data name="RefreshIntervalDesc" xml:space="preserve">
+    <value>多次重新整理週期之間的延遲時間 (ms)。</value>
+  </data>
+  <data name="ResetToDefaults" xml:space="preserve">
+    <value>重設為預設值</value>
+  </data>
+  <data name="ResetToDefaultsDesc" xml:space="preserve">
+    <value>將所有自訂風扇曲線設定還原為原始出廠值。</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTemp" xml:space="preserve">
+    <value>安全最低風扇百分比</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTempDesc" xml:space="preserve">
+    <value>達到安全最高溫度時所保證的最低風扇轉速百分比。</value>
+  </data>
+  <data name="SafeMaxTemp" xml:space="preserve">
+    <value>安全最高溫度</value>
+  </data>
+  <data name="SafeMaxTempDesc" xml:space="preserve">
+    <value>安全網強制執行最高安全風扇轉速下限的溫度閾值 (°C)。</value>
+  </data>
+  <data name="SafeMinTemp" xml:space="preserve">
+    <value>安全最低溫度</value>
+  </data>
+  <data name="SafeMinTempDesc" xml:space="preserve">
+    <value>高於此溫度閾值 (°C) 時安全網轉速下限開始向上線性調整。</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>儲存</value>
+  </data>
+  <data name="SaveHint" xml:space="preserve">
+    <value>變更將在點擊「儲存」後立即生效。</value>
+  </data>
+  <data name="SensorAndCalc" xml:space="preserve">
+    <value>感測器與計算</value>
+  </data>
+  <data name="SensorInterval" xml:space="preserve">
+    <value>感測器輪詢間隔</value>
+  </data>
+  <data name="SensorIntervalDesc" xml:space="preserve">
+    <value>輪詢溫度感測器資料的時間間隔 (ms)。</value>
+  </data>
+  <data name="SensorPolling" xml:space="preserve">
+    <value>感測器輪詢</value>
+  </data>
+  <data name="SensorSource" xml:space="preserve">
+    <value>感測器來源</value>
+  </data>
+  <data name="SensorSourceAverageCpuGpu" xml:space="preserve">
+    <value>CPU / GPU 平均值</value>
+  </data>
+  <data name="SensorSourceDefault" xml:space="preserve">
+    <value>系統預設 (自動)</value>
+  </data>
+  <data name="SensorSourceDesc" xml:space="preserve">
+    <value>選取此風扇曲線所監控的溫度感測器。</value>
+  </data>
+  <data name="SensorSourceMaxCpuGpu" xml:space="preserve">
+    <value>CPU / GPU 最大值</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="SettingsTooltip" xml:space="preserve">
+    <value>開啟設定面板。</value>
+  </data>
+  <data name="SmartAutoDashboardSubtitle" xml:space="preserve">
+    <value>手動風扇曲線已停用，自主散熱控制器正根據即時溫度與功耗管理風扇轉速。</value>
+  </data>
+  <data name="SmartAutoDashboardTitle" xml:space="preserve">
+    <value>自主散熱控制</value>
+  </data>
+  <data name="SmartAutoDecision" xml:space="preserve">
+    <value>決策：</value>
+  </data>
+  <data name="SmartAutoDescription" xml:space="preserve">
+    <value>根據即時溫度與功耗使用模糊邏輯自主管理風扇轉速並繞過手動曲線。</value>
+  </data>
+  <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
+    <value>硬體不支援。</value>
+  </data>
+  <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
+    <value>未啟用 (需要自訂模式或啟用「套用至所有電源模式」)。</value>
+  </data>
+  <data name="SmartAutoPowerLoad" xml:space="preserve">
+    <value>功耗負載：</value>
+  </data>
+  <data name="SmartAutoTargetOutput" xml:space="preserve">
+    <value>風扇轉速：</value>
+  </data>
+  <data name="SmartAutoThermalState" xml:space="preserve">
+    <value>散熱狀態：</value>
+  </data>
+  <data name="SpinUpBoost" xml:space="preserve">
+    <value>啟動加速</value>
+  </data>
+  <data name="SpinUpDesc" xml:space="preserve">
+    <value>風扇停轉後先以較高的初始 RPM 短暫運轉以克服靜摩擦力，再穩定至目標轉速。</value>
+  </data>
+  <data name="SpinUpDuration" xml:space="preserve">
+    <value>啟動加速持續時間</value>
+  </data>
+  <data name="SpinUpDurationDesc" xml:space="preserve">
+    <value>啟動加速階段的持續時間 (ms)。</value>
+  </data>
+  <data name="SpinUpRpm" xml:space="preserve">
+    <value>啟動加速 RPM</value>
+  </data>
+  <data name="SpinUpRpmDesc" xml:space="preserve">
+    <value>啟動加速階段套用的目標轉速。</value>
+  </data>
+  <data name="StepDownGlideDesc" xml:space="preserve">
+    <value>啟用風扇漸進減速以防止噪音突然變化。</value>
+  </data>
+  <data name="StepDownGliding" xml:space="preserve">
+    <value>緩降平滑</value>
+  </data>
+  <data name="StepDownRate" xml:space="preserve">
+    <value>緩降速率</value>
+  </data>
+  <data name="StepDownRateDesc" xml:space="preserve">
+    <value>降溫期間每秒允許的最大轉速降幅 (RPM)。</value>
+  </data>
+  <data name="StepDownSpamDelta" xml:space="preserve">
+    <value>緩降保護差值</value>
+  </data>
+  <data name="StepDownSpamDeltaDesc" xml:space="preserve">
+    <value>減速期間更新 WMI 前所需的最小目標轉速變化量。</value>
+  </data>
+  <data name="SyncFanLevel" xml:space="preserve">
+    <value>同步風扇轉速</value>
+  </data>
+  <data name="SyncFanLevelDesc" xml:space="preserve">
+    <value>將所有風扇同步至計算出的最高目標轉速。</value>
+  </data>
+  <data name="SystemFan" xml:space="preserve">
+    <value>系統風扇</value>
+  </data>
+  <data name="TargetSpeed" xml:space="preserve">
+    <value>目標轉速</value>
+  </data>
+  <data name="Temperature" xml:space="preserve">
+    <value>溫度</value>
+  </data>
+  <data name="ThermalSafetyNetDesc" xml:space="preserve">
+    <value>保持風扇轉速隨溫度上升並強制套用安全最低風扇百分比。</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>調校</value>
+  </data>
+  <data name="UiAndMonitoring" xml:space="preserve">
+    <value>UI 與監控</value>
+  </data>
+  <data name="UiDebounceDelay" xml:space="preserve">
+    <value>UI 儲存防抖延遲</value>
+  </data>
+  <data name="UiDebounceDelayDesc" xml:space="preserve">
+    <value>調整曲線節點後將設定寫入磁碟前的延遲時間 (ms)。</value>
+  </data>
+  <data name="UiUpdateInterval" xml:space="preserve">
+    <value>UI 更新間隔</value>
+  </data>
+  <data name="UiUpdateIntervalDesc" xml:space="preserve">
+    <value>監控面板的重新整理間隔 (ms)。</value>
+  </data>
+  <data name="UseCachedSnapshot" xml:space="preserve">
+    <value>強制重新整理使用快取快照</value>
+  </data>
+  <data name="UseCachedSnapshotDesc" xml:space="preserve">
+    <value>強制重新整理期間使用快取的感測器快照，而非等待新的輪詢週期。</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>自訂風扇曲線 (WMI)</value>
+  </data>
+  <data name="HardwareSensorsWarningDescription" xml:space="preserve">
+    <value>必須在設定中啟用硬體感測器背景輪詢，自訂風扇曲線才能運作。</value>
+  </data>
+  <data name="PawnIOWarningDescription" xml:space="preserve">
+    <value>您必須先安裝 PawnIO 才能使用硬體感測器！</value>
+  </data>
+  <data name="WriteEachCycle" xml:space="preserve">
+    <value>全速模式下每週期寫入最大轉速</value>
+  </data>
+  <data name="WriteEachCycleDesc" xml:space="preserve">
+    <value>全速模式下每個計算週期都寫入最大 RPM。</value>
+  </data>
+</root>

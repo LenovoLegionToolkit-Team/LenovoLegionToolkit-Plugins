@@ -133,7 +133,7 @@
     <value>Acoustic Offset</value>
   </data>
   <data name="AddNodeTooltip" xml:space="preserve">
-    <value>Add a new node</value>
+    <value>Add a new node.</value>
   </data>
   <data name="Advanced" xml:space="preserve">
     <value>Advanced</value>
@@ -193,10 +193,10 @@
     <value>Sets the lowest fan speed the curve may command, as a percentage of maximum RPM.</value>
   </data>
   <data name="MinimumSpeedPercentTooltip" xml:space="preserve">
-    <value>Accepts 0 to 100. A value of 0 disables the floor and allows the fan to stop. On models that report their own minimum speed, that value applies instead.</value>
+    <value>Accepts 0 to 100 where 0 allows the fan to stop, unless the hardware enforces its own minimum speed.</value>
   </data>
   <data name="WriteRpmInHundredsTooltip" xml:space="preserve">
-    <value>Enable only if fan speed writes drive the fan to maximum. Required on models whose fan control takes values in units of 100 RPM while reporting speeds in raw RPM.</value>
+    <value>Automatically enabled when the speed step is 100 RPM, while enabling it on other models stops the fans unless speed writes drive them to maximum.</value>
   </data>
   <data name="FanRangeTooltip" xml:space="preserve">
     <value>Lowest and highest speed this fan can be commanded to, as reported by the hardware.</value>
@@ -231,6 +231,9 @@
   <data name="DerivativeLookaheadSecondsDesc" xml:space="preserve">
     <value>Time interval (s) to project future temperatures when a spike is detected.</value>
   </data>
+  <data name="CustomFanPowerModeWarningDescription" xml:space="preserve">
+    <value>Custom Fan Curve is enabled but inactive until you switch to Custom mode or enable "Apply to All Power Modes" in Settings.</value>
+  </data>
   <data name="DerivativeSpikeThreshold" xml:space="preserve">
     <value>Temperature Spike Threshold</value>
   </data>
@@ -241,7 +244,7 @@
     <value>EMA Smoothing Coefficient</value>
   </data>
   <data name="EmaAlphaDesc" xml:space="preserve">
-    <value>Weight of new temperature readings in the Exponential Moving Average filter. Lower values increase smoothing but introduce response latency.</value>
+    <value>Controls the Exponential Moving Average weight for new temperature readings, where lower values smooth more with slower response.</value>
   </data>
   <data name="EmaDesc" xml:space="preserve">
     <value>Smooths temperature reading fluctuations using an Exponential Moving Average (EMA) filter.</value>
@@ -451,7 +454,7 @@
     <value>Opens settings panel.</value>
   </data>
   <data name="SmartAutoDashboardSubtitle" xml:space="preserve">
-    <value>Manual fan curves are disabled. The autonomous thermal controller is managing fan speeds based on real-time temperature and power consumption.</value>
+    <value>Manual fan curves are disabled while the autonomous thermal controller manages fan speeds from real-time temperature and power consumption.</value>
   </data>
   <data name="SmartAutoDashboardTitle" xml:space="preserve">
     <value>Autonomous Thermal Control</value>
@@ -460,7 +463,7 @@
     <value>Decision:</value>
   </data>
   <data name="SmartAutoDescription" xml:space="preserve">
-    <value>Autonomously manages fan speeds using fuzzy logic based on real-time temperature and power consumption. Manual fan curves are bypassed.</value>
+    <value>Autonomously manages fan speeds using fuzzy logic from real-time temperature and power consumption while bypassing manual curves.</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>Hardware not supported.</value>
@@ -481,8 +484,7 @@
     <value>Spin-Up Boost</value>
   </data>
   <data name="SpinUpDesc" xml:space="preserve">
-    <value>When a fan is stopped, it needs a higher initial RPM to overcome static friction.
-With spin-up boost enabled, the system briefly runs the fan at a higher RPM before settling to the target.</value>
+    <value>Briefly runs a stopped fan at a higher initial RPM to overcome static friction before settling to the target speed.</value>
   </data>
   <data name="SpinUpDuration" xml:space="preserve">
     <value>Spin-Up Duration</value>
@@ -569,6 +571,6 @@ With spin-up boost enabled, the system briefly runs the fan at a higher RPM befo
     <value>Write Max Each Cycle in Full Speed</value>
   </data>
   <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>Write max RPM every calculation cycle in full speed mode</value>
+    <value>Write max RPM every calculation cycle in full speed mode.</value>
   </data>
 </root>

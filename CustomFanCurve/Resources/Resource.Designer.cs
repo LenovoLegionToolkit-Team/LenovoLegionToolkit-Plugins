@@ -106,7 +106,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add a new node.
+        ///   Looks up a localized string similar to Add a new node..
         /// </summary>
         public static string AddNodeTooltip {
             get {
@@ -214,7 +214,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Accepts 0 to 100. A value of 0 disables the floor and allows the fan to stop. On models that report their own minimum speed, that value applies instead..
+        ///   Looks up a localized string similar to Accepts 0 to 100 where 0 allows the fan to stop, unless the hardware enforces its own minimum speed..
         /// </summary>
         public static string MinimumSpeedPercentTooltip {
             get {
@@ -223,7 +223,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enable only if fan speed writes drive the fan to maximum. Required on models whose fan control takes values in units of 100 RPM while reporting speeds in raw RPM..
+        ///   Looks up a localized string similar to Automatically enabled when the speed step is 100 RPM, while enabling it on other models stops the fans unless speed writes drive them to maximum..
         /// </summary>
         public static string WriteRpmInHundredsTooltip {
             get {
@@ -403,6 +403,15 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Custom Fan Curve is enabled but inactive until you switch to Custom mode or enable &quot;Apply to All Power Modes&quot; in Settings..
+        /// </summary>
+        public static string CustomFanPowerModeWarningDescription {
+            get {
+                return ResourceManager.GetString("CustomFanPowerModeWarningDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Temperature Spike Threshold.
         /// </summary>
         public static string DerivativeSpikeThreshold {
@@ -430,7 +439,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Weight of new temperature readings in the Exponential Moving Average filter. Lower values increase smoothing but introduce response latency..
+        ///   Looks up a localized string similar to Controls the Exponential Moving Average weight for new temperature readings, where lower values smooth more with slower response..
         /// </summary>
         public static string EmaAlphaDesc {
             get {
@@ -1066,7 +1075,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Manual fan curves are disabled. The autonomous thermal controller is managing fan speeds based on real-time temperature and power consumption..
+        ///   Looks up a localized string similar to Manual fan curves are disabled while the autonomous thermal controller manages fan speeds from real-time temperature and power consumption..
         /// </summary>
         public static string SmartAutoDashboardSubtitle {
             get {
@@ -1093,7 +1102,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Autonomously manages fan speeds using fuzzy logic based on real-time temperature and power consumption. Manual fan curves are bypassed..
+        ///   Looks up a localized string similar to Autonomously manages fan speeds using fuzzy logic from real-time temperature and power consumption while bypassing manual curves..
         /// </summary>
         public static string SmartAutoDescription {
             get {
@@ -1156,8 +1165,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to When a fan is stopped, it needs a higher initial RPM to overcome static friction.
-        ///With spin-up boost enabled, the system briefly runs the fan at a higher RPM before settling to the target..
+        ///   Looks up a localized string similar to Briefly runs a stopped fan at a higher initial RPM to overcome static friction before settling to the target speed..
         /// </summary>
         public static string SpinUpDesc {
             get {
@@ -1402,7 +1410,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Write max RPM every calculation cycle in full speed mode.
+        ///   Looks up a localized string similar to Write max RPM every calculation cycle in full speed mode..
         /// </summary>
         public static string WriteEachCycleDesc {
             get {

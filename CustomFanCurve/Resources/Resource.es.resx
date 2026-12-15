@@ -1,0 +1,576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AcousticOffsetAddRpm" xml:space="preserve">
+    <value>Valor de compensación acústica</value>
+  </data>
+  <data name="AcousticOffsetAddRpmDesc" xml:space="preserve">
+    <value>Compensación de RPM objetivo añadida al ventilador secundario para mitigar la resonancia armónica.</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpm" xml:space="preserve">
+    <value>Delta de compensación acústica</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpmDesc" xml:space="preserve">
+    <value>Diferencia máxima de RPM objetivo entre ventiladores por debajo de la cual se activa la compensación acústica.</value>
+  </data>
+  <data name="AcousticTuning" xml:space="preserve">
+    <value>Compensación acústica</value>
+  </data>
+  <data name="AddNodeTooltip" xml:space="preserve">
+    <value>Añadir un nuevo nodo</value>
+  </data>
+  <data name="Advanced" xml:space="preserve">
+    <value>Avanzado</value>
+  </data>
+  <data name="AlwaysWriteRpm" xml:space="preserve">
+    <value>Escribir siempre las RPM</value>
+  </data>
+  <data name="AlwaysWriteRpmDesc" xml:space="preserve">
+    <value>Fuerza la escritura de las RPM objetivo al EC en cada ciclo de cálculo sin importar si cambió la velocidad.</value>
+  </data>
+  <data name="WriteRpmInHundreds" xml:space="preserve">
+    <value>Escribir RPM en centenas</value>
+  </data>
+  <data name="WriteRpmInHundredsDesc" xml:space="preserve">
+    <value>Fuerza la escritura de velocidad en unidades de 100 RPM en lugar de RPM sin procesar para firmware que espera centenas y fijaría el máximo.</value>
+  </data>
+  <data name="ApplyToAllModes" xml:space="preserve">
+    <value>Aplicar a todos los modos de energía</value>
+  </data>
+  <data name="ApplyToAllModesDesc" xml:space="preserve">
+    <value>Habilita el control personalizado de ventiladores en todos los modos de energía.</value>
+  </data>
+  <data name="CalcInterval" xml:space="preserve">
+    <value>Intervalo de cálculo de RPM</value>
+  </data>
+  <data name="CalcIntervalDesc" xml:space="preserve">
+    <value>Retraso mínimo (ms) entre recálculos de velocidad.</value>
+  </data>
+  <data name="CalcScheduling" xml:space="preserve">
+    <value>Programación de cálculo</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="ClearCacheOnLeave" xml:space="preserve">
+    <value>Limpiar caché al salir del modo personalizado</value>
+  </data>
+  <data name="ClearCacheOnLeaveDesc" xml:space="preserve">
+    <value>Borra el estado almacenado de RPM y temperatura al desactivar el control personalizado de ventiladores.</value>
+  </data>
+  <data name="CpuFan" xml:space="preserve">
+    <value>Ventilador de CPU</value>
+  </data>
+  <data name="CriticalTemp" xml:space="preserve">
+    <value>Temperatura crítica</value>
+  </data>
+  <data name="FanRange" xml:space="preserve">
+    <value>Rango del ventilador</value>
+  </data>
+  <data name="MinimumSpeedPercent" xml:space="preserve">
+    <value>Velocidad mínima del ventilador</value>
+  </data>
+  <data name="SafetyFloorLegend" xml:space="preserve">
+    <value>Límite térmico mínimo</value>
+  </data>
+  <data name="MinimumSpeedPercentDesc" xml:space="preserve">
+    <value>Establece la velocidad mínima que puede ordenar la curva como porcentaje de las RPM máximas.</value>
+  </data>
+  <data name="MinimumSpeedPercentTooltip" xml:space="preserve">
+    <value>Acepta valores de 0 a 100 donde 0 permite detener el ventilador, salvo que el hardware aplique su propio mínimo.</value>
+  </data>
+  <data name="WriteRpmInHundredsTooltip" xml:space="preserve">
+    <value>Se habilita automáticamente cuando el paso de velocidad es de 100 RPM, mientras que activarlo en otros modelos detendrá los ventiladores salvo que las escrituras los lleven al máximo.</value>
+  </data>
+  <data name="FanRangeTooltip" xml:space="preserve">
+    <value>Velocidades mínima y máxima que pueden ordenarse a este ventilador según el hardware.</value>
+  </data>
+  <data name="FanSpeedStepTooltip" xml:space="preserve">
+    <value>La velocidad cambia en incrementos de esta cantidad de RPM.</value>
+  </data>
+  <data name="FanSpeedStep" xml:space="preserve">
+    <value>Paso de velocidad</value>
+  </data>
+  <data name="CriticalTempDesc" xml:space="preserve">
+    <value>Impone la velocidad máxima del ventilador sin importar la curva actual al alcanzar este umbral de temperatura (°C).</value>
+  </data>
+  <data name="CriticalTempSafety" xml:space="preserve">
+    <value>Seguridad y anulaciones</value>
+  </data>
+  <data name="CurrentSpeed" xml:space="preserve">
+    <value>Velocidad actual</value>
+  </data>
+  <data name="DebugMode" xml:space="preserve">
+    <value>Modo de depuración</value>
+  </data>
+  <data name="DebugModeDesc" xml:space="preserve">
+    <value>Registra diagnósticos detallados y comportamiento cuando está activado.</value>
+  </data>
+  <data name="DeleteNode" xml:space="preserve">
+    <value>Eliminar este nodo</value>
+  </data>
+  <data name="DerivativeLookaheadSeconds" xml:space="preserve">
+    <value>Anticipación predictiva</value>
+  </data>
+  <data name="DerivativeLookaheadSecondsDesc" xml:space="preserve">
+    <value>Intervalo de tiempo (s) para proyectar temperaturas futuras al detectar un pico.</value>
+  </data>
+  <data name="CustomFanPowerModeWarningDescription" xml:space="preserve">
+    <value>La curva de ventilador personalizada está activada pero inactiva hasta cambiar al modo personalizado o habilitar "Aplicar a todos los modos de energía" en Ajustes.</value>
+  </data>
+  <data name="DerivativeSpikeThreshold" xml:space="preserve">
+    <value>Umbral de pico térmico</value>
+  </data>
+  <data name="DerivativeSpikeThresholdDesc" xml:space="preserve">
+    <value>Umbral de tasa de cambio de temperatura (°C/s) necesario para activar la refrigeración predictiva.</value>
+  </data>
+  <data name="EmaAlpha" xml:space="preserve">
+    <value>Coeficiente de suavizado EMA</value>
+  </data>
+  <data name="EmaAlphaDesc" xml:space="preserve">
+    <value>Controla el peso de las lecturas recientes en la media móvil exponencial, donde valores menores suavizan más con respuesta más lenta.</value>
+  </data>
+  <data name="EmaDesc" xml:space="preserve">
+    <value>Suaviza las fluctuaciones de temperatura mediante un filtro de media móvil exponencial (EMA).</value>
+  </data>
+  <data name="EnableAcousticOffset" xml:space="preserve">
+    <value>Compensación acústica</value>
+  </data>
+  <data name="EnableAcousticOffsetDesc" xml:space="preserve">
+    <value>Reduce las frecuencias de batido audibles y la resonancia armónica aplicando un desfase cuando los objetivos de ventiladores son muy parecidos.</value>
+  </data>
+  <data name="EnableCurve" xml:space="preserve">
+    <value>Curva de ventilador personalizada</value>
+  </data>
+  <data name="EnableCurveDesc" xml:space="preserve">
+    <value>Restaura el control automático predeterminado de la BIOS cuando se desactiva.</value>
+  </data>
+  <data name="EnableCustomFanCurve" xml:space="preserve">
+    <value>Curva de ventilador personalizada</value>
+  </data>
+  <data name="EnableEma" xml:space="preserve">
+    <value>Suavizado de temperatura</value>
+  </data>
+  <data name="EnableHysteresis" xml:space="preserve">
+    <value>Histéresis</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApply" xml:space="preserve">
+    <value>Habilitar supresión de escritura</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>Omite actualizaciones WMI si el cambio de RPM objetivo es menor que el umbral especificado.</value>
+  </data>
+  <data name="EnablePredictiveEngine" xml:space="preserve">
+    <value>Motor predictivo</value>
+  </data>
+  <data name="EnableSmartAuto" xml:space="preserve">
+    <value>Smart Auto (Experimental)</value>
+  </data>
+  <data name="EnableSpinUp" xml:space="preserve">
+    <value>Impulso de arranque</value>
+  </data>
+  <data name="EnableSpinUpDesc" xml:space="preserve">
+    <value>Acelera brevemente los ventiladores a mayor velocidad para vencer la fricción estática antes de estabilizarse en objetivos bajos.</value>
+  </data>
+  <data name="EnableStepDownGlide" xml:space="preserve">
+    <value>Descenso gradual</value>
+  </data>
+  <data name="EnableThermalSafetyNet" xml:space="preserve">
+    <value>Red de seguridad térmica</value>
+  </data>
+  <data name="FanSpeed" xml:space="preserve">
+    <value>Velocidad del ventilador</value>
+  </data>
+  <data name="ForceRefreshOnEnable" xml:space="preserve">
+    <value>Forzar actualización al activar</value>
+  </data>
+  <data name="ForceRefreshOnEnableDesc" xml:space="preserve">
+    <value>Sincroniza inmediatamente el estado térmico del hardware al activar la curva personalizada.</value>
+  </data>
+  <data name="ForceRefreshOnSwitch" xml:space="preserve">
+    <value>Forzar actualización al cambiar de modo</value>
+  </data>
+  <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
+    <value>Vuelve a aplicar los objetivos de la curva personalizada después de cambiar el modo de energía.</value>
+  </data>
+  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
+    <value>Forzar escritura si el objetivo es 0</value>
+  </data>
+  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
+    <value>Fuerza la escritura al EC cuando las RPM objetivo son 0 para asegurar que los ventiladores se detengan por completo.</value>
+  </data>
+  <data name="FullSpeedActive" xml:space="preserve">
+    <value>Velocidad máxima...</value>
+  </data>
+  <data name="FuzzyLogicEngine" xml:space="preserve">
+    <value>Lógica difusa</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="GpuFan" xml:space="preserve">
+    <value>Ventilador de GPU</value>
+  </data>
+  <data name="Hysteresis" xml:space="preserve">
+    <value>Histéresis</value>
+  </data>
+  <data name="HysteresisDeadzoneTemp" xml:space="preserve">
+    <value>Zona muerta de histéresis</value>
+  </data>
+  <data name="HysteresisDeadzoneTempDesc" xml:space="preserve">
+    <value>Margen de temperatura (°C) para evitar oscilaciones de velocidad cuando la temperatura fluctúa cerca de un nodo.</value>
+  </data>
+  <data name="HysteresisDesc" xml:space="preserve">
+    <value>Suaviza el comportamiento del ventilador manteniendo la velocidad objetivo cuando los cambios térmicos son mínimos.</value>
+  </data>
+  <data name="IgnoreZeroTemp" xml:space="preserve">
+    <value>Ignorar temperatura cero</value>
+  </data>
+  <data name="IgnoreZeroTempDesc" xml:space="preserve">
+    <value>Omite los cálculos de velocidad cuando los sensores de temperatura devuelven cero temporalmente.</value>
+  </data>
+  <data name="LiveMonitor" xml:space="preserve">
+    <value>Monitor en vivo</value>
+  </data>
+  <data name="MaxSpeed" xml:space="preserve">
+    <value>Velocidad máxima</value>
+  </data>
+  <data name="MaxSpeedTooltip" xml:space="preserve">
+    <value>Ejecuta todos los ventiladores a máxima velocidad.</value>
+  </data>
+  <data name="MinimumRpmChangeToApply" xml:space="preserve">
+    <value>Cambio mínimo de RPM para aplicar</value>
+  </data>
+  <data name="MinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>Omite escrituras a WMI si el cambio de RPM objetivo es inferior a este valor para reducir llamadas WMI.</value>
+  </data>
+  <data name="ModeSwitch" xml:space="preserve">
+    <value>Cambio de modo</value>
+  </data>
+  <data name="ModeSwitchTitle" xml:space="preserve">
+    <value>Comportamiento al cambiar de modo</value>
+  </data>
+  <data name="PredictiveEngine" xml:space="preserve">
+    <value>Motor predictivo</value>
+  </data>
+  <data name="PredictiveEngineDesc" xml:space="preserve">
+    <value>Anticipa picos térmicos según la velocidad de cambio y acelera los ventiladores de forma proactiva.</value>
+  </data>
+  <data name="ProbingHardware" xml:space="preserve">
+    <value>Detectando hardware...</value>
+  </data>
+  <data name="RecoverCurve" xml:space="preserve">
+    <value>Restaurar curva personalizada</value>
+  </data>
+  <data name="RefreshCount" xml:space="preserve">
+    <value>Número de actualizaciones</value>
+  </data>
+  <data name="RefreshCountDesc" xml:space="preserve">
+    <value>Cantidad de ciclos de actualización ejecutados tras cambiar de modo de energía.</value>
+  </data>
+  <data name="RefreshInterval" xml:space="preserve">
+    <value>Intervalo de actualización</value>
+  </data>
+  <data name="RefreshIntervalDesc" xml:space="preserve">
+    <value>Retraso (ms) entre múltiples ciclos de actualización.</value>
+  </data>
+  <data name="ResetToDefaults" xml:space="preserve">
+    <value>Restablecer valores predeterminados</value>
+  </data>
+  <data name="ResetToDefaultsDesc" xml:space="preserve">
+    <value>Restablece todos los ajustes de la curva personalizada a los valores originales de fábrica.</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTemp" xml:space="preserve">
+    <value>Porcentaje mínimo seguro del ventilador</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTempDesc" xml:space="preserve">
+    <value>Porcentaje mínimo garantizado de velocidad al alcanzar la temperatura máxima segura.</value>
+  </data>
+  <data name="SafeMaxTemp" xml:space="preserve">
+    <value>Temperatura máxima segura</value>
+  </data>
+  <data name="SafeMaxTempDesc" xml:space="preserve">
+    <value>Umbral de temperatura (°C) al que la red de seguridad impone el piso máximo de velocidad segura.</value>
+  </data>
+  <data name="SafeMinTemp" xml:space="preserve">
+    <value>Temperatura mínima segura</value>
+  </data>
+  <data name="SafeMinTempDesc" xml:space="preserve">
+    <value>Umbral de temperatura (°C) por encima del cual el piso de velocidad de seguridad comienza a subir.</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="SaveHint" xml:space="preserve">
+    <value>Los cambios entran en vigor inmediatamente después de hacer clic en Guardar.</value>
+  </data>
+  <data name="SensorAndCalc" xml:space="preserve">
+    <value>Sensor y cálculo</value>
+  </data>
+  <data name="SensorInterval" xml:space="preserve">
+    <value>Intervalo de sondeo del sensor</value>
+  </data>
+  <data name="SensorIntervalDesc" xml:space="preserve">
+    <value>Intervalo (ms) para consultar los datos del sensor de temperatura.</value>
+  </data>
+  <data name="SensorPolling" xml:space="preserve">
+    <value>Sondeo de sensores</value>
+  </data>
+  <data name="SensorSource" xml:space="preserve">
+    <value>Origen del sensor</value>
+  </data>
+  <data name="SensorSourceAverageCpuGpu" xml:space="preserve">
+    <value>Promedio de CPU / GPU</value>
+  </data>
+  <data name="SensorSourceDefault" xml:space="preserve">
+    <value>Predeterminado del sistema (Auto)</value>
+  </data>
+  <data name="SensorSourceDesc" xml:space="preserve">
+    <value>Selecciona el sensor de temperatura supervisado por esta curva.</value>
+  </data>
+  <data name="SensorSourceMaxCpuGpu" xml:space="preserve">
+    <value>Máximo de CPU / GPU</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="SettingsTooltip" xml:space="preserve">
+    <value>Abre el panel de ajustes.</value>
+  </data>
+  <data name="SmartAutoDashboardSubtitle" xml:space="preserve">
+    <value>Las curvas manuales están desactivadas mientras el controlador térmico autónomo gestiona los ventiladores según la temperatura y el consumo en tiempo real.</value>
+  </data>
+  <data name="SmartAutoDashboardTitle" xml:space="preserve">
+    <value>Control térmico autónomo</value>
+  </data>
+  <data name="SmartAutoDecision" xml:space="preserve">
+    <value>Decisión:</value>
+  </data>
+  <data name="SmartAutoDescription" xml:space="preserve">
+    <value>Gestiona de forma autónoma la velocidad del ventilador con lógica difusa según la temperatura y el consumo en tiempo real omitiendo las curvas manuales.</value>
+  </data>
+  <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
+    <value>Hardware no compatible.</value>
+  </data>
+  <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
+    <value>Inactivo (requiere Modo personalizado o habilitar "Aplicar a todos los modos de energía").</value>
+  </data>
+  <data name="SmartAutoPowerLoad" xml:space="preserve">
+    <value>Carga de energía:</value>
+  </data>
+  <data name="SmartAutoTargetOutput" xml:space="preserve">
+    <value>Velocidad del ventilador:</value>
+  </data>
+  <data name="SmartAutoThermalState" xml:space="preserve">
+    <value>Estado térmico:</value>
+  </data>
+  <data name="SpinUpBoost" xml:space="preserve">
+    <value>Impulso de arranque</value>
+  </data>
+  <data name="SpinUpDesc" xml:space="preserve">
+    <value>Hace girar brevemente un ventilador detenido a unas RPM iniciales más altas para vencer la fricción estática antes de pasar al objetivo.</value>
+  </data>
+  <data name="SpinUpDuration" xml:space="preserve">
+    <value>Duración del impulso</value>
+  </data>
+  <data name="SpinUpDurationDesc" xml:space="preserve">
+    <value>Duración (ms) de la fase de impulso de arranque.</value>
+  </data>
+  <data name="SpinUpRpm" xml:space="preserve">
+    <value>RPM de arranque</value>
+  </data>
+  <data name="SpinUpRpmDesc" xml:space="preserve">
+    <value>RPM objetivo aplicadas durante la fase de impulso de arranque.</value>
+  </data>
+  <data name="StepDownGlideDesc" xml:space="preserve">
+    <value>Permite una desaceleración gradual del ventilador para evitar cambios bruscos de ruido.</value>
+  </data>
+  <data name="StepDownGliding" xml:space="preserve">
+    <value>Descenso gradual</value>
+  </data>
+  <data name="StepDownRate" xml:space="preserve">
+    <value>Tasa de descenso gradual</value>
+  </data>
+  <data name="StepDownRateDesc" xml:space="preserve">
+    <value>Caída máxima de RPM por segundo durante el enfriamiento.</value>
+  </data>
+  <data name="StepDownSpamDelta" xml:space="preserve">
+    <value>Delta de protección en descenso</value>
+  </data>
+  <data name="StepDownSpamDeltaDesc" xml:space="preserve">
+    <value>Cambio mínimo de RPM objetivo requerido antes de actualizar WMI durante la desaceleración.</value>
+  </data>
+  <data name="SyncFanLevel" xml:space="preserve">
+    <value>Sincronizar nivel de ventiladores</value>
+  </data>
+  <data name="SyncFanLevelDesc" xml:space="preserve">
+    <value>Sincroniza todos los ventiladores al objetivo de velocidad más alto calculado.</value>
+  </data>
+  <data name="SystemFan" xml:space="preserve">
+    <value>Ventilador del sistema</value>
+  </data>
+  <data name="TargetSpeed" xml:space="preserve">
+    <value>Velocidad objetivo</value>
+  </data>
+  <data name="Temperature" xml:space="preserve">
+    <value>Temperatura</value>
+  </data>
+  <data name="ThermalSafetyNetDesc" xml:space="preserve">
+    <value>Mantiene el aumento de velocidad con la temperatura e impone el porcentaje mínimo seguro.</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>Ajuste fino</value>
+  </data>
+  <data name="UiAndMonitoring" xml:space="preserve">
+    <value>Interfaz y monitoreo</value>
+  </data>
+  <data name="UiDebounceDelay" xml:space="preserve">
+    <value>Retraso de guardado de interfaz</value>
+  </data>
+  <data name="UiDebounceDelayDesc" xml:space="preserve">
+    <value>Retraso (ms) antes de guardar cambios en disco tras ajustar nodos de la curva.</value>
+  </data>
+  <data name="UiUpdateInterval" xml:space="preserve">
+    <value>Intervalo de actualización de UI</value>
+  </data>
+  <data name="UiUpdateIntervalDesc" xml:space="preserve">
+    <value>Intervalo de actualización (ms) para el panel de monitoreo.</value>
+  </data>
+  <data name="UseCachedSnapshot" xml:space="preserve">
+    <value>Usar captura en caché al forzar actualización</value>
+  </data>
+  <data name="UseCachedSnapshotDesc" xml:space="preserve">
+    <value>Usa la captura en caché del sensor en lugar de esperar un nuevo sondeo durante una actualización forzada.</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Curva de ventilador personalizada (WMI)</value>
+  </data>
+  <data name="HardwareSensorsWarningDescription" xml:space="preserve">
+    <value>El sondeo en segundo plano de sensores de hardware debe estar activado en Ajustes para que funcione la curva personalizada.</value>
+  </data>
+  <data name="PawnIOWarningDescription" xml:space="preserve">
+    <value>¡Debes instalar PawnIO primero para usar sensores de hardware!</value>
+  </data>
+  <data name="WriteEachCycle" xml:space="preserve">
+    <value>Escribir máximo cada ciclo en velocidad completa</value>
+  </data>
+  <data name="WriteEachCycleDesc" xml:space="preserve">
+    <value>Escribe las RPM máximas en cada ciclo de cálculo en modo de velocidad máxima.</value>
+  </data>
+</root>

@@ -1,0 +1,576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AcousticOffsetAddRpm" xml:space="preserve">
+    <value>Valoare decalaj acustic</value>
+  </data>
+  <data name="AcousticOffsetAddRpmDesc" xml:space="preserve">
+    <value>Decalajul de RPM țintă adăugat ventilatorului secundar pentru reducerea rezonanței armonice.</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpm" xml:space="preserve">
+    <value>Delta decalaj acustic</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpmDesc" xml:space="preserve">
+    <value>Diferența maximă de RPM țintă între ventilatoare sub care se declanșează decalajul acustic.</value>
+  </data>
+  <data name="AcousticTuning" xml:space="preserve">
+    <value>Decalaj acustic</value>
+  </data>
+  <data name="AddNodeTooltip" xml:space="preserve">
+    <value>Adaugă un punct nou</value>
+  </data>
+  <data name="Advanced" xml:space="preserve">
+    <value>Avansat</value>
+  </data>
+  <data name="AlwaysWriteRpm" xml:space="preserve">
+    <value>Scrie întotdeauna RPM</value>
+  </data>
+  <data name="AlwaysWriteRpmDesc" xml:space="preserve">
+    <value>Forțează scrierea RPM țintă către EC în fiecare ciclu de calcul indiferent de schimbările de turație.</value>
+  </data>
+  <data name="WriteRpmInHundreds" xml:space="preserve">
+    <value>Scrie RPM în sute</value>
+  </data>
+  <data name="WriteRpmInHundredsDesc" xml:space="preserve">
+    <value>Forțează scrierea turației în unități de 100 RPM în locul RPM brute pentru firmware care așteaptă sute.</value>
+  </data>
+  <data name="ApplyToAllModes" xml:space="preserve">
+    <value>Aplică în toate modurile de alimentare</value>
+  </data>
+  <data name="ApplyToAllModesDesc" xml:space="preserve">
+    <value>Activează controlul personalizat al ventilatoarelor în toate modurile de alimentare.</value>
+  </data>
+  <data name="CalcInterval" xml:space="preserve">
+    <value>Interval calcul RPM</value>
+  </data>
+  <data name="CalcIntervalDesc" xml:space="preserve">
+    <value>Întârzierea minimă (ms) între recalculările turației.</value>
+  </data>
+  <data name="CalcScheduling" xml:space="preserve">
+    <value>Planificare calcule</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Anulare</value>
+  </data>
+  <data name="ClearCacheOnLeave" xml:space="preserve">
+    <value>Curăță cache la ieșirea din modul personalizat</value>
+  </data>
+  <data name="ClearCacheOnLeaveDesc" xml:space="preserve">
+    <value>Șterge starea salvată în cache a RPM și temperaturii la dezactivarea curbei personalizate.</value>
+  </data>
+  <data name="CpuFan" xml:space="preserve">
+    <value>Ventilator CPU</value>
+  </data>
+  <data name="CriticalTemp" xml:space="preserve">
+    <value>Temperatură critică</value>
+  </data>
+  <data name="FanRange" xml:space="preserve">
+    <value>Interval ventilator</value>
+  </data>
+  <data name="MinimumSpeedPercent" xml:space="preserve">
+    <value>Viteză minimă ventilator</value>
+  </data>
+  <data name="SafetyFloorLegend" xml:space="preserve">
+    <value>Prag termic minim</value>
+  </data>
+  <data name="MinimumSpeedPercentDesc" xml:space="preserve">
+    <value>Stabilește cea mai mică turație pe care o poate comanda curba ca procent din RPM maxim.</value>
+  </data>
+  <data name="MinimumSpeedPercentTooltip" xml:space="preserve">
+    <value>Acceptă de la 0 la 100 unde 0 permite oprirea ventilatorului, cu excepția cazului în care hardware-ul impune propriul minim.</value>
+  </data>
+  <data name="WriteRpmInHundredsTooltip" xml:space="preserve">
+    <value>Activat automat când pasul de viteză este 100 RPM, în timp ce activarea pe alte modele oprește ventilatoarele dacă scrierile nu le duc la maxim.</value>
+  </data>
+  <data name="FanRangeTooltip" xml:space="preserve">
+    <value>Cea mai mică și cea mai mare turație ce pot fi comandate acestui ventilator conform hardware-ului.</value>
+  </data>
+  <data name="FanSpeedStepTooltip" xml:space="preserve">
+    <value>Turația se modifică în trepte de acest număr de RPM.</value>
+  </data>
+  <data name="FanSpeedStep" xml:space="preserve">
+    <value>Pas turație</value>
+  </data>
+  <data name="CriticalTempDesc" xml:space="preserve">
+    <value>Impune turația maximă a ventilatoarelor indiferent de curba curentă la atingerea acestui prag (°C).</value>
+  </data>
+  <data name="CriticalTempSafety" xml:space="preserve">
+    <value>Siguranță și suprascrieri</value>
+  </data>
+  <data name="CurrentSpeed" xml:space="preserve">
+    <value>Turație curentă</value>
+  </data>
+  <data name="DebugMode" xml:space="preserve">
+    <value>Mod depanare</value>
+  </data>
+  <data name="DebugModeDesc" xml:space="preserve">
+    <value>Înregistrează diagnostice și jurnale detaliate de comportament când este activat.</value>
+  </data>
+  <data name="DeleteNode" xml:space="preserve">
+    <value>Șterge acest punct</value>
+  </data>
+  <data name="DerivativeLookaheadSeconds" xml:space="preserve">
+    <value>Anticipare predictivă</value>
+  </data>
+  <data name="DerivativeLookaheadSecondsDesc" xml:space="preserve">
+    <value>Intervalul de timp (s) pentru estimarea temperaturii viitoare la detectarea unui salt.</value>
+  </data>
+  <data name="CustomFanPowerModeWarningDescription" xml:space="preserve">
+    <value>Curba personalizată este activată, dar inactivă până când comutați la Modul Personalizat sau activați „Aplică în toate modurile de alimentare” în Setări.</value>
+  </data>
+  <data name="DerivativeSpikeThreshold" xml:space="preserve">
+    <value>Prag salt temperatură</value>
+  </data>
+  <data name="DerivativeSpikeThresholdDesc" xml:space="preserve">
+    <value>Pragul vitezei de variație a temperaturii (°C/s) necesar pentru declanșarea răcirii predictive.</value>
+  </data>
+  <data name="EmaAlpha" xml:space="preserve">
+    <value>Coeficient netezire EMA</value>
+  </data>
+  <data name="EmaAlphaDesc" xml:space="preserve">
+    <value>Controlează ponderea citirilor noi în filtrul EMA, unde valorile mai mici netezesc mai mult cu răspuns mai lent.</value>
+  </data>
+  <data name="EmaDesc" xml:space="preserve">
+    <value>Netezește fluctuațiile citirilor de temperatură folosind un filtru de medie mobilă exponențială (EMA).</value>
+  </data>
+  <data name="EnableAcousticOffset" xml:space="preserve">
+    <value>Decalaj acustic</value>
+  </data>
+  <data name="EnableAcousticOffsetDesc" xml:space="preserve">
+    <value>Reduce bătăile acustice și rezonanța armonică aplicând un decalaj când țintele ventilatoarelor sunt prea apropiate.</value>
+  </data>
+  <data name="EnableCurve" xml:space="preserve">
+    <value>Curbă ventilator personalizată</value>
+  </data>
+  <data name="EnableCurveDesc" xml:space="preserve">
+    <value>Restaurează controlul automat implicit din BIOS la dezactivare.</value>
+  </data>
+  <data name="EnableCustomFanCurve" xml:space="preserve">
+    <value>Curbă ventilator personalizată</value>
+  </data>
+  <data name="EnableEma" xml:space="preserve">
+    <value>Netezire temperatură</value>
+  </data>
+  <data name="EnableHysteresis" xml:space="preserve">
+    <value>Histerezis</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApply" xml:space="preserve">
+    <value>Activează suprimarea scrierii</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>Omite actualizările WMI dacă schimbarea RPM țintă este sub pragul specificat.</value>
+  </data>
+  <data name="EnablePredictiveEngine" xml:space="preserve">
+    <value>Motor predictiv</value>
+  </data>
+  <data name="EnableSmartAuto" xml:space="preserve">
+    <value>Smart Auto (Experimental)</value>
+  </data>
+  <data name="EnableSpinUp" xml:space="preserve">
+    <value>Impuls de pornire</value>
+  </data>
+  <data name="EnableSpinUpDesc" xml:space="preserve">
+    <value>Accelerează scurt ventilatoarele pentru a depăși frecarea statică înainte de stabilizarea pe ținte mici.</value>
+  </data>
+  <data name="EnableStepDownGlide" xml:space="preserve">
+    <value>Reducere treptată</value>
+  </data>
+  <data name="EnableThermalSafetyNet" xml:space="preserve">
+    <value>Plasă de siguranță termică</value>
+  </data>
+  <data name="FanSpeed" xml:space="preserve">
+    <value>Turație ventilator</value>
+  </data>
+  <data name="ForceRefreshOnEnable" xml:space="preserve">
+    <value>Forțează reîmprospătarea la activare</value>
+  </data>
+  <data name="ForceRefreshOnEnableDesc" xml:space="preserve">
+    <value>Sincronizează imediat starea de răcire hardware la activarea curbei personalizate.</value>
+  </data>
+  <data name="ForceRefreshOnSwitch" xml:space="preserve">
+    <value>Forțează reîmprospătarea la schimbarea modului</value>
+  </data>
+  <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
+    <value>Reaplică țintele curbei personalizate după schimbarea modului de alimentare.</value>
+  </data>
+  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
+    <value>Forțează scrierea când ținta este 0</value>
+  </data>
+  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
+    <value>Forțează scrierea în EC când RPM țintă sunt 0 pentru a asigura oprirea completă a ventilatoarelor.</value>
+  </data>
+  <data name="FullSpeedActive" xml:space="preserve">
+    <value>Turație maximă...</value>
+  </data>
+  <data name="FuzzyLogicEngine" xml:space="preserve">
+    <value>Logică fuzzy</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="GpuFan" xml:space="preserve">
+    <value>Ventilator GPU</value>
+  </data>
+  <data name="Hysteresis" xml:space="preserve">
+    <value>Histerezis</value>
+  </data>
+  <data name="HysteresisDeadzoneTemp" xml:space="preserve">
+    <value>Zonă moartă histerezis</value>
+  </data>
+  <data name="HysteresisDeadzoneTempDesc" xml:space="preserve">
+    <value>Rezervă de temperatură (°C) pentru prevenirea oscilațiilor turației în jurul unui punct al curbei.</value>
+  </data>
+  <data name="HysteresisDesc" xml:space="preserve">
+    <value>Netezește comportamentul ventilatorului menținând turațiile țintă la variații mici de temperatură.</value>
+  </data>
+  <data name="IgnoreZeroTemp" xml:space="preserve">
+    <value>Ignoră temperatura zero</value>
+  </data>
+  <data name="IgnoreZeroTempDesc" xml:space="preserve">
+    <value>Omite calculele de turație când senzorii de temperatură returnează temporar zero.</value>
+  </data>
+  <data name="LiveMonitor" xml:space="preserve">
+    <value>Monitor live</value>
+  </data>
+  <data name="MaxSpeed" xml:space="preserve">
+    <value>Turație max.</value>
+  </data>
+  <data name="MaxSpeedTooltip" xml:space="preserve">
+    <value>Rulează toate ventilatoarele la turația maximă.</value>
+  </data>
+  <data name="MinimumRpmChangeToApply" xml:space="preserve">
+    <value>Modificare RPM minimă de aplicat</value>
+  </data>
+  <data name="MinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>Omite scrierile în WMI dacă modificarea RPM țintă este mai mică decât această valoare pentru a reduce apelurile.</value>
+  </data>
+  <data name="ModeSwitch" xml:space="preserve">
+    <value>Schimbare mod</value>
+  </data>
+  <data name="ModeSwitchTitle" xml:space="preserve">
+    <value>Comportament la schimbarea modului</value>
+  </data>
+  <data name="PredictiveEngine" xml:space="preserve">
+    <value>Motor predictiv</value>
+  </data>
+  <data name="PredictiveEngineDesc" xml:space="preserve">
+    <value>Anticipează vârfurile termice după rata de variație și accelerează proactiv ventilatoarele.</value>
+  </data>
+  <data name="ProbingHardware" xml:space="preserve">
+    <value>Detectare hardware...</value>
+  </data>
+  <data name="RecoverCurve" xml:space="preserve">
+    <value>Restaurează curba personalizată</value>
+  </data>
+  <data name="RefreshCount" xml:space="preserve">
+    <value>Număr de reîmprospătări</value>
+  </data>
+  <data name="RefreshCountDesc" xml:space="preserve">
+    <value>Numărul de cicluri de reîmprospătare executate după schimbarea modului de alimentare.</value>
+  </data>
+  <data name="RefreshInterval" xml:space="preserve">
+    <value>Interval reîmprospătare</value>
+  </data>
+  <data name="RefreshIntervalDesc" xml:space="preserve">
+    <value>Întârzierea (ms) între mai multe cicluri de reîmprospătare.</value>
+  </data>
+  <data name="ResetToDefaults" xml:space="preserve">
+    <value>Restabilește valorile implicite</value>
+  </data>
+  <data name="ResetToDefaultsDesc" xml:space="preserve">
+    <value>Readuce toate setările curbei personalizate la valorile originale din fabrică.</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTemp" xml:space="preserve">
+    <value>Procent minim sigur ventilator</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTempDesc" xml:space="preserve">
+    <value>Procentul minim garantat al ventilatorului la atingerea temperaturii maxime sigure.</value>
+  </data>
+  <data name="SafeMaxTemp" xml:space="preserve">
+    <value>Temperatură maximă sigură</value>
+  </data>
+  <data name="SafeMaxTempDesc" xml:space="preserve">
+    <value>Pragul de temperatură (°C) la care plasa impune nivelul minim maxim sigur de turație.</value>
+  </data>
+  <data name="SafeMinTemp" xml:space="preserve">
+    <value>Temperatură minimă sigură</value>
+  </data>
+  <data name="SafeMinTempDesc" xml:space="preserve">
+    <value>Pragul de temperatură (°C) peste care pragul minim de turație sigur începe să urce.</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Salvare</value>
+  </data>
+  <data name="SaveHint" xml:space="preserve">
+    <value>Modificările intră în vigoare imediat după ce faceți clic pe Salvare.</value>
+  </data>
+  <data name="SensorAndCalc" xml:space="preserve">
+    <value>Senzor și calcul</value>
+  </data>
+  <data name="SensorInterval" xml:space="preserve">
+    <value>Interval interogare senzor</value>
+  </data>
+  <data name="SensorIntervalDesc" xml:space="preserve">
+    <value>Intervalul (ms) pentru citirea datelor senzorului de temperatură.</value>
+  </data>
+  <data name="SensorPolling" xml:space="preserve">
+    <value>Interogare senzori</value>
+  </data>
+  <data name="SensorSource" xml:space="preserve">
+    <value>Sursă senzor</value>
+  </data>
+  <data name="SensorSourceAverageCpuGpu" xml:space="preserve">
+    <value>Media CPU / GPU</value>
+  </data>
+  <data name="SensorSourceDefault" xml:space="preserve">
+    <value>Implicit sistem (Auto)</value>
+  </data>
+  <data name="SensorSourceDesc" xml:space="preserve">
+    <value>Selectează senzorul de temperatură monitorizat de această curbă.</value>
+  </data>
+  <data name="SensorSourceMaxCpuGpu" xml:space="preserve">
+    <value>Maximul CPU / GPU</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Setări</value>
+  </data>
+  <data name="SettingsTooltip" xml:space="preserve">
+    <value>Deschide panoul de setări.</value>
+  </data>
+  <data name="SmartAutoDashboardSubtitle" xml:space="preserve">
+    <value>Curbele manuale sunt dezactivate în timp ce controlerul termic autonom gestionează ventilatoarele după temperatura și consumul în timp real.</value>
+  </data>
+  <data name="SmartAutoDashboardTitle" xml:space="preserve">
+    <value>Control termic autonom</value>
+  </data>
+  <data name="SmartAutoDecision" xml:space="preserve">
+    <value>Decizie:</value>
+  </data>
+  <data name="SmartAutoDescription" xml:space="preserve">
+    <value>Gestionează autonom turația ventilatoarelor cu logică fuzzy din temperatura și consumul reale ocolind curbele manuale.</value>
+  </data>
+  <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
+    <value>Hardware nesuportat.</value>
+  </data>
+  <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
+    <value>Inactiv (necesită Modul Personalizat sau „Aplică în toate modurile de alimentare”).</value>
+  </data>
+  <data name="SmartAutoPowerLoad" xml:space="preserve">
+    <value>Consum energie:</value>
+  </data>
+  <data name="SmartAutoTargetOutput" xml:space="preserve">
+    <value>Turație ventilator:</value>
+  </data>
+  <data name="SmartAutoThermalState" xml:space="preserve">
+    <value>Stare termică:</value>
+  </data>
+  <data name="SpinUpBoost" xml:space="preserve">
+    <value>Impuls de pornire</value>
+  </data>
+  <data name="SpinUpDesc" xml:space="preserve">
+    <value>Pornește scurt un ventilator oprit la un RPM inițial mai mare pentru a depăși frecarea statică înainte de turația țintă.</value>
+  </data>
+  <data name="SpinUpDuration" xml:space="preserve">
+    <value>Durată impuls pornire</value>
+  </data>
+  <data name="SpinUpDurationDesc" xml:space="preserve">
+    <value>Durata (ms) fazei de impuls de pornire.</value>
+  </data>
+  <data name="SpinUpRpm" xml:space="preserve">
+    <value>RPM pornire</value>
+  </data>
+  <data name="SpinUpRpmDesc" xml:space="preserve">
+    <value>RPM țintă aplicat în timpul fazei de impuls de pornire.</value>
+  </data>
+  <data name="StepDownGlideDesc" xml:space="preserve">
+    <value>Activează decelerarea treptată a ventilatorului pentru a evita schimbările bruște de zgomot.</value>
+  </data>
+  <data name="StepDownGliding" xml:space="preserve">
+    <value>Reducere treptată</value>
+  </data>
+  <data name="StepDownRate" xml:space="preserve">
+    <value>Rată de reducere treptată</value>
+  </data>
+  <data name="StepDownRateDesc" xml:space="preserve">
+    <value>Scăderea maximă de RPM pe secundă în timpul răcirii.</value>
+  </data>
+  <data name="StepDownSpamDelta" xml:space="preserve">
+    <value>Delta protecție la scădere</value>
+  </data>
+  <data name="StepDownSpamDeltaDesc" xml:space="preserve">
+    <value>Schimbarea minimă de RPM țintă necesară înainte de actualizarea WMI în timpul decelerării.</value>
+  </data>
+  <data name="SyncFanLevel" xml:space="preserve">
+    <value>Sincronizează nivelul ventilatoarelor</value>
+  </data>
+  <data name="SyncFanLevelDesc" xml:space="preserve">
+    <value>Sincronizează toate ventilatoarele la cea mai mare turație țintă calculată.</value>
+  </data>
+  <data name="SystemFan" xml:space="preserve">
+    <value>Ventilator sistem</value>
+  </data>
+  <data name="TargetSpeed" xml:space="preserve">
+    <value>Turație țintă</value>
+  </data>
+  <data name="Temperature" xml:space="preserve">
+    <value>Temperatură</value>
+  </data>
+  <data name="ThermalSafetyNetDesc" xml:space="preserve">
+    <value>Menține creșterea turației odată cu temperatura și impune procentul minim sigur al ventilatorului.</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>Reglaj fin</value>
+  </data>
+  <data name="UiAndMonitoring" xml:space="preserve">
+    <value>Interfață și monitorizare</value>
+  </data>
+  <data name="UiDebounceDelay" xml:space="preserve">
+    <value>Întârziere salvare interfață</value>
+  </data>
+  <data name="UiDebounceDelayDesc" xml:space="preserve">
+    <value>Întârzierea (ms) înainte de scrierea modificărilor pe disc după ajustarea punctelor curbei.</value>
+  </data>
+  <data name="UiUpdateInterval" xml:space="preserve">
+    <value>Interval actualizare UI</value>
+  </data>
+  <data name="UiUpdateIntervalDesc" xml:space="preserve">
+    <value>Intervalul de reîmprospătare (ms) pentru panoul de monitorizare.</value>
+  </data>
+  <data name="UseCachedSnapshot" xml:space="preserve">
+    <value>Folosește captura din cache la reîmprospătarea forțată</value>
+  </data>
+  <data name="UseCachedSnapshotDesc" xml:space="preserve">
+    <value>Folosește captura senzorului din cache în loc să aștepte un nou ciclu de interogare la reîmprospătarea forțată.</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Curbă ventilator personalizată (WMI)</value>
+  </data>
+  <data name="HardwareSensorsWarningDescription" xml:space="preserve">
+    <value>Interogarea în fundal a senzorilor hardware trebuie activată în Setări pentru ca curba personalizată să funcționeze.</value>
+  </data>
+  <data name="PawnIOWarningDescription" xml:space="preserve">
+    <value>Trebuie să instalați mai întâi PawnIO pentru a utiliza senzorii hardware!</value>
+  </data>
+  <data name="WriteEachCycle" xml:space="preserve">
+    <value>Scrie maxim în fiecare ciclu la turație maximă</value>
+  </data>
+  <data name="WriteEachCycleDesc" xml:space="preserve">
+    <value>Scrie RPM maxim la fiecare ciclu de calcul în modul turație maximă.</value>
+  </data>
+</root>

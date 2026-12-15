@@ -1,0 +1,576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AcousticOffsetAddRpm" xml:space="preserve">
+    <value>Akustik Kaydırma Değeri</value>
+  </data>
+  <data name="AcousticOffsetAddRpmDesc" xml:space="preserve">
+    <value>Harmonik rezonansı azaltmak için ikincil fana eklenen hedef RPM kaydırması.</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpm" xml:space="preserve">
+    <value>Akustik Kaydırma Farkı</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpmDesc" xml:space="preserve">
+    <value>Akustik kaydırmanın tetikleneceği fanlar arası maksimum hedef RPM farkı.</value>
+  </data>
+  <data name="AcousticTuning" xml:space="preserve">
+    <value>Akustik Kaydırma</value>
+  </data>
+  <data name="AddNodeTooltip" xml:space="preserve">
+    <value>Yeni nokta ekle</value>
+  </data>
+  <data name="Advanced" xml:space="preserve">
+    <value>Gelişmiş</value>
+  </data>
+  <data name="AlwaysWriteRpm" xml:space="preserve">
+    <value>Her Zaman RPM Yaz</value>
+  </data>
+  <data name="AlwaysWriteRpmDesc" xml:space="preserve">
+    <value>Hız değişikliğinden bağımsız olarak her hesaplama döngüsünde hedef RPM değerini EC'ye zorla yazar.</value>
+  </data>
+  <data name="WriteRpmInHundreds" xml:space="preserve">
+    <value>RPM'yi Yüzlük Birimde Yaz</value>
+  </data>
+  <data name="WriteRpmInHundredsDesc" xml:space="preserve">
+    <value>Yüzlük değer bekleyip aksi halde maksimuma sabitleyen aygıt yazılımları için fan hızını ham RPM yerine 100 RPM biriminde yazar.</value>
+  </data>
+  <data name="ApplyToAllModes" xml:space="preserve">
+    <value>Tüm Güç Modlarına Uygula</value>
+  </data>
+  <data name="ApplyToAllModesDesc" xml:space="preserve">
+    <value>Özel fan kontrolünü tüm güç modlarında etkinleştirir.</value>
+  </data>
+  <data name="CalcInterval" xml:space="preserve">
+    <value>RPM Hesaplama Aralığı</value>
+  </data>
+  <data name="CalcIntervalDesc" xml:space="preserve">
+    <value>Hız yeniden hesaplamaları arasındaki minimum gecikme (ms).</value>
+  </data>
+  <data name="CalcScheduling" xml:space="preserve">
+    <value>Hesaplama Zamanlaması</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="ClearCacheOnLeave" xml:space="preserve">
+    <value>Özel Moddan Çıkınca Önbelleği Temizle</value>
+  </data>
+  <data name="ClearCacheOnLeaveDesc" xml:space="preserve">
+    <value>Özel fan kontrolü devre dışı bırakıldığında önbellekteki RPM ve sıcaklık durumunu temizler.</value>
+  </data>
+  <data name="CpuFan" xml:space="preserve">
+    <value>CPU Fanı</value>
+  </data>
+  <data name="CriticalTemp" xml:space="preserve">
+    <value>Kritik Sıcaklık</value>
+  </data>
+  <data name="FanRange" xml:space="preserve">
+    <value>Fan Aralığı</value>
+  </data>
+  <data name="MinimumSpeedPercent" xml:space="preserve">
+    <value>Minimum Fan Hızı</value>
+  </data>
+  <data name="SafetyFloorLegend" xml:space="preserve">
+    <value>Termal güvenlik tabanı</value>
+  </data>
+  <data name="MinimumSpeedPercentDesc" xml:space="preserve">
+    <value>Eğrinin isteyebileceği en düşük fan hızını maksimum RPM yüzdesi olarak ayarlar.</value>
+  </data>
+  <data name="MinimumSpeedPercentTooltip" xml:space="preserve">
+    <value>0 ile 100 arasında değer alır ve donanım kendi minimumunu zorlamadığı sürece 0 değeri fanın durmasına izin verir.</value>
+  </data>
+  <data name="WriteRpmInHundredsTooltip" xml:space="preserve">
+    <value>Hız adımı 100 RPM olduğunda otomatik etkinleşir ve diğer modellerde hız yazmaları fanı maksimuma çıkarmıyorsa etkinleştirmek fanları durdurur.</value>
+  </data>
+  <data name="FanRangeTooltip" xml:space="preserve">
+    <value>Donanım tarafından bildirildiği şekliyle bu fana verilebilecek en düşük ve en yüksek hız.</value>
+  </data>
+  <data name="FanSpeedStepTooltip" xml:space="preserve">
+    <value>Hız bu RPM artışı adımlarıyla değişir.</value>
+  </data>
+  <data name="FanSpeedStep" xml:space="preserve">
+    <value>Hız Adımı</value>
+  </data>
+  <data name="CriticalTempDesc" xml:space="preserve">
+    <value>Bu sıcaklık eşiğine (°C) ulaşıldığında mevcut fan eğrisinden bağımsız olarak maksimum fan hızını zorlar.</value>
+  </data>
+  <data name="CriticalTempSafety" xml:space="preserve">
+    <value>Güvenlik ve Geçersiz Kılmalar</value>
+  </data>
+  <data name="CurrentSpeed" xml:space="preserve">
+    <value>Mevcut Hız</value>
+  </data>
+  <data name="DebugMode" xml:space="preserve">
+    <value>Hata Ayıklama Modu</value>
+  </data>
+  <data name="DebugModeDesc" xml:space="preserve">
+    <value>Etkinleştirildiğinde ayrıntılı tanılama ve davranış günlükleri kaydeder.</value>
+  </data>
+  <data name="DeleteNode" xml:space="preserve">
+    <value>Bu noktayı sil</value>
+  </data>
+  <data name="DerivativeLookaheadSeconds" xml:space="preserve">
+    <value>Öngörülü İleri Bakış</value>
+  </data>
+  <data name="DerivativeLookaheadSecondsDesc" xml:space="preserve">
+    <value>Sıcaklık sıçraması algılandığında gelecekteki sıcaklığı öngörme süresi (s).</value>
+  </data>
+  <data name="CustomFanPowerModeWarningDescription" xml:space="preserve">
+    <value>Özel Fan Eğrisi etkin ancak Özel Mod'a geçene veya Ayarlar'da "Tüm Güç Modlarına Uygula" seçeneğini açana kadar etkin değildir.</value>
+  </data>
+  <data name="DerivativeSpikeThreshold" xml:space="preserve">
+    <value>Sıcaklık Sıçrama Eşiği</value>
+  </data>
+  <data name="DerivativeSpikeThresholdDesc" xml:space="preserve">
+    <value>Öngörülü soğutmayı tetiklemek için gereken sıcaklık değişim hızı eşiği (°C/s).</value>
+  </data>
+  <data name="EmaAlpha" xml:space="preserve">
+    <value>EMA Yumuşatma Katsayısı</value>
+  </data>
+  <data name="EmaAlphaDesc" xml:space="preserve">
+    <value>Üstel Hareketli Ortalama filtresindeki yeni sıcaklık okumalarının ağırlığını belirler, düşük değerler daha çok yumuşatır ama tepkiyi yavaşlatır.</value>
+  </data>
+  <data name="EmaDesc" xml:space="preserve">
+    <value>Üstel Hareketli Ortalama (EMA) filtresi kullanarak sıcaklık okuma dalgalanmalarını yumuşatır.</value>
+  </data>
+  <data name="EnableAcousticOffset" xml:space="preserve">
+    <value>Akustik Kaydırma</value>
+  </data>
+  <data name="EnableAcousticOffsetDesc" xml:space="preserve">
+    <value>Fan hedefleri birbirine çok yakın olduğunda hız kaydırması uygulayarak vuruntu frekanslarını ve rezonansı azaltır.</value>
+  </data>
+  <data name="EnableCurve" xml:space="preserve">
+    <value>Özel Fan Eğrisi</value>
+  </data>
+  <data name="EnableCurveDesc" xml:space="preserve">
+    <value>Devre dışı bırakıldığında varsayılan BIOS otomatik fan kontrolünü geri yükler.</value>
+  </data>
+  <data name="EnableCustomFanCurve" xml:space="preserve">
+    <value>Özel Fan Eğrisi</value>
+  </data>
+  <data name="EnableEma" xml:space="preserve">
+    <value>Sıcaklık Yumuşatma</value>
+  </data>
+  <data name="EnableHysteresis" xml:space="preserve">
+    <value>Histerezis</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApply" xml:space="preserve">
+    <value>Yazma Bastırmayı Etkinleştir</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>Hedef RPM değişimi belirtilen eşiğin altındaysa WMI güncellemelerini bastırır.</value>
+  </data>
+  <data name="EnablePredictiveEngine" xml:space="preserve">
+    <value>Öngörü Motoru</value>
+  </data>
+  <data name="EnableSmartAuto" xml:space="preserve">
+    <value>Smart Auto (Deneysel)</value>
+  </data>
+  <data name="EnableSpinUp" xml:space="preserve">
+    <value>Başlangıç Hızlandırması</value>
+  </data>
+  <data name="EnableSpinUpDesc" xml:space="preserve">
+    <value>Düşük hedeflere yerleşmeden önce statik sürtünmeyi aşmak için fanları kısa süreliğine yüksek hızda çalıştırır.</value>
+  </data>
+  <data name="EnableStepDownGlide" xml:space="preserve">
+    <value>Kademeli Yavaşlama</value>
+  </data>
+  <data name="EnableThermalSafetyNet" xml:space="preserve">
+    <value>Termal Güvenlik Ağı</value>
+  </data>
+  <data name="FanSpeed" xml:space="preserve">
+    <value>Fan Hızı</value>
+  </data>
+  <data name="ForceRefreshOnEnable" xml:space="preserve">
+    <value>Etkinleştirince Zorla Yenile</value>
+  </data>
+  <data name="ForceRefreshOnEnableDesc" xml:space="preserve">
+    <value>Özel eğri etkinleştirildiğinde donanım soğutma durumunu hemen eşitler.</value>
+  </data>
+  <data name="ForceRefreshOnSwitch" xml:space="preserve">
+    <value>Mod Değişiminde Zorla Yenile</value>
+  </data>
+  <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
+    <value>Güç modlarını değiştirdikten sonra özel fan eğrisi hedeflerini yeniden uygular.</value>
+  </data>
+  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
+    <value>Hedef 0 İken Zorla Yaz</value>
+  </data>
+  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
+    <value>Fanların tamamen durmasını sağlamak için hedef RPM 0 olduğunda EC'ye yazmayı zorlar.</value>
+  </data>
+  <data name="FullSpeedActive" xml:space="preserve">
+    <value>Tam Hız...</value>
+  </data>
+  <data name="FuzzyLogicEngine" xml:space="preserve">
+    <value>Bulanık Mantık</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="GpuFan" xml:space="preserve">
+    <value>GPU Fanı</value>
+  </data>
+  <data name="Hysteresis" xml:space="preserve">
+    <value>Histerezis</value>
+  </data>
+  <data name="HysteresisDeadzoneTemp" xml:space="preserve">
+    <value>Histerezis Ölü Bölge Sıcaklığı</value>
+  </data>
+  <data name="HysteresisDeadzoneTempDesc" xml:space="preserve">
+    <value>Sıcaklık bir eğri noktası çevresinde dalgalanırken fan hızı salınımını önleyen sıcaklık tamponu (°C).</value>
+  </data>
+  <data name="HysteresisDesc" xml:space="preserve">
+    <value>Sıcaklık değişiklikleri küçük olduğunda hedef hızları koruyarak fan davranışını yumuşatır.</value>
+  </data>
+  <data name="IgnoreZeroTemp" xml:space="preserve">
+    <value>Sıfır Sıcaklığı Yoksay</value>
+  </data>
+  <data name="IgnoreZeroTempDesc" xml:space="preserve">
+    <value>Sıcaklık sensörleri geçici olarak sıfır döndürdüğünde hız hesaplamalarını atlar.</value>
+  </data>
+  <data name="LiveMonitor" xml:space="preserve">
+    <value>Canlı İzleme</value>
+  </data>
+  <data name="MaxSpeed" xml:space="preserve">
+    <value>Maks. Hız</value>
+  </data>
+  <data name="MaxSpeedTooltip" xml:space="preserve">
+    <value>Tüm fanları maksimum hızda çalıştırır.</value>
+  </data>
+  <data name="MinimumRpmChangeToApply" xml:space="preserve">
+    <value>Uygulanacak Minimum RPM Değişimi</value>
+  </data>
+  <data name="MinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>WMI çağrı yükünü azaltmak için hedef RPM değişimi bu değerden küçükse WMI yazmalarını bastırır.</value>
+  </data>
+  <data name="ModeSwitch" xml:space="preserve">
+    <value>Mod Değişimi</value>
+  </data>
+  <data name="ModeSwitchTitle" xml:space="preserve">
+    <value>Mod Değişim Davranışı</value>
+  </data>
+  <data name="PredictiveEngine" xml:space="preserve">
+    <value>Öngörü Motoru</value>
+  </data>
+  <data name="PredictiveEngineDesc" xml:space="preserve">
+    <value>Değişim hızına göre sıcaklık sıçramalarını öngörür ve fanları önceden hızlandırır.</value>
+  </data>
+  <data name="ProbingHardware" xml:space="preserve">
+    <value>Donanım taranıyor...</value>
+  </data>
+  <data name="RecoverCurve" xml:space="preserve">
+    <value>Özel Eğriyi Geri Yükle</value>
+  </data>
+  <data name="RefreshCount" xml:space="preserve">
+    <value>Yenileme Sayısı</value>
+  </data>
+  <data name="RefreshCountDesc" xml:space="preserve">
+    <value>Güç modu değişiminden sonra yürütülen yenileme döngüsü sayısı.</value>
+  </data>
+  <data name="RefreshInterval" xml:space="preserve">
+    <value>Yenileme Aralığı</value>
+  </data>
+  <data name="RefreshIntervalDesc" xml:space="preserve">
+    <value>Birden çok yenileme döngüsü arasındaki gecikme (ms).</value>
+  </data>
+  <data name="ResetToDefaults" xml:space="preserve">
+    <value>Varsayılanlara Sıfırla</value>
+  </data>
+  <data name="ResetToDefaultsDesc" xml:space="preserve">
+    <value>Tüm özel fan eğrisi ayarlarını orijinal fabrika değerlerine döndürür.</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTemp" xml:space="preserve">
+    <value>Güvenli Minimum Fan Yüzdesi</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTempDesc" xml:space="preserve">
+    <value>Güvenli maksimum sıcaklığa ulaşıldığında garanti edilen minimum fan hızı yüzdesi.</value>
+  </data>
+  <data name="SafeMaxTemp" xml:space="preserve">
+    <value>Güvenli Maksimum Sıcaklık</value>
+  </data>
+  <data name="SafeMaxTempDesc" xml:space="preserve">
+    <value>Güvenlik ağının maksimum güvenlik fan hızı tabanını uyguladığı sıcaklık eşiği (°C).</value>
+  </data>
+  <data name="SafeMinTemp" xml:space="preserve">
+    <value>Güvenli Minimum Sıcaklık</value>
+  </data>
+  <data name="SafeMinTempDesc" xml:space="preserve">
+    <value>Üzerinde güvenlik ağı hız tabanının yukarı doğru ölçeklenmeye başladığı sıcaklık eşiği (°C).</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="SaveHint" xml:space="preserve">
+    <value>Değişiklikler Kaydet'e tıklandıktan hemen sonra geçerli olur.</value>
+  </data>
+  <data name="SensorAndCalc" xml:space="preserve">
+    <value>Sensör ve Hesaplama</value>
+  </data>
+  <data name="SensorInterval" xml:space="preserve">
+    <value>Sensör Yoklama Aralığı</value>
+  </data>
+  <data name="SensorIntervalDesc" xml:space="preserve">
+    <value>Sıcaklık sensörü verilerini yoklama aralığı (ms).</value>
+  </data>
+  <data name="SensorPolling" xml:space="preserve">
+    <value>Sensör Yoklama</value>
+  </data>
+  <data name="SensorSource" xml:space="preserve">
+    <value>Sensör Kaynağı</value>
+  </data>
+  <data name="SensorSourceAverageCpuGpu" xml:space="preserve">
+    <value>CPU / GPU Ortalaması</value>
+  </data>
+  <data name="SensorSourceDefault" xml:space="preserve">
+    <value>Sistem Varsayılanı (Otomatik)</value>
+  </data>
+  <data name="SensorSourceDesc" xml:space="preserve">
+    <value>Bu fan eğrisinin izlediği sıcaklık sensörünü seçer.</value>
+  </data>
+  <data name="SensorSourceMaxCpuGpu" xml:space="preserve">
+    <value>CPU / GPU Maksimumu</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="SettingsTooltip" xml:space="preserve">
+    <value>Ayarlar panelini açar.</value>
+  </data>
+  <data name="SmartAutoDashboardSubtitle" xml:space="preserve">
+    <value>Otonom termal denetleyici gerçek zamanlı sıcaklık ve güç tüketimine göre fan hızlarını yönetirken manuel fan eğrileri devre dışıdır.</value>
+  </data>
+  <data name="SmartAutoDashboardTitle" xml:space="preserve">
+    <value>Otonom Termal Kontrol</value>
+  </data>
+  <data name="SmartAutoDecision" xml:space="preserve">
+    <value>Karar:</value>
+  </data>
+  <data name="SmartAutoDescription" xml:space="preserve">
+    <value>Manuel eğrileri atlayarak gerçek zamanlı sıcaklık ve güç tüketimine dayalı bulanık mantıkla fan hızlarını otonom olarak yönetir.</value>
+  </data>
+  <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
+    <value>Donanım desteklenmiyor.</value>
+  </data>
+  <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
+    <value>Etkin değil (Özel Mod veya "Tüm Güç Modlarına Uygula" gerektirir).</value>
+  </data>
+  <data name="SmartAutoPowerLoad" xml:space="preserve">
+    <value>Güç Yükü:</value>
+  </data>
+  <data name="SmartAutoTargetOutput" xml:space="preserve">
+    <value>Fan Hızı:</value>
+  </data>
+  <data name="SmartAutoThermalState" xml:space="preserve">
+    <value>Termal Durum:</value>
+  </data>
+  <data name="SpinUpBoost" xml:space="preserve">
+    <value>Başlangıç Hızlandırması</value>
+  </data>
+  <data name="SpinUpDesc" xml:space="preserve">
+    <value>Durmuş bir fanı hedef hıza yerleşmeden önce statik sürtünmeyi aşmak için kısa süreliğine daha yüksek başlangıç RPM'inde çalıştırır.</value>
+  </data>
+  <data name="SpinUpDuration" xml:space="preserve">
+    <value>Başlangıç Süresi</value>
+  </data>
+  <data name="SpinUpDurationDesc" xml:space="preserve">
+    <value>Başlangıç hızlandırma aşamasının süresi (ms).</value>
+  </data>
+  <data name="SpinUpRpm" xml:space="preserve">
+    <value>Başlangıç RPM</value>
+  </data>
+  <data name="SpinUpRpmDesc" xml:space="preserve">
+    <value>Başlangıç hızlandırma aşamasında uygulanan hedef RPM.</value>
+  </data>
+  <data name="StepDownGlideDesc" xml:space="preserve">
+    <value>Ani ses değişimlerini önlemek için fanın kademeli yavaşlamasını sağlar.</value>
+  </data>
+  <data name="StepDownGliding" xml:space="preserve">
+    <value>Kademeli Yavaşlama</value>
+  </data>
+  <data name="StepDownRate" xml:space="preserve">
+    <value>Kademeli Yavaşlama Hızı</value>
+  </data>
+  <data name="StepDownRateDesc" xml:space="preserve">
+    <value>Soğurken saniye başına izin verilen maksimum RPM düşüşü.</value>
+  </data>
+  <data name="StepDownSpamDelta" xml:space="preserve">
+    <value>Yavaşlama Koruma Farkı</value>
+  </data>
+  <data name="StepDownSpamDeltaDesc" xml:space="preserve">
+    <value>Yavaşlama sırasında WMI güncellenmeden önce gereken minimum hedef RPM değişimi.</value>
+  </data>
+  <data name="SyncFanLevel" xml:space="preserve">
+    <value>Fan Seviyesini Eşitle</value>
+  </data>
+  <data name="SyncFanLevelDesc" xml:space="preserve">
+    <value>Tüm fanları hesaplanan en yüksek hız hedefine eşitler.</value>
+  </data>
+  <data name="SystemFan" xml:space="preserve">
+    <value>Sistem Fanı</value>
+  </data>
+  <data name="TargetSpeed" xml:space="preserve">
+    <value>Hedef Hız</value>
+  </data>
+  <data name="Temperature" xml:space="preserve">
+    <value>Sıcaklık</value>
+  </data>
+  <data name="ThermalSafetyNetDesc" xml:space="preserve">
+    <value>Sıcaklıkla fan hızının yükselmesini sağlar ve güvenli minimum fan yüzdesini uygular.</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>İnce Ayar</value>
+  </data>
+  <data name="UiAndMonitoring" xml:space="preserve">
+    <value>Arayüz ve İzleme</value>
+  </data>
+  <data name="UiDebounceDelay" xml:space="preserve">
+    <value>Arayüz Kaydetme Gecikmesi</value>
+  </data>
+  <data name="UiDebounceDelayDesc" xml:space="preserve">
+    <value>Eğri noktası ayarlandıktan sonra yapılandırma değişikliklerini diske yazmadan önceki gecikme (ms).</value>
+  </data>
+  <data name="UiUpdateInterval" xml:space="preserve">
+    <value>Arayüz Güncelleme Aralığı</value>
+  </data>
+  <data name="UiUpdateIntervalDesc" xml:space="preserve">
+    <value>İzleme paneli için yenileme aralığı (ms).</value>
+  </data>
+  <data name="UseCachedSnapshot" xml:space="preserve">
+    <value>Zorla Yenilemede Önbellek Anlık Görüntüsü Kullan</value>
+  </data>
+  <data name="UseCachedSnapshotDesc" xml:space="preserve">
+    <value>Zorla yenileme sırasında yeni yoklama döngüsünü beklemek yerine önbellekteki sensör görüntüsünü kullanır.</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Özel Fan Eğrisi (WMI)</value>
+  </data>
+  <data name="HardwareSensorsWarningDescription" xml:space="preserve">
+    <value>Özel Fan Eğrisi'nin çalışması için ayarlarda donanım sensörleri arka plan yoklaması etkinleştirilmelidir.</value>
+  </data>
+  <data name="PawnIOWarningDescription" xml:space="preserve">
+    <value>Donanım sensörlerini kullanmak için önce PawnIO kurmalısınız!</value>
+  </data>
+  <data name="WriteEachCycle" xml:space="preserve">
+    <value>Tam Hızda Her Döngüde Maksimum Yaz</value>
+  </data>
+  <data name="WriteEachCycleDesc" xml:space="preserve">
+    <value>Tam hız modunda her hesaplama döngüsünde maksimum RPM yazar.</value>
+  </data>
+</root>

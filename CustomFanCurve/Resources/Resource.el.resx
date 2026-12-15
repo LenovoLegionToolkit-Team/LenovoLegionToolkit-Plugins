@@ -1,0 +1,576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AcousticOffsetAddRpm" xml:space="preserve">
+    <value>Τιμή ακουστικής μετατόπισης</value>
+  </data>
+  <data name="AcousticOffsetAddRpmDesc" xml:space="preserve">
+    <value>Μετατόπιση στόχου RPM που προστίθεται στον δευτερεύοντα ανεμιστήρα για μείωση του αρμονικού συντονισμού.</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpm" xml:space="preserve">
+    <value>Διαφορά ακουστικής μετατόπισης</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpmDesc" xml:space="preserve">
+    <value>Μέγιστη διαφορά στόχου RPM μεταξύ ανεμιστήρων κάτω από την οποία ενεργοποιείται η ακουστική μετατόπιση.</value>
+  </data>
+  <data name="AcousticTuning" xml:space="preserve">
+    <value>Ακουστική μετατόπιση</value>
+  </data>
+  <data name="AddNodeTooltip" xml:space="preserve">
+    <value>Προσθήκη νέου κόμβου</value>
+  </data>
+  <data name="Advanced" xml:space="preserve">
+    <value>Για προχωρημένους</value>
+  </data>
+  <data name="AlwaysWriteRpm" xml:space="preserve">
+    <value>Πάντα εγγραφή RPM</value>
+  </data>
+  <data name="AlwaysWriteRpmDesc" xml:space="preserve">
+    <value>Επιβάλλει την εγγραφή του στόχου RPM στον EC σε κάθε κύκλο υπολογισμού ανεξάρτητα από αλλαγές ταχύτητας.</value>
+  </data>
+  <data name="WriteRpmInHundreds" xml:space="preserve">
+    <value>Εγγραφή RPM σε εκατοντάδες</value>
+  </data>
+  <data name="WriteRpmInHundredsDesc" xml:space="preserve">
+    <value>Επιβάλλει την εγγραφή ταχύτητας σε μονάδες 100 RPM αντί για ακατέργαστα RPM για υλικολογισμικό που αναμένει εκατοντάδες.</value>
+  </data>
+  <data name="ApplyToAllModes" xml:space="preserve">
+    <value>Εφαρμογή σε όλες τις λειτουργίες ισχύος</value>
+  </data>
+  <data name="ApplyToAllModesDesc" xml:space="preserve">
+    <value>Ενεργοποιεί τον προσαρμοσμένο έλεγχο ανεμιστήρων σε όλες τις λειτουργίες ισχύος.</value>
+  </data>
+  <data name="CalcInterval" xml:space="preserve">
+    <value>Διάστημα υπολογισμού RPM</value>
+  </data>
+  <data name="CalcIntervalDesc" xml:space="preserve">
+    <value>Ελάχιστη καθυστέρηση (ms) μεταξύ επανυπολογισμών ταχύτητας.</value>
+  </data>
+  <data name="CalcScheduling" xml:space="preserve">
+    <value>Προγραμματισμός υπολογισμού</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Ακύρωση</value>
+  </data>
+  <data name="ClearCacheOnLeave" xml:space="preserve">
+    <value>Εκκαθάριση cache κατά την έξοδο από προσαρμοσμένη λειτουργία</value>
+  </data>
+  <data name="ClearCacheOnLeaveDesc" xml:space="preserve">
+    <value>Εκκαθαρίζει την αποθηκευμένη κατάσταση RPM και θερμοκρασίας όταν απενεργοποιείται ο προσαρμοσμένος έλεγχος.</value>
+  </data>
+  <data name="CpuFan" xml:space="preserve">
+    <value>Ανεμιστήρας CPU</value>
+  </data>
+  <data name="CriticalTemp" xml:space="preserve">
+    <value>Κρίσιμη θερμοκρασία</value>
+  </data>
+  <data name="FanRange" xml:space="preserve">
+    <value>Εύρος ανεμιστήρα</value>
+  </data>
+  <data name="MinimumSpeedPercent" xml:space="preserve">
+    <value>Ελάχιστη ταχύτητα ανεμιστήρα</value>
+  </data>
+  <data name="SafetyFloorLegend" xml:space="preserve">
+    <value>Θερμικό κατώτατο όριο ασφαλείας</value>
+  </data>
+  <data name="MinimumSpeedPercentDesc" xml:space="preserve">
+    <value>Ορίζει τη χαμηλότερη ταχύτητα που μπορεί να δώσει η καμπύλη ως ποσοστό των μέγιστων RPM.</value>
+  </data>
+  <data name="MinimumSpeedPercentTooltip" xml:space="preserve">
+    <value>Δέχεται 0 έως 100 όπου το 0 επιτρέπει τη διακοπή του ανεμιστήρα, εκτός αν το υλικό επιβάλλει δικό του ελάχιστο.</value>
+  </data>
+  <data name="WriteRpmInHundredsTooltip" xml:space="preserve">
+    <value>Ενεργοποιείται αυτόματα με βήμα ταχύτητας 100 RPM, ενώ η ενεργοποίηση σε άλλα μοντέλα σταματά τους ανεμιστήρες εκτός αν οι εγγραφές τους φτάνουν στο μέγιστο.</value>
+  </data>
+  <data name="FanRangeTooltip" xml:space="preserve">
+    <value>Η χαμηλότερη και υψηλότερη ταχύτητα που μπορεί να δοθεί σε αυτόν τον ανεμιστήρα σύμφωνα με το υλικό.</value>
+  </data>
+  <data name="FanSpeedStepTooltip" xml:space="preserve">
+    <value>Η ταχύτητα μεταβάλλεται σε βήματα αυτού του αριθμού RPM.</value>
+  </data>
+  <data name="FanSpeedStep" xml:space="preserve">
+    <value>Βήμα ταχύτητας</value>
+  </data>
+  <data name="CriticalTempDesc" xml:space="preserve">
+    <value>Επιβάλλει τη μέγιστη ταχύτητα ανεμιστήρων ανεξάρτητα από την καμπύλη μόλις επιτευχθεί αυτό το όριο (°C).</value>
+  </data>
+  <data name="CriticalTempSafety" xml:space="preserve">
+    <value>Ασφάλεια και παρακάμψεις</value>
+  </data>
+  <data name="CurrentSpeed" xml:space="preserve">
+    <value>Τρέχουσα ταχύτητα</value>
+  </data>
+  <data name="DebugMode" xml:space="preserve">
+    <value>Λειτουργία εντοπισμού σφαλμάτων</value>
+  </data>
+  <data name="DebugModeDesc" xml:space="preserve">
+    <value>Καταγράφει αναλυτικά διαγνωστικά και αρχεία συμπεριφοράς όταν είναι ενεργοποιημένη.</value>
+  </data>
+  <data name="DeleteNode" xml:space="preserve">
+    <value>Διαγραφή αυτού του κόμβου</value>
+  </data>
+  <data name="DerivativeLookaheadSeconds" xml:space="preserve">
+    <value>Προγνωστική πρόβλεψη</value>
+  </data>
+  <data name="DerivativeLookaheadSecondsDesc" xml:space="preserve">
+    <value>Χρονικό διάστημα (s) πρόβλεψης μελλοντικών θερμοκρασιών όταν εντοπίζεται απότομη αύξηση.</value>
+  </data>
+  <data name="CustomFanPowerModeWarningDescription" xml:space="preserve">
+    <value>Η προσαρμοσμένη καμπύλη ανεμιστήρων είναι ενεργοποιημένη αλλά ανενεργή έως ότου μεταβείτε σε Προσαρμοσμένη λειτουργία ή ενεργοποιήσετε το «Εφαρμογή σε όλες τις λειτουργίες ισχύος» στις Ρυθμίσεις.</value>
+  </data>
+  <data name="DerivativeSpikeThreshold" xml:space="preserve">
+    <value>Όριο αιχμής θερμοκρασίας</value>
+  </data>
+  <data name="DerivativeSpikeThresholdDesc" xml:space="preserve">
+    <value>Απαιτούμενος ρυθμός μεταβολής θερμοκρασίας (°C/s) για ενεργοποίηση της προγνωστικής ψύξης.</value>
+  </data>
+  <data name="EmaAlpha" xml:space="preserve">
+    <value>Συντελεστής εξομάλυνσης EMA</value>
+  </data>
+  <data name="EmaAlphaDesc" xml:space="preserve">
+    <value>Ελέγχει τη βαρύτητα των νέων ενδείξεων θερμοκρασίας στο φίλτρο EMA όπου μικρότερες τιμές εξομαλύνουν περισσότερο με πιο αργή απόκριση.</value>
+  </data>
+  <data name="EmaDesc" xml:space="preserve">
+    <value>Εξομαλύνει τις διακυμάνσεις των ενδείξεων θερμοκρασίας με φίλτρο εκθετικού κινητού μέσου όρου (EMA).</value>
+  </data>
+  <data name="EnableAcousticOffset" xml:space="preserve">
+    <value>Ακουστική μετατόπιση</value>
+  </data>
+  <data name="EnableAcousticOffsetDesc" xml:space="preserve">
+    <value>Μειώνει τους ακουστούς παλμούς και τον αρμονικό συντονισμό εφαρμόζοντας μετατόπιση ταχύτητας όταν οι στόχοι μοιάζουν πολύ.</value>
+  </data>
+  <data name="EnableCurve" xml:space="preserve">
+    <value>Προσαρμοσμένη καμπύλη ανεμιστήρων</value>
+  </data>
+  <data name="EnableCurveDesc" xml:space="preserve">
+    <value>Επαναφέρει τον προεπιλεγμένο αυτόματο έλεγχο BIOS όταν απενεργοποιείται.</value>
+  </data>
+  <data name="EnableCustomFanCurve" xml:space="preserve">
+    <value>Προσαρμοσμένη καμπύλη ανεμιστήρων</value>
+  </data>
+  <data name="EnableEma" xml:space="preserve">
+    <value>Εξομάλυνση θερμοκρασίας</value>
+  </data>
+  <data name="EnableHysteresis" xml:space="preserve">
+    <value>Υστέρηση</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApply" xml:space="preserve">
+    <value>Ενεργοποίηση καταστολής εγγραφής</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>Παραλείπει ενημερώσεις WMI αν η μεταβολή των στόχων RPM είναι κάτω από το καθορισμένο όριο.</value>
+  </data>
+  <data name="EnablePredictiveEngine" xml:space="preserve">
+    <value>Προγνωστική μηχανή</value>
+  </data>
+  <data name="EnableSmartAuto" xml:space="preserve">
+    <value>Smart Auto (Πειραματικό)</value>
+  </data>
+  <data name="EnableSpinUp" xml:space="preserve">
+    <value>Ώθηση εκκίνησης</value>
+  </data>
+  <data name="EnableSpinUpDesc" xml:space="preserve">
+    <value>Επιταχύνει σύντομα τους ανεμιστήρες για να υπερνικηθεί η στατική τριβή πριν σταθεροποιηθούν σε χαμηλούς στόχους.</value>
+  </data>
+  <data name="EnableStepDownGlide" xml:space="preserve">
+    <value>Ομαλή επιβράδυνση</value>
+  </data>
+  <data name="EnableThermalSafetyNet" xml:space="preserve">
+    <value>Δίχτυ θερμικής ασφάλειας</value>
+  </data>
+  <data name="FanSpeed" xml:space="preserve">
+    <value>Ταχύτητα ανεμιστήρα</value>
+  </data>
+  <data name="ForceRefreshOnEnable" xml:space="preserve">
+    <value>Αναγκαστική ανανέωση στην ενεργοποίηση</value>
+  </data>
+  <data name="ForceRefreshOnEnableDesc" xml:space="preserve">
+    <value>Συγχρονίζει αμέσως την κατάσταση ψύξης του υλικού κατά την ενεργοποίηση της προσαρμοσμένης καμπύλης.</value>
+  </data>
+  <data name="ForceRefreshOnSwitch" xml:space="preserve">
+    <value>Αναγκαστική ανανέωση στην αλλαγή λειτουργίας</value>
+  </data>
+  <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
+    <value>Εφαρμόζει ξανά τους στόχους της προσαρμοσμένης καμπύλης μετά την αλλαγή λειτουργίας ισχύος.</value>
+  </data>
+  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
+    <value>Αναγκαστική εγγραφή όταν ο στόχος είναι 0</value>
+  </data>
+  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
+    <value>Επιβάλλει εγγραφή στον EC όταν ο στόχος RPM είναι 0 ώστε να διασφαλιστεί η πλήρης διακοπή των ανεμιστήρων.</value>
+  </data>
+  <data name="FullSpeedActive" xml:space="preserve">
+    <value>Πλήρης ταχύτητα...</value>
+  </data>
+  <data name="FuzzyLogicEngine" xml:space="preserve">
+    <value>Ασαφής λογική</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Γενικά</value>
+  </data>
+  <data name="GpuFan" xml:space="preserve">
+    <value>Ανεμιστήρας GPU</value>
+  </data>
+  <data name="Hysteresis" xml:space="preserve">
+    <value>Υστέρηση</value>
+  </data>
+  <data name="HysteresisDeadzoneTemp" xml:space="preserve">
+    <value>Νεκρή ζώνη υστέρησης</value>
+  </data>
+  <data name="HysteresisDeadzoneTempDesc" xml:space="preserve">
+    <value>Περιθώριο θερμοκρασίας (°C) για αποφυγή ταλαντώσεων όταν η θερμοκρασία κυμαίνεται γύρω από ένα σημείο.</value>
+  </data>
+  <data name="HysteresisDesc" xml:space="preserve">
+    <value>Εξομαλύνει τη συμπεριφορά του ανεμιστήρα διατηρώντας τις ταχύτητες στόχου σε μικρές μεταβολές θερμοκρασίας.</value>
+  </data>
+  <data name="IgnoreZeroTemp" xml:space="preserve">
+    <value>Αγνόηση μηδενικής θερμοκρασίας</value>
+  </data>
+  <data name="IgnoreZeroTempDesc" xml:space="preserve">
+    <value>Παραλείπει υπολογισμούς ταχύτητας όταν οι αισθητήρες θερμοκρασίας επιστρέφουν προσωρινά μηδέν.</value>
+  </data>
+  <data name="LiveMonitor" xml:space="preserve">
+    <value>Ζωντανή παρακολούθηση</value>
+  </data>
+  <data name="MaxSpeed" xml:space="preserve">
+    <value>Μέγιστη ταχύτητα</value>
+  </data>
+  <data name="MaxSpeedTooltip" xml:space="preserve">
+    <value>Λειτουργεί όλους τους ανεμιστήρες στη μέγιστη ταχύτητα.</value>
+  </data>
+  <data name="MinimumRpmChangeToApply" xml:space="preserve">
+    <value>Ελάχιστη μεταβολή RPM για εφαρμογή</value>
+  </data>
+  <data name="MinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>Παραλείπει εγγραφές στο WMI αν η μεταβολή των στόχων RPM είναι μικρότερη από αυτή την τιμή για μείωση κλήσεων.</value>
+  </data>
+  <data name="ModeSwitch" xml:space="preserve">
+    <value>Αλλαγή λειτουργίας</value>
+  </data>
+  <data name="ModeSwitchTitle" xml:space="preserve">
+    <value>Συμπεριφορά αλλαγής λειτουργίας</value>
+  </data>
+  <data name="PredictiveEngine" xml:space="preserve">
+    <value>Προγνωστική μηχανή</value>
+  </data>
+  <data name="PredictiveEngineDesc" xml:space="preserve">
+    <value>Προβλέπει αιχμές θερμοκρασίας από τον ρυθμό μεταβολής και επιταχύνει προληπτικά τους ανεμιστήρες.</value>
+  </data>
+  <data name="ProbingHardware" xml:space="preserve">
+    <value>Ανίχνευση υλικού...</value>
+  </data>
+  <data name="RecoverCurve" xml:space="preserve">
+    <value>Επαναφορά προσαρμοσμένης καμπύλης</value>
+  </data>
+  <data name="RefreshCount" xml:space="preserve">
+    <value>Αριθμός ανανεώσεων</value>
+  </data>
+  <data name="RefreshCountDesc" xml:space="preserve">
+    <value>Αριθμός κύκλων ανανέωσης που εκτελούνται μετά από αλλαγή λειτουργίας ισχύος.</value>
+  </data>
+  <data name="RefreshInterval" xml:space="preserve">
+    <value>Διάστημα ανανέωσης</value>
+  </data>
+  <data name="RefreshIntervalDesc" xml:space="preserve">
+    <value>Καθυστέρηση (ms) μεταξύ πολλαπλών κύκλων ανανέωσης.</value>
+  </data>
+  <data name="ResetToDefaults" xml:space="preserve">
+    <value>Επαναφορά προεπιλογών</value>
+  </data>
+  <data name="ResetToDefaultsDesc" xml:space="preserve">
+    <value>Επαναφέρει όλες τις ρυθμίσεις της προσαρμοσμένης καμπύλης στις αρχικές εργοστασιακές τιμές.</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTemp" xml:space="preserve">
+    <value>Ασφαλές ελάχιστο ποσοστό ανεμιστήρα</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTempDesc" xml:space="preserve">
+    <value>Εγγυημένο ελάχιστο ποσοστό ταχύτητας ανεμιστήρα όταν επιτυγχάνεται η ασφαλής μέγιστη θερμοκρασία.</value>
+  </data>
+  <data name="SafeMaxTemp" xml:space="preserve">
+    <value>Ασφαλής μέγιστη θερμοκρασία</value>
+  </data>
+  <data name="SafeMaxTempDesc" xml:space="preserve">
+    <value>Όριο θερμοκρασίας (°C) στο οποίο το δίχτυ ασφαλείας επιβάλλει το μέγιστο ασφαλές κατώτατο όριο ταχύτητας.</value>
+  </data>
+  <data name="SafeMinTemp" xml:space="preserve">
+    <value>Ασφαλής ελάχιστη θερμοκρασία</value>
+  </data>
+  <data name="SafeMinTempDesc" xml:space="preserve">
+    <value>Όριο θερμοκρασίας (°C) πάνω από το οποίο το ασφαλές κατώτατο όριο ταχύτητας αρχίζει να ανεβαίνει.</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Αποθήκευση</value>
+  </data>
+  <data name="SaveHint" xml:space="preserve">
+    <value>Οι αλλαγές τίθενται σε ισχύ αμέσως μετά το κλικ στην Αποθήκευση.</value>
+  </data>
+  <data name="SensorAndCalc" xml:space="preserve">
+    <value>Αισθητήρας και υπολογισμός</value>
+  </data>
+  <data name="SensorInterval" xml:space="preserve">
+    <value>Διάστημα ελέγχου αισθητήρα</value>
+  </data>
+  <data name="SensorIntervalDesc" xml:space="preserve">
+    <value>Διάστημα (ms) για την ανάγνωση δεδομένων αισθητήρα θερμοκρασίας.</value>
+  </data>
+  <data name="SensorPolling" xml:space="preserve">
+    <value>Έλεγχος αισθητήρων</value>
+  </data>
+  <data name="SensorSource" xml:space="preserve">
+    <value>Πηγή αισθητήρα</value>
+  </data>
+  <data name="SensorSourceAverageCpuGpu" xml:space="preserve">
+    <value>Μέσος όρος CPU / GPU</value>
+  </data>
+  <data name="SensorSourceDefault" xml:space="preserve">
+    <value>Προεπιλογή συστήματος (Αυτόματο)</value>
+  </data>
+  <data name="SensorSourceDesc" xml:space="preserve">
+    <value>Επιλέγει τον αισθητήρα θερμοκρασίας που παρακολουθεί αυτή η καμπύλη ανεμιστήρα.</value>
+  </data>
+  <data name="SensorSourceMaxCpuGpu" xml:space="preserve">
+    <value>Μέγιστο CPU / GPU</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Ρυθμίσεις</value>
+  </data>
+  <data name="SettingsTooltip" xml:space="preserve">
+    <value>Ανοίγει το πλαίσιο ρυθμίσεων.</value>
+  </data>
+  <data name="SmartAutoDashboardSubtitle" xml:space="preserve">
+    <value>Οι χειροκίνητες καμπύλες είναι απενεργοποιημένες ενώ ο αυτόνομος θερμικός ελεγκτής διαχειρίζεται τους ανεμιστήρες από τη θερμοκρασία και την κατανάλωση σε πραγματικό χρόνο.</value>
+  </data>
+  <data name="SmartAutoDashboardTitle" xml:space="preserve">
+    <value>Αυτόνομος θερμικός έλεγχος</value>
+  </data>
+  <data name="SmartAutoDecision" xml:space="preserve">
+    <value>Απόφαση:</value>
+  </data>
+  <data name="SmartAutoDescription" xml:space="preserve">
+    <value>Διαχειρίζεται αυτόνομα τις ταχύτητες ανεμιστήρων με ασαφή λογική από τη θερμοκρασία και την κατανάλωση σε πραγματικό χρόνο παρακάμπτοντας τις χειροκίνητες καμπύλες.</value>
+  </data>
+  <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
+    <value>Το υλικό δεν υποστηρίζεται.</value>
+  </data>
+  <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
+    <value>Ανενεργό (απαιτεί Προσαρμοσμένη λειτουργία ή «Εφαρμογή σε όλες τις λειτουργίες ισχύος»).</value>
+  </data>
+  <data name="SmartAutoPowerLoad" xml:space="preserve">
+    <value>Φορτίο ισχύος:</value>
+  </data>
+  <data name="SmartAutoTargetOutput" xml:space="preserve">
+    <value>Ταχύτητα ανεμιστήρα:</value>
+  </data>
+  <data name="SmartAutoThermalState" xml:space="preserve">
+    <value>Θερμική κατάσταση:</value>
+  </data>
+  <data name="SpinUpBoost" xml:space="preserve">
+    <value>Ώθηση εκκίνησης</value>
+  </data>
+  <data name="SpinUpDesc" xml:space="preserve">
+    <value>Λειτουργεί σύντομα έναν σταματημένο ανεμιστήρα σε υψηλότερες αρχικές RPM για να υπερνικήσει τη στατική τριβή πριν σταθεροποιηθεί στον στόχο.</value>
+  </data>
+  <data name="SpinUpDuration" xml:space="preserve">
+    <value>Διάρκεια εκκίνησης</value>
+  </data>
+  <data name="SpinUpDurationDesc" xml:space="preserve">
+    <value>Διάρκεια (ms) της φάσης ώθησης εκκίνησης.</value>
+  </data>
+  <data name="SpinUpRpm" xml:space="preserve">
+    <value>RPM εκκίνησης</value>
+  </data>
+  <data name="SpinUpRpmDesc" xml:space="preserve">
+    <value>Στόχος RPM που εφαρμόζεται κατά τη φάση ώθησης εκκίνησης.</value>
+  </data>
+  <data name="StepDownGlideDesc" xml:space="preserve">
+    <value>Ενεργοποιεί τη σταδιακή επιβράδυνση του ανεμιστήρα για αποφυγή απότομων αλλαγών θορύβου.</value>
+  </data>
+  <data name="StepDownGliding" xml:space="preserve">
+    <value>Ομαλή επιβράδυνση</value>
+  </data>
+  <data name="StepDownRate" xml:space="preserve">
+    <value>Ρυθμός ομαλής επιβράδυνσης</value>
+  </data>
+  <data name="StepDownRateDesc" xml:space="preserve">
+    <value>Μέγιστη πτώση RPM ανά δευτερόλεπτο κατά την ψύξη.</value>
+  </data>
+  <data name="StepDownSpamDelta" xml:space="preserve">
+    <value>Διαφορά προστασίας επιβράδυνσης</value>
+  </data>
+  <data name="StepDownSpamDeltaDesc" xml:space="preserve">
+    <value>Ελάχιστη μεταβολή στόχου RPM που απαιτείται πριν την ενημέρωση του WMI κατά την επιβράδυνση.</value>
+  </data>
+  <data name="SyncFanLevel" xml:space="preserve">
+    <value>Συγχρονισμός επιπέδου ανεμιστήρων</value>
+  </data>
+  <data name="SyncFanLevelDesc" xml:space="preserve">
+    <value>Συγχρονίζει όλους τους ανεμιστήρες στον υψηλότερο υπολογισμένο στόχο ταχύτητας.</value>
+  </data>
+  <data name="SystemFan" xml:space="preserve">
+    <value>Ανεμιστήρας συστήματος</value>
+  </data>
+  <data name="TargetSpeed" xml:space="preserve">
+    <value>Ταχύτητα στόχου</value>
+  </data>
+  <data name="Temperature" xml:space="preserve">
+    <value>Θερμοκρασία</value>
+  </data>
+  <data name="ThermalSafetyNetDesc" xml:space="preserve">
+    <value>Διατηρεί την αύξηση ταχύτητας με τη θερμοκρασία και επιβάλλει το ασφαλές ελάχιστο ποσοστό ανεμιστήρα.</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>Ρύθμιση</value>
+  </data>
+  <data name="UiAndMonitoring" xml:space="preserve">
+    <value>Διεπαφή και παρακολούθηση</value>
+  </data>
+  <data name="UiDebounceDelay" xml:space="preserve">
+    <value>Καθυστέρηση αποθήκευσης διεπαφής</value>
+  </data>
+  <data name="UiDebounceDelayDesc" xml:space="preserve">
+    <value>Καθυστέρηση (ms) πριν την εγγραφή αλλαγών στον δίσκο μετά τη ρύθμιση κόμβων της καμπύλης.</value>
+  </data>
+  <data name="UiUpdateInterval" xml:space="preserve">
+    <value>Διάστημα ενημέρωσης UI</value>
+  </data>
+  <data name="UiUpdateIntervalDesc" xml:space="preserve">
+    <value>Διάστημα ανανέωσης (ms) για το πλαίσιο παρακολούθησης.</value>
+  </data>
+  <data name="UseCachedSnapshot" xml:space="preserve">
+    <value>Χρήση αποθηκευμένου στιγμιοτύπου στην αναγκαστική ανανέωση</value>
+  </data>
+  <data name="UseCachedSnapshotDesc" xml:space="preserve">
+    <value>Χρησιμοποιεί το αποθηκευμένο στιγμιότυπο αισθητήρων αντί να αναμένει νέο κύκλο ελέγχου στην αναγκαστική ανανέωση.</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Προσαρμοσμένη καμπύλη ανεμιστήρων (WMI)</value>
+  </data>
+  <data name="HardwareSensorsWarningDescription" xml:space="preserve">
+    <value>Ο έλεγχος αισθητήρων υλικού στο παρασκήνιο πρέπει να είναι ενεργοποιημένος στις Ρυθμίσεις για να λειτουργήσει η προσαρμοσμένη καμπύλη.</value>
+  </data>
+  <data name="PawnIOWarningDescription" xml:space="preserve">
+    <value>Πρέπει πρώτα να εγκαταστήσετε το PawnIO για να χρησιμοποιήσετε αισθητήρες υλικού!</value>
+  </data>
+  <data name="WriteEachCycle" xml:space="preserve">
+    <value>Εγγραφή μέγιστου σε κάθε κύκλο πλήρους ταχύτητας</value>
+  </data>
+  <data name="WriteEachCycleDesc" xml:space="preserve">
+    <value>Γράφει τα μέγιστα RPM σε κάθε κύκλο υπολογισμού στη λειτουργία μέγιστης ταχύτητας.</value>
+  </data>
+</root>

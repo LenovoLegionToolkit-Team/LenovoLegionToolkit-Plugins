@@ -1,0 +1,576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AcousticOffsetAddRpm" xml:space="preserve">
+    <value>Nilai Offset Akustik</value>
+  </data>
+  <data name="AcousticOffsetAddRpmDesc" xml:space="preserve">
+    <value>Offset target RPM yang ditambahkan ke kipas sekunder untuk mengurangi resonansi harmonik.</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpm" xml:space="preserve">
+    <value>Delta Offset Akustik</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpmDesc" xml:space="preserve">
+    <value>Selisih target RPM maksimum antar kipas di bawah batas pemicu offset akustik.</value>
+  </data>
+  <data name="AcousticTuning" xml:space="preserve">
+    <value>Offset Akustik</value>
+  </data>
+  <data name="AddNodeTooltip" xml:space="preserve">
+    <value>Tambahkan titik baru</value>
+  </data>
+  <data name="Advanced" xml:space="preserve">
+    <value>Lanjutan</value>
+  </data>
+  <data name="AlwaysWriteRpm" xml:space="preserve">
+    <value>Selalu Tulis RPM</value>
+  </data>
+  <data name="AlwaysWriteRpmDesc" xml:space="preserve">
+    <value>Memaksa penulisan target RPM ke EC di setiap siklus kalkulasi terlepas dari perubahan kecepatan.</value>
+  </data>
+  <data name="WriteRpmInHundreds" xml:space="preserve">
+    <value>Tulis RPM dalam Ratusan</value>
+  </data>
+  <data name="WriteRpmInHundredsDesc" xml:space="preserve">
+    <value>Memaksa penulisan kecepatan kipas dalam satuan 100 RPM alih-alih RPM mentah untuk firmware yang mengharapkan ratusan agar tidak terkunci ke maksimum.</value>
+  </data>
+  <data name="ApplyToAllModes" xml:space="preserve">
+    <value>Terapkan ke Semua Mode Daya</value>
+  </data>
+  <data name="ApplyToAllModesDesc" xml:space="preserve">
+    <value>Aktifkan kontrol kipas kustom di semua mode daya.</value>
+  </data>
+  <data name="CalcInterval" xml:space="preserve">
+    <value>Interval Kalkulasi RPM</value>
+  </data>
+  <data name="CalcIntervalDesc" xml:space="preserve">
+    <value>Jeda minimum (ms) antar kalkulasi ulang kecepatan.</value>
+  </data>
+  <data name="CalcScheduling" xml:space="preserve">
+    <value>Penjadwalan Kalkulasi</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Batalkan</value>
+  </data>
+  <data name="ClearCacheOnLeave" xml:space="preserve">
+    <value>Bersihkan Cache Saat Keluar Mode Kustom</value>
+  </data>
+  <data name="ClearCacheOnLeaveDesc" xml:space="preserve">
+    <value>Membersihkan status RPM dan suhu yang tersimpan di cache saat kontrol kipas kustom dinonaktifkan.</value>
+  </data>
+  <data name="CpuFan" xml:space="preserve">
+    <value>Kipas CPU</value>
+  </data>
+  <data name="CriticalTemp" xml:space="preserve">
+    <value>Suhu Kritis</value>
+  </data>
+  <data name="FanRange" xml:space="preserve">
+    <value>Rentang Kipas</value>
+  </data>
+  <data name="MinimumSpeedPercent" xml:space="preserve">
+    <value>Kecepatan Minimum Kipas</value>
+  </data>
+  <data name="SafetyFloorLegend" xml:space="preserve">
+    <value>Batas aman termal</value>
+  </data>
+  <data name="MinimumSpeedPercentDesc" xml:space="preserve">
+    <value>Menentukan kecepatan kipas terendah yang boleh diperintahkan kurva sebagai persentase dari RPM maksimum.</value>
+  </data>
+  <data name="MinimumSpeedPercentTooltip" xml:space="preserve">
+    <value>Menerima 0 hingga 100 dengan nilai 0 mengizinkan kipas berhenti, kecuali perangkat keras menetapkan kecepatan minimumnya sendiri.</value>
+  </data>
+  <data name="WriteRpmInHundredsTooltip" xml:space="preserve">
+    <value>Diaktifkan otomatis ketika langkah kecepatan bernilai 100 RPM, sedangkan mengaktifkannya pada model lain akan menghentikan kipas kecuali penulisan kecepatan memacu kipas ke maksimum.</value>
+  </data>
+  <data name="FanRangeTooltip" xml:space="preserve">
+    <value>Kecepatan terendah dan tertinggi yang dapat diperintahkan ke kipas ini sesuai laporan perangkat keras.</value>
+  </data>
+  <data name="FanSpeedStepTooltip" xml:space="preserve">
+    <value>Kecepatan berubah dalam kelipatan sejumlah RPM ini.</value>
+  </data>
+  <data name="FanSpeedStep" xml:space="preserve">
+    <value>Langkah Kecepatan</value>
+  </data>
+  <data name="CriticalTempDesc" xml:space="preserve">
+    <value>Memaksakan kecepatan kipas maksimum terlepas dari kurva saat ini ketika ambang suhu (°C) tercapai.</value>
+  </data>
+  <data name="CriticalTempSafety" xml:space="preserve">
+    <value>Keamanan &amp; Pengabaian</value>
+  </data>
+  <data name="CurrentSpeed" xml:space="preserve">
+    <value>Kecepatan Saat Ini</value>
+  </data>
+  <data name="DebugMode" xml:space="preserve">
+    <value>Mode Debug</value>
+  </data>
+  <data name="DebugModeDesc" xml:space="preserve">
+    <value>Menghasilkan log diagnostik dan perilaku terperinci saat diaktifkan.</value>
+  </data>
+  <data name="DeleteNode" xml:space="preserve">
+    <value>Hapus titik ini</value>
+  </data>
+  <data name="DerivativeLookaheadSeconds" xml:space="preserve">
+    <value>Prediksi Ke Depan</value>
+  </data>
+  <data name="DerivativeLookaheadSecondsDesc" xml:space="preserve">
+    <value>Interval waktu (d) untuk memproyeksikan suhu mendatang saat lonjakan terdeteksi.</value>
+  </data>
+  <data name="CustomFanPowerModeWarningDescription" xml:space="preserve">
+    <value>Kurva Kipas Kustom aktif tetapi tidak berjalan pada mode daya ini hingga Anda beralih ke Mode Kustom atau mengaktifkan "Terapkan ke Semua Mode Daya" di Pengaturan.</value>
+  </data>
+  <data name="DerivativeSpikeThreshold" xml:space="preserve">
+    <value>Ambang Lonjakan Suhu</value>
+  </data>
+  <data name="DerivativeSpikeThresholdDesc" xml:space="preserve">
+    <value>Ambang laju perubahan suhu (°C/d) yang diperlukan untuk memicu pendinginan prediktif.</value>
+  </data>
+  <data name="EmaAlpha" xml:space="preserve">
+    <value>Koefisien Penghalusan EMA</value>
+  </data>
+  <data name="EmaAlphaDesc" xml:space="preserve">
+    <value>Mengatur bobot pembacaan suhu baru pada filter Exponential Moving Average dengan nilai lebih rendah memberi penghalusan lebih kuat namun respons lebih lambat.</value>
+  </data>
+  <data name="EmaDesc" xml:space="preserve">
+    <value>Menghaluskan fluktuasi pembacaan suhu menggunakan filter Exponential Moving Average (EMA).</value>
+  </data>
+  <data name="EnableAcousticOffset" xml:space="preserve">
+    <value>Offset Akustik</value>
+  </data>
+  <data name="EnableAcousticOffsetDesc" xml:space="preserve">
+    <value>Mengurangi frekuensi layangan dan resonansi harmonik dengan menerapkan offset kecepatan ketika target kipas terlalu mirip.</value>
+  </data>
+  <data name="EnableCurve" xml:space="preserve">
+    <value>Kurva Kipas Kustom</value>
+  </data>
+  <data name="EnableCurveDesc" xml:space="preserve">
+    <value>Mengembalikan kontrol kipas otomatis bawaan BIOS saat dinonaktifkan.</value>
+  </data>
+  <data name="EnableCustomFanCurve" xml:space="preserve">
+    <value>Kurva Kipas Kustom</value>
+  </data>
+  <data name="EnableEma" xml:space="preserve">
+    <value>Penghalusan Suhu</value>
+  </data>
+  <data name="EnableHysteresis" xml:space="preserve">
+    <value>Histeresis</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApply" xml:space="preserve">
+    <value>Aktifkan Penekanan Penulisan</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>Menekan pembaruan WMI jika perubahan target RPM berada di bawah ambang yang ditentukan.</value>
+  </data>
+  <data name="EnablePredictiveEngine" xml:space="preserve">
+    <value>Mesin Prediktif</value>
+  </data>
+  <data name="EnableSmartAuto" xml:space="preserve">
+    <value>Smart Auto (Eksperimental)</value>
+  </data>
+  <data name="EnableSpinUp" xml:space="preserve">
+    <value>Dorongan Spin-Up</value>
+  </data>
+  <data name="EnableSpinUpDesc" xml:space="preserve">
+    <value>Mempercepat kipas sesaat ke kecepatan tinggi untuk mengatasi gesekan statis sebelum menetap di target rendah.</value>
+  </data>
+  <data name="EnableStepDownGlide" xml:space="preserve">
+    <value>Penurunan Bertahap</value>
+  </data>
+  <data name="EnableThermalSafetyNet" xml:space="preserve">
+    <value>Jaring Pengaman Termal</value>
+  </data>
+  <data name="FanSpeed" xml:space="preserve">
+    <value>Kecepatan Kipas</value>
+  </data>
+  <data name="ForceRefreshOnEnable" xml:space="preserve">
+    <value>Paksa Segarkan Saat Aktif</value>
+  </data>
+  <data name="ForceRefreshOnEnableDesc" xml:space="preserve">
+    <value>Langsung menyinkronkan status pendinginan perangkat keras saat kurva kustom diaktifkan.</value>
+  </data>
+  <data name="ForceRefreshOnSwitch" xml:space="preserve">
+    <value>Paksa Segarkan Saat Ganti Mode</value>
+  </data>
+  <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
+    <value>Menerapkan ulang target kurva kipas kustom setelah mengganti mode daya.</value>
+  </data>
+  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
+    <value>Paksa Tulis Saat Target 0</value>
+  </data>
+  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
+    <value>Memaksa penulisan ke EC saat target RPM bernilai 0 untuk memastikan kipas berhenti sepenuhnya.</value>
+  </data>
+  <data name="FullSpeedActive" xml:space="preserve">
+    <value>Kecepatan Penuh...</value>
+  </data>
+  <data name="FuzzyLogicEngine" xml:space="preserve">
+    <value>Logika Fuzzy</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Umum</value>
+  </data>
+  <data name="GpuFan" xml:space="preserve">
+    <value>Kipas GPU</value>
+  </data>
+  <data name="Hysteresis" xml:space="preserve">
+    <value>Histeresis</value>
+  </data>
+  <data name="HysteresisDeadzoneTemp" xml:space="preserve">
+    <value>Suhu Zona Mati Histeresis</value>
+  </data>
+  <data name="HysteresisDeadzoneTempDesc" xml:space="preserve">
+    <value>Batas penyangga suhu (°C) untuk mencegah osilasi kecepatan kipas saat suhu berfluktuasi di sekitar titik kurva.</value>
+  </data>
+  <data name="HysteresisDesc" xml:space="preserve">
+    <value>Menghaluskan perilaku kipas dengan mempertahankan kecepatan target saat perubahan suhu masih kecil.</value>
+  </data>
+  <data name="IgnoreZeroTemp" xml:space="preserve">
+    <value>Abaikan Suhu Nol</value>
+  </data>
+  <data name="IgnoreZeroTempDesc" xml:space="preserve">
+    <value>Melewati kalkulasi kecepatan saat sensor suhu sementara mengembalikan nilai nol.</value>
+  </data>
+  <data name="LiveMonitor" xml:space="preserve">
+    <value>Monitor Langsung</value>
+  </data>
+  <data name="MaxSpeed" xml:space="preserve">
+    <value>Kecepatan Maks</value>
+  </data>
+  <data name="MaxSpeedTooltip" xml:space="preserve">
+    <value>Menjalankan semua kipas pada kecepatan maksimum.</value>
+  </data>
+  <data name="MinimumRpmChangeToApply" xml:space="preserve">
+    <value>Perubahan RPM Minimum untuk Diterapkan</value>
+  </data>
+  <data name="MinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>Menekan penulisan ke WMI jika perubahan target RPM lebih kecil dari nilai ini untuk mengurangi beban panggilan WMI.</value>
+  </data>
+  <data name="ModeSwitch" xml:space="preserve">
+    <value>Pergantian Mode</value>
+  </data>
+  <data name="ModeSwitchTitle" xml:space="preserve">
+    <value>Perilaku Pergantian Mode</value>
+  </data>
+  <data name="PredictiveEngine" xml:space="preserve">
+    <value>Mesin Prediktif</value>
+  </data>
+  <data name="PredictiveEngineDesc" xml:space="preserve">
+    <value>Mengantisipasi lonjakan suhu berdasarkan laju perubahan dan mempercepat kipas secara proaktif.</value>
+  </data>
+  <data name="ProbingHardware" xml:space="preserve">
+    <value>Memeriksa perangkat keras...</value>
+  </data>
+  <data name="RecoverCurve" xml:space="preserve">
+    <value>Pulihkan Kurva Kustom</value>
+  </data>
+  <data name="RefreshCount" xml:space="preserve">
+    <value>Jumlah Penyegaran</value>
+  </data>
+  <data name="RefreshCountDesc" xml:space="preserve">
+    <value>Jumlah siklus penyegaran yang dijalankan setelah perpindahan mode daya.</value>
+  </data>
+  <data name="RefreshInterval" xml:space="preserve">
+    <value>Interval Penyegaran</value>
+  </data>
+  <data name="RefreshIntervalDesc" xml:space="preserve">
+    <value>Jeda (ms) antar beberapa siklus penyegaran.</value>
+  </data>
+  <data name="ResetToDefaults" xml:space="preserve">
+    <value>Kembalikan ke Default</value>
+  </data>
+  <data name="ResetToDefaultsDesc" xml:space="preserve">
+    <value>Mengembalikan semua pengaturan kurva kipas kustom ke nilai bawaan pabrik.</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTemp" xml:space="preserve">
+    <value>Persentase Kipas Minimum Aman</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTempDesc" xml:space="preserve">
+    <value>Persentase kecepatan kipas minimum yang dijamin saat suhu maksimum aman tercapai.</value>
+  </data>
+  <data name="SafeMaxTemp" xml:space="preserve">
+    <value>Suhu Maksimum Aman</value>
+  </data>
+  <data name="SafeMaxTempDesc" xml:space="preserve">
+    <value>Ambang suhu (°C) tempat jaring pengaman memberlakukan batas bawah kecepatan kipas maksimum aman.</value>
+  </data>
+  <data name="SafeMinTemp" xml:space="preserve">
+    <value>Suhu Minimum Aman</value>
+  </data>
+  <data name="SafeMinTempDesc" xml:space="preserve">
+    <value>Ambang suhu (°C) tempat batas bawah kecepatan jaring pengaman mulai naik secara bertahap.</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="SaveHint" xml:space="preserve">
+    <value>Perubahan langsung berlaku setelah mengklik Simpan.</value>
+  </data>
+  <data name="SensorAndCalc" xml:space="preserve">
+    <value>Sensor &amp; Kalkulasi</value>
+  </data>
+  <data name="SensorInterval" xml:space="preserve">
+    <value>Interval Polling Sensor</value>
+  </data>
+  <data name="SensorIntervalDesc" xml:space="preserve">
+    <value>Interval (ms) untuk membaca data sensor suhu secara berkala.</value>
+  </data>
+  <data name="SensorPolling" xml:space="preserve">
+    <value>Polling Sensor</value>
+  </data>
+  <data name="SensorSource" xml:space="preserve">
+    <value>Sumber Sensor</value>
+  </data>
+  <data name="SensorSourceAverageCpuGpu" xml:space="preserve">
+    <value>Rata-rata CPU / GPU</value>
+  </data>
+  <data name="SensorSourceDefault" xml:space="preserve">
+    <value>Bawaan Sistem (Otomatis)</value>
+  </data>
+  <data name="SensorSourceDesc" xml:space="preserve">
+    <value>Memilih sensor suhu yang dipantau oleh kurva kipas ini.</value>
+  </data>
+  <data name="SensorSourceMaxCpuGpu" xml:space="preserve">
+    <value>Maksimum CPU / GPU</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="SettingsTooltip" xml:space="preserve">
+    <value>Membuka panel pengaturan.</value>
+  </data>
+  <data name="SmartAutoDashboardSubtitle" xml:space="preserve">
+    <value>Kurva kipas manual dinonaktifkan sementara pengontrol termal otonom mengatur kecepatan kipas dari suhu dan konsumsi daya langsung.</value>
+  </data>
+  <data name="SmartAutoDashboardTitle" xml:space="preserve">
+    <value>Kontrol Termal Otonom</value>
+  </data>
+  <data name="SmartAutoDecision" xml:space="preserve">
+    <value>Keputusan:</value>
+  </data>
+  <data name="SmartAutoDescription" xml:space="preserve">
+    <value>Mengatur kecepatan kipas secara otonom memakai logika fuzzy dari suhu dan konsumsi daya langsung sambil melewati kurva manual.</value>
+  </data>
+  <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
+    <value>Perangkat keras tidak didukung.</value>
+  </data>
+  <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
+    <value>Tidak aktif (memerlukan Mode Kustom atau "Terapkan ke Semua Mode Daya").</value>
+  </data>
+  <data name="SmartAutoPowerLoad" xml:space="preserve">
+    <value>Beban Daya:</value>
+  </data>
+  <data name="SmartAutoTargetOutput" xml:space="preserve">
+    <value>Kecepatan Kipas:</value>
+  </data>
+  <data name="SmartAutoThermalState" xml:space="preserve">
+    <value>Status Termal:</value>
+  </data>
+  <data name="SpinUpBoost" xml:space="preserve">
+    <value>Dorongan Spin-Up</value>
+  </data>
+  <data name="SpinUpDesc" xml:space="preserve">
+    <value>Menjalankan kipas yang berhenti sesaat pada RPM awal lebih tinggi untuk mengatasi gesekan statis sebelum menetap ke kecepatan target.</value>
+  </data>
+  <data name="SpinUpDuration" xml:space="preserve">
+    <value>Durasi Spin-Up</value>
+  </data>
+  <data name="SpinUpDurationDesc" xml:space="preserve">
+    <value>Durasi (ms) fase dorongan spin-up.</value>
+  </data>
+  <data name="SpinUpRpm" xml:space="preserve">
+    <value>RPM Spin-Up</value>
+  </data>
+  <data name="SpinUpRpmDesc" xml:space="preserve">
+    <value>Target RPM yang diterapkan selama fase dorongan spin-up.</value>
+  </data>
+  <data name="StepDownGlideDesc" xml:space="preserve">
+    <value>Mengaktifkan perlambatan kipas bertahap untuk mencegah perubahan kebisingan mendadak.</value>
+  </data>
+  <data name="StepDownGliding" xml:space="preserve">
+    <value>Penurunan Bertahap</value>
+  </data>
+  <data name="StepDownRate" xml:space="preserve">
+    <value>Laju Penurunan Bertahap</value>
+  </data>
+  <data name="StepDownRateDesc" xml:space="preserve">
+    <value>Penurunan RPM maksimum per detik saat mendingin.</value>
+  </data>
+  <data name="StepDownSpamDelta" xml:space="preserve">
+    <value>Delta Perlindungan Penurunan</value>
+  </data>
+  <data name="StepDownSpamDeltaDesc" xml:space="preserve">
+    <value>Perubahan target RPM minimum yang diperlukan sebelum memperbarui WMI saat deselerasi.</value>
+  </data>
+  <data name="SyncFanLevel" xml:space="preserve">
+    <value>Sinkronkan Level Kipas</value>
+  </data>
+  <data name="SyncFanLevelDesc" xml:space="preserve">
+    <value>Menyinkronkan semua kipas ke target kecepatan tertinggi hasil kalkulasi.</value>
+  </data>
+  <data name="SystemFan" xml:space="preserve">
+    <value>Kipas Sistem</value>
+  </data>
+  <data name="TargetSpeed" xml:space="preserve">
+    <value>Kecepatan Target</value>
+  </data>
+  <data name="Temperature" xml:space="preserve">
+    <value>Suhu</value>
+  </data>
+  <data name="ThermalSafetyNetDesc" xml:space="preserve">
+    <value>Menjaga kecepatan kipas terus naik mengikuti suhu dan menegakkan persentase minimum kipas aman.</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>Penyetelan</value>
+  </data>
+  <data name="UiAndMonitoring" xml:space="preserve">
+    <value>UI &amp; Pemantauan</value>
+  </data>
+  <data name="UiDebounceDelay" xml:space="preserve">
+    <value>Jeda Debounce Simpan UI</value>
+  </data>
+  <data name="UiDebounceDelayDesc" xml:space="preserve">
+    <value>Jeda (ms) sebelum menyimpan perubahan konfigurasi ke disk setelah penyesuaian titik kurva.</value>
+  </data>
+  <data name="UiUpdateInterval" xml:space="preserve">
+    <value>Interval Pembaruan UI</value>
+  </data>
+  <data name="UiUpdateIntervalDesc" xml:space="preserve">
+    <value>Interval penyegaran (ms) untuk panel pemantauan.</value>
+  </data>
+  <data name="UseCachedSnapshot" xml:space="preserve">
+    <value>Gunakan Snapshot Cache untuk Segarkan Paksa</value>
+  </data>
+  <data name="UseCachedSnapshotDesc" xml:space="preserve">
+    <value>Menggunakan snapshot sensor dari cache alih-alih menunggu siklus polling baru saat penyegaran paksa.</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Kurva Kipas Kustom (WMI)</value>
+  </data>
+  <data name="HardwareSensorsWarningDescription" xml:space="preserve">
+    <value>Polling latar belakang sensor perangkat keras harus diaktifkan di pengaturan agar Kurva Kipas Kustom berfungsi.</value>
+  </data>
+  <data name="PawnIOWarningDescription" xml:space="preserve">
+    <value>Anda harus memasang PawnIO terlebih dahulu untuk menggunakan sensor perangkat keras!</value>
+  </data>
+  <data name="WriteEachCycle" xml:space="preserve">
+    <value>Tulis Maks Tiap Siklus pada Kecepatan Penuh</value>
+  </data>
+  <data name="WriteEachCycleDesc" xml:space="preserve">
+    <value>Menulis RPM maksimum setiap siklus kalkulasi dalam mode kecepatan penuh.</value>
+  </data>
+</root>

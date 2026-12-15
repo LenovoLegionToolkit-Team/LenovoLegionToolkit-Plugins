@@ -27,7 +27,7 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <SatelliteResourceLanguages>en;zh-hans</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>en;zh-hans;id;es;uk;vi;tr;zh-hant;de;ru;ja;cs;el;ar;nl-nl;fr;it;pl;pt;pt-br;ro</SatelliteResourceLanguages>
   </PropertyGroup>
 
   <ItemGroup>
@@ -48,22 +48,23 @@
 
   <!-- Embed satellite resource DLLs so no separate language files are needed -->
   <ItemGroup>
-    <EmbeddedResource Include="Resources\Satellites\$(AssemblyName).resources.dll"
-                      Condition="Exists('Resources\Satellites\$(AssemblyName).resources.dll')">
-      <LogicalName>$(RootNamespace).satellites.zh-hans.$(AssemblyName).resources.dll</LogicalName>
+    <_SatelliteCulture Include="$(SatelliteResourceLanguages)" Exclude="en" />
+    <EmbeddedResource Include="Resources\Satellites\*.$(AssemblyName).resources.dll">
+      <LogicalName>$(RootNamespace).satellites.%(Filename)%(Extension)</LogicalName>
       <Visible>false</Visible>
     </EmbeddedResource>
   </ItemGroup>
 
   <Target Name="StageSatelliteDlls" AfterTargets="AfterBuild">
-    <Copy SourceFiles="$(OutputPath)zh-hans\$(AssemblyName).resources.dll"
-          DestinationFolder="$(MSBuildProjectDirectory)\Resources\Satellites"
-          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_SatelliteCulture->'$(OutputPath)%(Identity)\$(AssemblyName).resources.dll')"
+          DestinationFiles="@(_SatelliteCulture->'$(MSBuildProjectDirectory)\Resources\Satellites\%(Identity).$(AssemblyName).resources.dll')"
+          SkipUnchangedFiles="true">
+      <Output TaskParameter="CopiedFiles" ItemName="_CopiedSatelliteDlls" />
+    </Copy>
   </Target>
 
   <Target Name="RebuildWithSatellites" AfterTargets="StageSatelliteDlls"
-          Condition="'$(SatelliteEmbeddingComplete)' != 'true' And
-                     Exists('$(MSBuildProjectDirectory)\Resources\Satellites\$(AssemblyName).resources.dll')">
+          Condition="'$(SatelliteEmbeddingComplete)' != 'true' And '@(_CopiedSatelliteDlls)' != ''">
     <MSBuild Projects="$(MSBuildProjectFullPath)"
              Properties="SatelliteEmbeddingComplete=true"
              Targets="Build" />

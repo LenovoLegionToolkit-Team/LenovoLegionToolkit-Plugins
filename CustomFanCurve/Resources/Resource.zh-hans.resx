@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -144,6 +144,12 @@
   <data name="AlwaysWriteRpmDesc" xml:space="preserve">
     <value>在每个周期强制将风扇转速写入 EC，即使目标转速未发生改变。</value>
   </data>
+  <data name="WriteRpmInHundreds" xml:space="preserve">
+    <value>以百为单位写入 RPM</value>
+  </data>
+  <data name="WriteRpmInHundredsDesc" xml:space="preserve">
+    <value>以 100 RPM 为单位写入风扇转速而非原始 RPM，适用于将原始数值钳位到最大值的固件。</value>
+  </data>
   <data name="ApplyToAllModes" xml:space="preserve">
     <value>应用到所有性能模式</value>
   </data>
@@ -166,13 +172,40 @@
     <value>离开自定义模式时清除缓存</value>
   </data>
   <data name="ClearCacheOnLeaveDesc" xml:space="preserve">
-    <value>清除缓存的 RPM/温度状态</value>
+    <value>禁用自定义风扇控制时清除缓存的 RPM 和温度状态。</value>
   </data>
   <data name="CpuFan" xml:space="preserve">
     <value>CPU 风扇</value>
   </data>
   <data name="CriticalTemp" xml:space="preserve">
     <value>临界温度</value>
+  </data>
+  <data name="FanRange" xml:space="preserve">
+    <value>风扇范围</value>
+  </data>
+  <data name="MinimumSpeedPercent" xml:space="preserve">
+    <value>最低风扇转速</value>
+  </data>
+  <data name="SafetyFloorLegend" xml:space="preserve">
+    <value>热安全下限</value>
+  </data>
+  <data name="MinimumSpeedPercentDesc" xml:space="preserve">
+    <value>将曲线可指令的最低风扇转速设为最大 RPM 的百分比。</value>
+  </data>
+  <data name="MinimumSpeedPercentTooltip" xml:space="preserve">
+    <value>支持 0 到 100，设为 0 可取消下限并允许风扇停转，除非硬件自身强制限定最低转速。</value>
+  </data>
+  <data name="WriteRpmInHundredsTooltip" xml:space="preserve">
+    <value>当转速步进为 100 RPM 时自动启用，而在其他机型上启用会导致风扇停转，除非写入转速会让风扇全速运转。</value>
+  </data>
+  <data name="FanRangeTooltip" xml:space="preserve">
+    <value>硬件报告的该风扇可指令最低和最高转速。</value>
+  </data>
+  <data name="FanSpeedStepTooltip" xml:space="preserve">
+    <value>风扇转速按此 RPM 步进量进行调整。</value>
+  </data>
+  <data name="FanSpeedStep" xml:space="preserve">
+    <value>转速步进</value>
   </data>
   <data name="CriticalTempDesc" xml:space="preserve">
     <value>强制风扇以最大转速运行的临界温度阈值（°C）。</value>
@@ -187,7 +220,7 @@
     <value>调试模式</value>
   </data>
   <data name="DebugModeDesc" xml:space="preserve">
-    <value>启用后将输出详细的调试日志</value>
+    <value>启用后将输出详细的调试日志。</value>
   </data>
   <data name="DeleteNode" xml:space="preserve">
     <value>删除此节点</value>
@@ -197,6 +230,9 @@
   </data>
   <data name="DerivativeLookaheadSecondsDesc" xml:space="preserve">
     <value>当检测到温度突变时，预测未来温度的时间跨度（秒）。</value>
+  </data>
+  <data name="CustomFanPowerModeWarningDescription" xml:space="preserve">
+    <value>自定义风扇曲线已启用但在当前电源模式下未生效，请切换到自定义模式或在设置中启用“应用到所有性能模式”。</value>
   </data>
   <data name="DerivativeSpikeThreshold" xml:space="preserve">
     <value>温度突变阈值</value>
@@ -208,7 +244,7 @@
     <value>温度平滑系数</value>
   </data>
   <data name="EmaAlphaDesc" xml:space="preserve">
-    <value>新温度读数的权重参数（EMA 滤波系数）。较低的数值会更平滑，但响应会更慢。</value>
+    <value>控制新温度读数的指数移动平均 (EMA) 权重，数值越低平滑越强但响应更慢。</value>
   </data>
   <data name="EmaDesc" xml:space="preserve">
     <value>启用指数移动平均 (EMA) 算法来平滑瞬时温度波动。</value>
@@ -223,7 +259,7 @@
     <value>自定义风扇曲线</value>
   </data>
   <data name="EnableCurveDesc" xml:space="preserve">
-    <value>关闭后将恢复EC自动风扇控制</value>
+    <value>关闭后将恢复 EC 自动风扇控制。</value>
   </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>自定义风扇曲线</value>
@@ -271,7 +307,7 @@
     <value>模式切换后强制刷新</value>
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
-    <value>切换电源模式后重新应用风扇控制</value>
+    <value>切换电源模式后重新应用自定义风扇曲线目标。</value>
   </data>
   <data name="ForceWriteWhenRpmZero" xml:space="preserve">
     <value>目标为 0 时强制写入</value>
@@ -286,7 +322,7 @@
     <value>模糊逻辑</value>
   </data>
   <data name="General" xml:space="preserve">
-    <value>启停控制</value>
+    <value>常规</value>
   </data>
   <data name="GpuFan" xml:space="preserve">
     <value>GPU 风扇</value>
@@ -307,7 +343,7 @@
     <value>忽略零温度读数</value>
   </data>
   <data name="IgnoreZeroTempDesc" xml:space="preserve">
-    <value>传感器异常返回 0 时跳过处理</value>
+    <value>传感器异常返回 0 时跳过速度计算。</value>
   </data>
   <data name="LiveMonitor" xml:space="preserve">
     <value>实时监控</value>
@@ -316,7 +352,7 @@
     <value>最大转速</value>
   </data>
   <data name="MaxSpeedTooltip" xml:space="preserve">
-    <value>立刻以最大转速运行所有风扇</value>
+    <value>以最大转速运行所有风扇。</value>
   </data>
   <data name="MinimumRpmChangeToApply" xml:space="preserve">
     <value>最小 RPM 写入变化量</value>
@@ -340,7 +376,7 @@
     <value>正在探测硬件...</value>
   </data>
   <data name="RecoverCurve" xml:space="preserve">
-    <value>点击恢复自定义曲线</value>
+    <value>恢复自定义曲线</value>
   </data>
   <data name="RefreshCount" xml:space="preserve">
     <value>刷新次数</value>
@@ -358,7 +394,7 @@
     <value>恢复默认设置</value>
   </data>
   <data name="ResetToDefaultsDesc" xml:space="preserve">
-    <value>将所有自定义风扇曲线设置恢复为初始出厂值。</value>
+    <value>将所有自定义风扇曲线设置恢复为原始出厂默认值。</value>
   </data>
   <data name="SafeMaxPercentAtMaxTemp" xml:space="preserve">
     <value>安全转速下限比例</value>
@@ -415,10 +451,10 @@
     <value>设置</value>
   </data>
   <data name="SettingsTooltip" xml:space="preserve">
-    <value>打开设置</value>
+    <value>打开设置面板。</value>
   </data>
   <data name="SmartAutoDashboardSubtitle" xml:space="preserve">
-    <value>手动风扇曲线已禁用。散热模块目前由模糊逻辑引擎基于功耗自动接管。</value>
+    <value>手动风扇曲线已禁用，当前由自动散热控制器根据实时温度和功耗管理风扇转速。</value>
   </data>
   <data name="SmartAutoDashboardTitle" xml:space="preserve">
     <value>自动散热控制</value>
@@ -427,19 +463,19 @@
     <value>决策：</value>
   </data>
   <data name="SmartAutoDescription" xml:space="preserve">
-    <value>基于硬件温度和功耗负载，使用模糊逻辑自主调节风扇转速。该功能将覆盖并禁用手动曲线。</value>
+    <value>基于实时温度和功耗使用模糊逻辑自主调节风扇转速并绕过手动曲线。</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
-    <value>硬件不支持</value>
+    <value>硬件不支持。</value>
   </data>
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
-    <value>未激活 (需要自定义模式或应用至所有模式)</value>
+    <value>未激活 (需要自定义模式或启用“应用到所有性能模式”)。</value>
   </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>功耗负载：</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
-    <value>目标转速：</value>
+    <value>风扇速度：</value>
   </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>温度状态：</value>
@@ -448,8 +484,7 @@
     <value>加速启动</value>
   </data>
   <data name="SpinUpDesc" xml:space="preserve">
-    <value>风扇停转后需要较高的初始 RPM 才能克服静摩擦力重新启动。
-启用加速启动后，系统会先短暂以较高 RPM 启动风扇，再降至目标值。</value>
+    <value>风扇停转后起步时短暂以较高初始 RPM 运转以克服静摩擦力，再降至目标转速。</value>
   </data>
   <data name="SpinUpDuration" xml:space="preserve">
     <value>起步加速持续时间</value>
@@ -485,7 +520,7 @@
     <value>同步风扇级别</value>
   </data>
   <data name="SyncFanLevelDesc" xml:space="preserve">
-    <value>所有风扇的转速将同步至计算结果中的最高值。</value>
+    <value>将所有风扇同步至计算结果中的最高目标转速。</value>
   </data>
   <data name="SystemFan" xml:space="preserve">
     <value>系统风扇</value>
@@ -497,7 +532,7 @@
     <value>温度</value>
   </data>
   <data name="ThermalSafetyNetDesc" xml:space="preserve">
-    <value>高温下强制执行安全风扇最低转速阈值。</value>
+    <value>使风扇转速随温度升高并强制执行安全最低转速比例。</value>
   </data>
   <data name="Tuning" xml:space="preserve">
     <value>微调</value>
@@ -521,10 +556,10 @@
     <value>强制刷新使用缓存快照</value>
   </data>
   <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>而非等待新传感器读数</value>
+    <value>强制刷新期间直接使用缓存的传感器快照，而非等待新的轮询周期。</value>
   </data>
   <data name="WindowTitle" xml:space="preserve">
-    <value>自定义风扇曲线(WMI)</value>
+    <value>自定义风扇曲线 (WMI)</value>
   </data>
   <data name="HardwareSensorsWarningDescription" xml:space="preserve">
     <value>必须在设置中启用硬件传感器后台轮询，自定义风扇曲线才能正常工作。</value>
@@ -533,9 +568,9 @@
     <value>您需要先安装 PawnIO 才能使用硬件传感器！</value>
   </data>
   <data name="WriteEachCycle" xml:space="preserve">
-    <value>全速模式每周期写入</value>
+    <value>全速模式下每周期写入最大转速</value>
   </data>
   <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>全速模式下每个计算周期都写入最大 RPM</value>
+    <value>全速模式下每个计算周期都写入最大 RPM。</value>
   </data>
 </root>

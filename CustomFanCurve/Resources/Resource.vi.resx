@@ -1,0 +1,576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AcousticOffsetAddRpm" xml:space="preserve">
+    <value>Giá trị lệch âm thanh</value>
+  </data>
+  <data name="AcousticOffsetAddRpmDesc" xml:space="preserve">
+    <value>Mức RPM mục tiêu cộng thêm cho quạt phụ để giảm cộng hưởng âm thanh.</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpm" xml:space="preserve">
+    <value>Độ chênh lệch lệch âm</value>
+  </data>
+  <data name="AcousticOffsetDeltaRpmDesc" xml:space="preserve">
+    <value>Chênh lệch RPM mục tiêu tối đa giữa các quạt để kích hoạt bù lệch âm.</value>
+  </data>
+  <data name="AcousticTuning" xml:space="preserve">
+    <value>Bù lệch âm thanh</value>
+  </data>
+  <data name="AddNodeTooltip" xml:space="preserve">
+    <value>Thêm điểm mới</value>
+  </data>
+  <data name="Advanced" xml:space="preserve">
+    <value>Nâng cao</value>
+  </data>
+  <data name="AlwaysWriteRpm" xml:space="preserve">
+    <value>Luôn ghi RPM</value>
+  </data>
+  <data name="AlwaysWriteRpmDesc" xml:space="preserve">
+    <value>Buộc ghi RPM mục tiêu xuống EC ở mỗi chu kỳ tính toán bất kể tốc độ có đổi hay không.</value>
+  </data>
+  <data name="WriteRpmInHundreds" xml:space="preserve">
+    <value>Ghi RPM theo hàng trăm</value>
+  </data>
+  <data name="WriteRpmInHundredsDesc" xml:space="preserve">
+    <value>Buộc ghi tốc độ quạt theo đơn vị 100 RPM thay vì RPM thô cho firmware yêu cầu hàng trăm để tránh bị đẩy lên tối đa.</value>
+  </data>
+  <data name="ApplyToAllModes" xml:space="preserve">
+    <value>Áp dụng cho mọi chế độ nguồn</value>
+  </data>
+  <data name="ApplyToAllModesDesc" xml:space="preserve">
+    <value>Bật điều khiển quạt tùy chỉnh ở tất cả chế độ nguồn.</value>
+  </data>
+  <data name="CalcInterval" xml:space="preserve">
+    <value>Chu kỳ tính toán RPM</value>
+  </data>
+  <data name="CalcIntervalDesc" xml:space="preserve">
+    <value>Độ trễ tối thiểu (ms) giữa các lần tính lại tốc độ.</value>
+  </data>
+  <data name="CalcScheduling" xml:space="preserve">
+    <value>Lập lịch tính toán</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="ClearCacheOnLeave" xml:space="preserve">
+    <value>Xóa bộ đệm khi thoát chế độ tùy chỉnh</value>
+  </data>
+  <data name="ClearCacheOnLeaveDesc" xml:space="preserve">
+    <value>Xóa trạng thái RPM và nhiệt độ đã lưu khi tắt điều khiển quạt tùy chỉnh.</value>
+  </data>
+  <data name="CpuFan" xml:space="preserve">
+    <value>Quạt CPU</value>
+  </data>
+  <data name="CriticalTemp" xml:space="preserve">
+    <value>Nhiệt độ tới hạn</value>
+  </data>
+  <data name="FanRange" xml:space="preserve">
+    <value>Dải tốc độ quạt</value>
+  </data>
+  <data name="MinimumSpeedPercent" xml:space="preserve">
+    <value>Tốc độ quạt tối thiểu</value>
+  </data>
+  <data name="SafetyFloorLegend" xml:space="preserve">
+    <value>Ngưỡng an toàn nhiệt</value>
+  </data>
+  <data name="MinimumSpeedPercentDesc" xml:space="preserve">
+    <value>Đặt tốc độ quạt thấp nhất mà đường cong có thể yêu cầu theo phần trăm RPM tối đa.</value>
+  </data>
+  <data name="MinimumSpeedPercentTooltip" xml:space="preserve">
+    <value>Nhận giá trị từ 0 đến 100 với 0 cho phép quạt dừng hẳn, trừ khi phần cứng tự áp đặt mức tối thiểu riêng.</value>
+  </data>
+  <data name="WriteRpmInHundredsTooltip" xml:space="preserve">
+    <value>Tự động bật khi bước tốc độ là 100 RPM, còn bật trên máy khác sẽ khiến quạt dừng trừ khi lệnh ghi đẩy quạt lên tối đa.</value>
+  </data>
+  <data name="FanRangeTooltip" xml:space="preserve">
+    <value>Tốc độ thấp nhất và cao nhất có thể điều khiển cho quạt này theo báo cáo của phần cứng.</value>
+  </data>
+  <data name="FanSpeedStepTooltip" xml:space="preserve">
+    <value>Tốc độ thay đổi theo từng bước RPM này.</value>
+  </data>
+  <data name="FanSpeedStep" xml:space="preserve">
+    <value>Bước tốc độ</value>
+  </data>
+  <data name="CriticalTempDesc" xml:space="preserve">
+    <value>Buộc quạt chạy tối đa bất kể đường cong hiện tại khi đạt ngưỡng nhiệt độ (°C) này.</value>
+  </data>
+  <data name="CriticalTempSafety" xml:space="preserve">
+    <value>An toàn &amp; Ghi đè</value>
+  </data>
+  <data name="CurrentSpeed" xml:space="preserve">
+    <value>Tốc độ hiện tại</value>
+  </data>
+  <data name="DebugMode" xml:space="preserve">
+    <value>Chế độ gỡ lỗi</value>
+  </data>
+  <data name="DebugModeDesc" xml:space="preserve">
+    <value>Xuất nhật ký chẩn đoán và hành vi chi tiết khi được bật.</value>
+  </data>
+  <data name="DeleteNode" xml:space="preserve">
+    <value>Xóa điểm này</value>
+  </data>
+  <data name="DerivativeLookaheadSeconds" xml:space="preserve">
+    <value>Khoảng dự đoán trước</value>
+  </data>
+  <data name="DerivativeLookaheadSecondsDesc" xml:space="preserve">
+    <value>Khoảng thời gian (s) để dự báo nhiệt độ tương lai khi phát hiện tăng vọt.</value>
+  </data>
+  <data name="CustomFanPowerModeWarningDescription" xml:space="preserve">
+    <value>Đường cong quạt tùy chỉnh đang bật nhưng chưa hoạt động cho đến khi chuyển sang Chế độ Tùy Chỉnh hoặc bật "Áp dụng cho mọi chế độ nguồn" trong Cài đặt.</value>
+  </data>
+  <data name="DerivativeSpikeThreshold" xml:space="preserve">
+    <value>Ngưỡng tăng vọt nhiệt độ</value>
+  </data>
+  <data name="DerivativeSpikeThresholdDesc" xml:space="preserve">
+    <value>Ngưỡng tốc độ biến thiên nhiệt độ (°C/s) cần thiết để kích hoạt làm mát dự đoán.</value>
+  </data>
+  <data name="EmaAlpha" xml:space="preserve">
+    <value>Hệ số làm mượt EMA</value>
+  </data>
+  <data name="EmaAlphaDesc" xml:space="preserve">
+    <value>Điều chỉnh trọng số của giá trị nhiệt độ mới trong bộ lọc EMA, trong đó giá trị thấp làm mượt hơn nhưng phản hồi chậm hơn.</value>
+  </data>
+  <data name="EmaDesc" xml:space="preserve">
+    <value>Làm mượt dao động nhiệt độ bằng bộ lọc Trung bình trượt hàm mũ (EMA).</value>
+  </data>
+  <data name="EnableAcousticOffset" xml:space="preserve">
+    <value>Bù lệch âm thanh</value>
+  </data>
+  <data name="EnableAcousticOffsetDesc" xml:space="preserve">
+    <value>Giảm nhiễu phách và cộng hưởng âm bằng cách lệch nhẹ tốc độ khi mục tiêu các quạt quá giống nhau.</value>
+  </data>
+  <data name="EnableCurve" xml:space="preserve">
+    <value>Đường cong quạt tùy chỉnh</value>
+  </data>
+  <data name="EnableCurveDesc" xml:space="preserve">
+    <value>Khôi phục điều khiển quạt tự động mặc định của BIOS khi tắt.</value>
+  </data>
+  <data name="EnableCustomFanCurve" xml:space="preserve">
+    <value>Đường cong quạt tùy chỉnh</value>
+  </data>
+  <data name="EnableEma" xml:space="preserve">
+    <value>Làm mượt nhiệt độ</value>
+  </data>
+  <data name="EnableHysteresis" xml:space="preserve">
+    <value>Độ trễ nhiệt</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApply" xml:space="preserve">
+    <value>Bật giới hạn ghi</value>
+  </data>
+  <data name="EnableMinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>Bỏ qua cập nhật WMI nếu mức thay đổi RPM mục tiêu nhỏ hơn ngưỡng chỉ định.</value>
+  </data>
+  <data name="EnablePredictiveEngine" xml:space="preserve">
+    <value>Bộ dự đoán nhiệt</value>
+  </data>
+  <data name="EnableSmartAuto" xml:space="preserve">
+    <value>Smart Auto (Thử nghiệm)</value>
+  </data>
+  <data name="EnableSpinUp" xml:space="preserve">
+    <value>Tăng tốc khởi động</value>
+  </data>
+  <data name="EnableSpinUpDesc" xml:space="preserve">
+    <value>Tăng tốc quạt thoáng qua ở mức cao hơn để vượt ma sát tĩnh trước khi ổn định ở mức thấp.</value>
+  </data>
+  <data name="EnableStepDownGlide" xml:space="preserve">
+    <value>Giảm tốc từ từ</value>
+  </data>
+  <data name="EnableThermalSafetyNet" xml:space="preserve">
+    <value>Lưới an toàn nhiệt</value>
+  </data>
+  <data name="FanSpeed" xml:space="preserve">
+    <value>Tốc độ quạt</value>
+  </data>
+  <data name="ForceRefreshOnEnable" xml:space="preserve">
+    <value>Buộc làm mới khi bật</value>
+  </data>
+  <data name="ForceRefreshOnEnableDesc" xml:space="preserve">
+    <value>Đồng bộ ngay trạng thái làm mát phần cứng khi kích hoạt đường cong tùy chỉnh.</value>
+  </data>
+  <data name="ForceRefreshOnSwitch" xml:space="preserve">
+    <value>Buộc làm mới khi đổi chế độ</value>
+  </data>
+  <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
+    <value>Áp dụng lại các mức quạt tùy chỉnh sau khi chuyển chế độ nguồn.</value>
+  </data>
+  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
+    <value>Buộc ghi khi mục tiêu là 0</value>
+  </data>
+  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
+    <value>Buộc ghi xuống EC khi RPM mục tiêu bằng 0 để đảm bảo quạt dừng hoàn toàn.</value>
+  </data>
+  <data name="FullSpeedActive" xml:space="preserve">
+    <value>Tốc độ tối đa...</value>
+  </data>
+  <data name="FuzzyLogicEngine" xml:space="preserve">
+    <value>Logic mờ</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Chung</value>
+  </data>
+  <data name="GpuFan" xml:space="preserve">
+    <value>Quạt GPU</value>
+  </data>
+  <data name="Hysteresis" xml:space="preserve">
+    <value>Độ trễ nhiệt</value>
+  </data>
+  <data name="HysteresisDeadzoneTemp" xml:space="preserve">
+    <value>Vùng đệm độ trễ</value>
+  </data>
+  <data name="HysteresisDeadzoneTempDesc" xml:space="preserve">
+    <value>Khoảng đệm nhiệt độ (°C) giúp tránh dao động tốc độ quạt khi nhiệt độ quanh một điểm.</value>
+  </data>
+  <data name="HysteresisDesc" xml:space="preserve">
+    <value>Làm mượt hoạt động quạt bằng cách giữ nguyên tốc độ mục tiêu khi nhiệt độ thay đổi nhẹ.</value>
+  </data>
+  <data name="IgnoreZeroTemp" xml:space="preserve">
+    <value>Bỏ qua nhiệt độ bằng 0</value>
+  </data>
+  <data name="IgnoreZeroTempDesc" xml:space="preserve">
+    <value>Bỏ qua tính toán tốc độ khi cảm biến nhiệt độ tạm thời trả về 0.</value>
+  </data>
+  <data name="LiveMonitor" xml:space="preserve">
+    <value>Theo dõi trực tiếp</value>
+  </data>
+  <data name="MaxSpeed" xml:space="preserve">
+    <value>Tốc độ tối đa</value>
+  </data>
+  <data name="MaxSpeedTooltip" xml:space="preserve">
+    <value>Chạy tất cả quạt ở tốc độ tối đa.</value>
+  </data>
+  <data name="MinimumRpmChangeToApply" xml:space="preserve">
+    <value>Thay đổi RPM tối thiểu để áp dụng</value>
+  </data>
+  <data name="MinimumRpmChangeToApplyDesc" xml:space="preserve">
+    <value>Bỏ qua ghi qua WMI nếu thay đổi RPM mục tiêu nhỏ hơn giá trị này để giảm tải gọi WMI.</value>
+  </data>
+  <data name="ModeSwitch" xml:space="preserve">
+    <value>Chuyển chế độ</value>
+  </data>
+  <data name="ModeSwitchTitle" xml:space="preserve">
+    <value>Hành vi chuyển chế độ</value>
+  </data>
+  <data name="PredictiveEngine" xml:space="preserve">
+    <value>Bộ dự đoán nhiệt</value>
+  </data>
+  <data name="PredictiveEngineDesc" xml:space="preserve">
+    <value>Dự đoán nhiệt độ tăng vọt theo tốc độ biến thiên và chủ động tăng tốc quạt.</value>
+  </data>
+  <data name="ProbingHardware" xml:space="preserve">
+    <value>Đang dò phần cứng...</value>
+  </data>
+  <data name="RecoverCurve" xml:space="preserve">
+    <value>Khôi phục đường cong tùy chỉnh</value>
+  </data>
+  <data name="RefreshCount" xml:space="preserve">
+    <value>Số lần làm mới</value>
+  </data>
+  <data name="RefreshCountDesc" xml:space="preserve">
+    <value>Số chu kỳ làm mới thực thi sau khi chuyển chế độ nguồn.</value>
+  </data>
+  <data name="RefreshInterval" xml:space="preserve">
+    <value>Khoảng thời gian làm mới</value>
+  </data>
+  <data name="RefreshIntervalDesc" xml:space="preserve">
+    <value>Độ trễ (ms) giữa các chu kỳ làm mới.</value>
+  </data>
+  <data name="ResetToDefaults" xml:space="preserve">
+    <value>Khôi phục mặc định</value>
+  </data>
+  <data name="ResetToDefaultsDesc" xml:space="preserve">
+    <value>Khôi phục tất cả cài đặt đường cong quạt tùy chỉnh về giá trị mặc định ban đầu.</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTemp" xml:space="preserve">
+    <value>Phần trăm quạt tối thiểu an toàn</value>
+  </data>
+  <data name="SafeMaxPercentAtMaxTempDesc" xml:space="preserve">
+    <value>Phần trăm tốc độ quạt tối thiểu được đảm bảo khi đạt nhiệt độ tối đa an toàn.</value>
+  </data>
+  <data name="SafeMaxTemp" xml:space="preserve">
+    <value>Nhiệt độ tối đa an toàn</value>
+  </data>
+  <data name="SafeMaxTempDesc" xml:space="preserve">
+    <value>Ngưỡng nhiệt độ (°C) mà tại đó lưới an toàn áp đặt mức sàn tốc độ tối đa.</value>
+  </data>
+  <data name="SafeMinTemp" xml:space="preserve">
+    <value>Nhiệt độ tối thiểu an toàn</value>
+  </data>
+  <data name="SafeMinTempDesc" xml:space="preserve">
+    <value>Ngưỡng nhiệt độ (°C) mà vượt quá đó mức sàn tốc độ an toàn bắt đầu tăng dần.</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="SaveHint" xml:space="preserve">
+    <value>Thay đổi có hiệu lực ngay sau khi nhấn Lưu.</value>
+  </data>
+  <data name="SensorAndCalc" xml:space="preserve">
+    <value>Cảm biến &amp; Tính toán</value>
+  </data>
+  <data name="SensorInterval" xml:space="preserve">
+    <value>Chu kỳ đọc cảm biến</value>
+  </data>
+  <data name="SensorIntervalDesc" xml:space="preserve">
+    <value>Khoảng thời gian (ms) để lấy dữ liệu cảm biến nhiệt độ.</value>
+  </data>
+  <data name="SensorPolling" xml:space="preserve">
+    <value>Đọc cảm biến</value>
+  </data>
+  <data name="SensorSource" xml:space="preserve">
+    <value>Nguồn cảm biến</value>
+  </data>
+  <data name="SensorSourceAverageCpuGpu" xml:space="preserve">
+    <value>Trung bình CPU / GPU</value>
+  </data>
+  <data name="SensorSourceDefault" xml:space="preserve">
+    <value>Mặc định hệ thống (Tự động)</value>
+  </data>
+  <data name="SensorSourceDesc" xml:space="preserve">
+    <value>Chọn cảm biến nhiệt độ được theo dõi bởi đường cong quạt này.</value>
+  </data>
+  <data name="SensorSourceMaxCpuGpu" xml:space="preserve">
+    <value>Cao nhất giữa CPU / GPU</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="SettingsTooltip" xml:space="preserve">
+    <value>Mở bảng cài đặt.</value>
+  </data>
+  <data name="SmartAutoDashboardSubtitle" xml:space="preserve">
+    <value>Đường cong thủ công đã tắt trong khi bộ điều khiển nhiệt tự động quản lý tốc độ quạt theo nhiệt độ và công suất thực tế.</value>
+  </data>
+  <data name="SmartAutoDashboardTitle" xml:space="preserve">
+    <value>Điều khiển nhiệt tự động</value>
+  </data>
+  <data name="SmartAutoDecision" xml:space="preserve">
+    <value>Quyết định:</value>
+  </data>
+  <data name="SmartAutoDescription" xml:space="preserve">
+    <value>Tự động điều chỉnh tốc độ quạt bằng logic mờ dựa trên nhiệt độ và công suất thực tế mà không dùng đường cong thủ công.</value>
+  </data>
+  <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
+    <value>Phần cứng không được hỗ trợ.</value>
+  </data>
+  <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
+    <value>Không hoạt động (yêu cầu Chế độ Tùy Chỉnh hoặc bật "Áp dụng cho mọi chế độ nguồn").</value>
+  </data>
+  <data name="SmartAutoPowerLoad" xml:space="preserve">
+    <value>Tải công suất:</value>
+  </data>
+  <data name="SmartAutoTargetOutput" xml:space="preserve">
+    <value>Tốc độ quạt:</value>
+  </data>
+  <data name="SmartAutoThermalState" xml:space="preserve">
+    <value>Trạng thái nhiệt:</value>
+  </data>
+  <data name="SpinUpBoost" xml:space="preserve">
+    <value>Tăng tốc khởi động</value>
+  </data>
+  <data name="SpinUpDesc" xml:space="preserve">
+    <value>Chạy quạt đang dừng trong chốc lát ở RPM khởi đầu cao hơn để vượt ma sát tĩnh trước khi về tốc độ mục tiêu.</value>
+  </data>
+  <data name="SpinUpDuration" xml:space="preserve">
+    <value>Thời lượng tăng tốc</value>
+  </data>
+  <data name="SpinUpDurationDesc" xml:space="preserve">
+    <value>Thời lượng (ms) của pha tăng tốc khởi động.</value>
+  </data>
+  <data name="SpinUpRpm" xml:space="preserve">
+    <value>RPM khởi động</value>
+  </data>
+  <data name="SpinUpRpmDesc" xml:space="preserve">
+    <value>RPM mục tiêu áp dụng trong pha tăng tốc khởi động.</value>
+  </data>
+  <data name="StepDownGlideDesc" xml:space="preserve">
+    <value>Cho phép quạt giảm tốc từ từ để tránh thay đổi tiếng ồn đột ngột.</value>
+  </data>
+  <data name="StepDownGliding" xml:space="preserve">
+    <value>Giảm tốc từ từ</value>
+  </data>
+  <data name="StepDownRate" xml:space="preserve">
+    <value>Tốc độ giảm từ từ</value>
+  </data>
+  <data name="StepDownRateDesc" xml:space="preserve">
+    <value>Mức giảm RPM tối đa mỗi giây khi hạ nhiệt.</value>
+  </data>
+  <data name="StepDownSpamDelta" xml:space="preserve">
+    <value>Độ chênh bảo vệ giảm tốc</value>
+  </data>
+  <data name="StepDownSpamDeltaDesc" xml:space="preserve">
+    <value>Mức thay đổi RPM mục tiêu tối thiểu trước khi cập nhật WMI trong lúc giảm tốc.</value>
+  </data>
+  <data name="SyncFanLevel" xml:space="preserve">
+    <value>Đồng bộ mức quạt</value>
+  </data>
+  <data name="SyncFanLevelDesc" xml:space="preserve">
+    <value>Đồng bộ tất cả quạt theo mức tốc độ tính toán cao nhất.</value>
+  </data>
+  <data name="SystemFan" xml:space="preserve">
+    <value>Quạt hệ thống</value>
+  </data>
+  <data name="TargetSpeed" xml:space="preserve">
+    <value>Tốc độ mục tiêu</value>
+  </data>
+  <data name="Temperature" xml:space="preserve">
+    <value>Nhiệt độ</value>
+  </data>
+  <data name="ThermalSafetyNetDesc" xml:space="preserve">
+    <value>Giữ tốc độ quạt tăng theo nhiệt độ và duy trì phần trăm tối thiểu an toàn.</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>Tinh chỉnh</value>
+  </data>
+  <data name="UiAndMonitoring" xml:space="preserve">
+    <value>Giao diện &amp; Giám sát</value>
+  </data>
+  <data name="UiDebounceDelay" xml:space="preserve">
+    <value>Độ trễ lưu giao diện</value>
+  </data>
+  <data name="UiDebounceDelayDesc" xml:space="preserve">
+    <value>Độ trễ (ms) trước khi ghi thay đổi xuống ổ đĩa sau khi chỉnh các điểm đường cong.</value>
+  </data>
+  <data name="UiUpdateInterval" xml:space="preserve">
+    <value>Chu kỳ cập nhật giao diện</value>
+  </data>
+  <data name="UiUpdateIntervalDesc" xml:space="preserve">
+    <value>Khoảng thời gian làm mới (ms) cho bảng theo dõi.</value>
+  </data>
+  <data name="UseCachedSnapshot" xml:space="preserve">
+    <value>Dùng bản ghi đệm khi làm mới bắt buộc</value>
+  </data>
+  <data name="UseCachedSnapshotDesc" xml:space="preserve">
+    <value>Dùng ảnh chụp cảm biến đã lưu đệm thay vì chờ chu kỳ đọc mới khi làm mới bắt buộc.</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Đường cong quạt tùy chỉnh (WMI)</value>
+  </data>
+  <data name="HardwareSensorsWarningDescription" xml:space="preserve">
+    <value>Cần bật đọc cảm biến phần cứng nền trong Cài đặt để Đường cong quạt tùy chỉnh hoạt động.</value>
+  </data>
+  <data name="PawnIOWarningDescription" xml:space="preserve">
+    <value>Bạn cần cài đặt PawnIO trước để sử dụng cảm biến phần cứng!</value>
+  </data>
+  <data name="WriteEachCycle" xml:space="preserve">
+    <value>Ghi mức tối đa mỗi chu kỳ khi tốc độ tối đa</value>
+  </data>
+  <data name="WriteEachCycleDesc" xml:space="preserve">
+    <value>Ghi RPM tối đa ở mỗi chu kỳ tính toán trong chế độ tốc độ tối đa.</value>
+  </data>
+</root>
