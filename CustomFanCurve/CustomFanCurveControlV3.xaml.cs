@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
@@ -7,6 +8,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 
 namespace LenovoLegionToolkit.Plugin.CustomFanCurve;
 
@@ -51,7 +53,7 @@ public partial class CustomFanCurveControlV3 : UserControl
     }
 
 
-    private void OnCurveNodesCollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+    private void OnCurveNodesCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         => RequestDraw();
 
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -76,7 +78,7 @@ public partial class CustomFanCurveControlV3 : UserControl
         {
             _drawRequested = false;
             DrawGraph();
-        }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+        }, DispatcherPriority.ApplicationIdle);
     }
 
     private void DrawGraph()
@@ -193,7 +195,7 @@ public partial class CustomFanCurveControlV3 : UserControl
         RequestDraw();
     }
 
-    private void GraphContainer_PreviewMouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    private void GraphContainer_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
         if (!IsEnabled) return;
         var hitElement = e.OriginalSource as DependencyObject;

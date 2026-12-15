@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -48,7 +49,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             RefreshGraphPoints();
         }
 
-        private void OnCurveNodesCollectionChanged(object? s, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        private void OnCurveNodesCollectionChanged(object? s, NotifyCollectionChangedEventArgs e)
         {
             if (e.OldItems != null) foreach (CurveNode node in e.OldItems) node.PropertyChanged -= OnCurveNodePropertyChanged;
             if (e.NewItems != null) foreach (CurveNode node in e.NewItems) node.PropertyChanged += OnCurveNodePropertyChanged;
@@ -299,7 +300,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             {
                 _reportedMaxRpm = snapshot.MaxRpm;
                 OnPropertyChanged(nameof(MaxRpm));
-                System.Windows.Application.Current?.Dispatcher.InvokeAsync(RefreshGraphPoints);
+                Application.Current?.Dispatcher.InvokeAsync(RefreshGraphPoints);
             }
 
             RangeDisplay = $"{snapshot.MinRpm} - {snapshot.MaxRpm} RPM";
@@ -348,6 +349,9 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
         public void Detach()
         {
+            _saveCts?.Cancel();
+            _saveCts?.Dispose();
+            _saveCts = null;
             _monitoring.MonitoringUpdated -= OnMonitoringUpdated;
             CurveNodes.CollectionChanged -= OnCurveNodesCollectionChanged;
             foreach (var node in CurveNodes)
