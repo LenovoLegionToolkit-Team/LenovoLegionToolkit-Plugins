@@ -8,14 +8,14 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
     public class SettingsViewModel : INotifyPropertyChanged
     {
         private readonly CustomFanCurveConfigManager _configManager;
-        public bool IsLegionDevice { get; }
+        private readonly bool _defaultWriteRpmInHundreds;
         public bool ShowApplyToAllPowerModes { get; }
 
-        public SettingsViewModel(CustomFanCurveConfigManager configManager, bool isLegionDevice, bool isITSModeDevice)
+        public SettingsViewModel(CustomFanCurveConfigManager configManager, bool showApplyToAllPowerModes, bool defaultWriteRpmInHundreds)
         {
             _configManager = configManager;
-            IsLegionDevice = isLegionDevice;
-            ShowApplyToAllPowerModes = isLegionDevice || isITSModeDevice;
+            _defaultWriteRpmInHundreds = defaultWriteRpmInHundreds;
+            ShowApplyToAllPowerModes = showApplyToAllPowerModes;
             var s = configManager.Settings;
 
             _isCustomFanEnabled = s.IsCustomFanEnabled;
@@ -73,57 +73,58 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
         public void SaveAll()
         {
-            Save(nameof(CustomFanCurveSettings.IsCustomFanEnabled), _isCustomFanEnabled);
-            Save(nameof(CustomFanCurveSettings.ApplyToAllPowerModes), _applyToAllPowerModes);
-            Save(nameof(CustomFanCurveSettings.DebugMode), _debugMode);
-            Save(nameof(CustomFanCurveSettings.SensorIntervalMs), _sensorIntervalMs);
-            Save(nameof(CustomFanCurveSettings.CalculationDelayMs), _calculationDelayMs);
-            Save(nameof(CustomFanCurveSettings.IsSmartAutoEnabled), _isSmartAutoEnabled);
-            Save(nameof(CustomFanCurveSettings.SyncFanLevel), _syncFanLevel);
-            Save(nameof(CustomFanCurveSettings.IgnoreZeroTemperature), _ignoreZeroTemperature);
-            Save(nameof(CustomFanCurveSettings.AlwaysWriteRpm), _alwaysWriteRpm);
-            Save(nameof(CustomFanCurveSettings.WriteRpmInHundreds), _writeRpmInHundreds);
-            Save(nameof(CustomFanCurveSettings.ForceWriteWhenRpmZero), _forceWriteWhenRpmZero);
-            Save(nameof(CustomFanCurveSettings.MinimumRpmChangeToApply), _minimumRpmChangeToApply);
-            Save(nameof(CustomFanCurveSettings.MinimumSpeedPercent), _minimumSpeedPercent);
-            Save(nameof(CustomFanCurveSettings.SpinUpBoostEnabled), _spinUpBoostEnabled);
-            Save(nameof(CustomFanCurveSettings.SpinUpBoostRpm), _spinUpBoostRpm);
-            Save(nameof(CustomFanCurveSettings.SpinUpBoostDurationMs), _spinUpBoostDurationMs);
-            Save(nameof(CustomFanCurveSettings.ForceRefreshOnModeSwitch), _forceRefreshOnModeSwitch);
-            Save(nameof(CustomFanCurveSettings.ModeSwitchRefreshCount), _modeSwitchRefreshCount);
-            Save(nameof(CustomFanCurveSettings.ModeSwitchRefreshDelayMs), _modeSwitchRefreshDelayMs);
-            Save(nameof(CustomFanCurveSettings.ForceRefreshOnEnable), _forceRefreshOnEnable);
-            Save(nameof(CustomFanCurveSettings.ClearCachedStateWhenLeavingCustomMode), _clearCachedStateWhenLeavingCustomMode);
-            Save(nameof(CustomFanCurveSettings.UiUpdateIntervalMs), _uiUpdateIntervalMs);
-            Save(nameof(CustomFanCurveSettings.UseCachedSnapshotForForcedRefresh), _useCachedSnapshotForForcedRefresh);
-            Save(nameof(CustomFanCurveSettings.EnableMaxFanWriteEachCycle), _enableMaxFanWriteEachCycle);
-            
-            Save(nameof(CustomFanCurveSettings.EmaAlpha), _emaAlpha);
-            Save(nameof(CustomFanCurveSettings.StepDownRateRpmPerSec), _stepDownRateRpmPerSec);
-            Save(nameof(CustomFanCurveSettings.StepDownSpamProtectionDelta), _stepDownSpamProtectionDelta);
-            Save(nameof(CustomFanCurveSettings.UiDebounceDelayMs), _uiDebounceDelayMs);
-            Save(nameof(CustomFanCurveSettings.SafeMinTemp), _safeMinTemp);
-            Save(nameof(CustomFanCurveSettings.SafeMaxTemp), _safeMaxTemp);
-            Save(nameof(CustomFanCurveSettings.CriticalTemp), _criticalTemp);
-            Save(nameof(CustomFanCurveSettings.SafeMaxPercentAtMaxTemp), _safeMaxPercentAtMaxTemp);
+            _configManager.UpdateSettings(s =>
+            {
+                s.IsCustomFanEnabled = _isCustomFanEnabled;
+                s.ApplyToAllPowerModes = _applyToAllPowerModes;
+                s.DebugMode = _debugMode;
+                s.SensorIntervalMs = _sensorIntervalMs;
+                s.CalculationDelayMs = _calculationDelayMs;
+                s.IsSmartAutoEnabled = _isSmartAutoEnabled;
+                s.SyncFanLevel = _syncFanLevel;
+                s.IgnoreZeroTemperature = _ignoreZeroTemperature;
+                s.AlwaysWriteRpm = _alwaysWriteRpm;
+                s.WriteRpmInHundreds = _writeRpmInHundreds;
+                s.ForceWriteWhenRpmZero = _forceWriteWhenRpmZero;
+                s.MinimumRpmChangeToApply = _minimumRpmChangeToApply;
+                s.MinimumSpeedPercent = _minimumSpeedPercent;
+                s.SpinUpBoostEnabled = _spinUpBoostEnabled;
+                s.SpinUpBoostRpm = _spinUpBoostRpm;
+                s.SpinUpBoostDurationMs = _spinUpBoostDurationMs;
+                s.ForceRefreshOnModeSwitch = _forceRefreshOnModeSwitch;
+                s.ModeSwitchRefreshCount = _modeSwitchRefreshCount;
+                s.ModeSwitchRefreshDelayMs = _modeSwitchRefreshDelayMs;
+                s.ForceRefreshOnEnable = _forceRefreshOnEnable;
+                s.ClearCachedStateWhenLeavingCustomMode = _clearCachedStateWhenLeavingCustomMode;
+                s.UiUpdateIntervalMs = _uiUpdateIntervalMs;
+                s.UseCachedSnapshotForForcedRefresh = _useCachedSnapshotForForcedRefresh;
+                s.EnableMaxFanWriteEachCycle = _enableMaxFanWriteEachCycle;
 
-            Save(nameof(CustomFanCurveSettings.EnableAcousticOffset), _enableAcousticOffset);
-            Save(nameof(CustomFanCurveSettings.AcousticOffsetDeltaRpm), _acousticOffsetDeltaRpm);
-            Save(nameof(CustomFanCurveSettings.AcousticOffsetAddRpm), _acousticOffsetAddRpm);
-            Save(nameof(CustomFanCurveSettings.HysteresisDeadzoneTemp), _hysteresisDeadzoneTemp);
-            Save(nameof(CustomFanCurveSettings.DerivativeSpikeThreshold), _derivativeSpikeThreshold);
-            Save(nameof(CustomFanCurveSettings.DerivativeLookaheadSeconds), _derivativeLookaheadSeconds);
+                s.EmaAlpha = _emaAlpha;
+                s.StepDownRateRpmPerSec = _stepDownRateRpmPerSec;
+                s.StepDownSpamProtectionDelta = _stepDownSpamProtectionDelta;
+                s.UiDebounceDelayMs = _uiDebounceDelayMs;
+                s.SafeMinTemp = _safeMinTemp;
+                s.SafeMaxTemp = _safeMaxTemp;
+                s.CriticalTemp = _criticalTemp;
+                s.SafeMaxPercentAtMaxTemp = _safeMaxPercentAtMaxTemp;
 
-            Save(nameof(CustomFanCurveSettings.EnablePredictiveEngine), _enablePredictiveEngine);
-            Save(nameof(CustomFanCurveSettings.EnableHysteresis), _enableHysteresis);
-            Save(nameof(CustomFanCurveSettings.EnableStepDownGlide), _enableStepDownGlide);
-            Save(nameof(CustomFanCurveSettings.EnableThermalSafetyNet), _enableThermalSafetyNet);
-            Save(nameof(CustomFanCurveSettings.EnableEma), _enableEma);
-            
-            Save(nameof(CustomFanCurveSettings.EnableMinimumRpmChangeToApply), _enableMinimumRpmChangeToApply);
+                s.EnableAcousticOffset = _enableAcousticOffset;
+                s.AcousticOffsetDeltaRpm = _acousticOffsetDeltaRpm;
+                s.AcousticOffsetAddRpm = _acousticOffsetAddRpm;
+                s.HysteresisDeadzoneTemp = _hysteresisDeadzoneTemp;
+                s.DerivativeSpikeThreshold = _derivativeSpikeThreshold;
+                s.DerivativeLookaheadSeconds = _derivativeLookaheadSeconds;
+
+                s.EnablePredictiveEngine = _enablePredictiveEngine;
+                s.EnableHysteresis = _enableHysteresis;
+                s.EnableStepDownGlide = _enableStepDownGlide;
+                s.EnableThermalSafetyNet = _enableThermalSafetyNet;
+                s.EnableEma = _enableEma;
+
+                s.EnableMinimumRpmChangeToApply = _enableMinimumRpmChangeToApply;
+            });
         }
-
-        private void Save<T>(string name, T value) => _configManager.UpdateSetting(name, value);
 
         private bool _isCustomFanEnabled;
         public bool IsCustomFanEnabled
@@ -626,7 +627,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             SyncFanLevel = defaultSettings.SyncFanLevel;
             IgnoreZeroTemperature = defaultSettings.IgnoreZeroTemperature;
             AlwaysWriteRpm = defaultSettings.AlwaysWriteRpm;
-            WriteRpmInHundreds = defaultSettings.WriteRpmInHundreds;
+            WriteRpmInHundreds = _defaultWriteRpmInHundreds;
             ForceWriteWhenRpmZero = defaultSettings.ForceWriteWhenRpmZero;
             MinimumRpmChangeToApply = defaultSettings.MinimumRpmChangeToApply;
             MinimumSpeedPercent = defaultSettings.MinimumSpeedPercent;

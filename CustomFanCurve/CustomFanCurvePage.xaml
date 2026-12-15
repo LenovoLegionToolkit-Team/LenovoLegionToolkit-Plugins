@@ -218,27 +218,40 @@
             </wpfui:Card>
         </Grid>
 
-        <Border Grid.Row="2"
-                Padding="8,6"
-                Background="{DynamicResource PageAccentSecondaryBrush}"
-                CornerRadius="6"
-                Margin="0,12,0,0"
-                Visibility="{Binding IsHardwareSensorsWarningVisible, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}">
-            <Border.Style>
-                <Style TargetType="Border">
-                    <Setter Property="Opacity" Value="1.0" />
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding IsCustomFanEnabled}" Value="False">
-                            <Setter Property="Opacity" Value="0.5" />
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </Border.Style>
-            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                <wpfui:SymbolIcon Margin="0,0,6,0" Foreground="{DynamicResource TextOnAccentBrush}" Symbol="Warning24" VerticalAlignment="Center"/>
-                <TextBlock Foreground="{DynamicResource TextOnAccentBrush}" FontWeight="SemiBold" VerticalAlignment="Center"
-                           Text="{Binding HardwareSensorsWarningDescription}" />
-            </StackPanel>
-        </Border>
+        <StackPanel Grid.Row="2" Margin="0,12,0,0">
+            <Border Padding="8,6"
+                    Background="{DynamicResource PageAccentSecondaryBrush}"
+                    CornerRadius="6"
+                    Margin="0,0,0,8"
+                    Visibility="{Binding IsHardwareSensorsWarningVisible, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Opacity" Value="1.0" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsCustomFanEnabled}" Value="False">
+                                <Setter Property="Opacity" Value="0.5" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                    <wpfui:SymbolIcon Margin="0,0,6,0" Foreground="{DynamicResource TextOnAccentBrush}" Symbol="Warning24" VerticalAlignment="Center"/>
+                    <TextBlock Foreground="{DynamicResource TextOnAccentBrush}" FontWeight="SemiBold" VerticalAlignment="Center"
+                               Text="{Binding HardwareSensorsWarningDescription}" />
+                </StackPanel>
+            </Border>
+
+            <Border Padding="8,6"
+                    Background="{DynamicResource PageAccentSecondaryBrush}"
+                    CornerRadius="6"
+                    Visibility="{Binding IsPowerModeWarningVisible, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}">
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                    <wpfui:SymbolIcon Margin="0,0,6,0" Foreground="{DynamicResource TextOnAccentBrush}" Symbol="Info24" VerticalAlignment="Center"/>
+                    <TextBlock Foreground="{DynamicResource TextOnAccentBrush}" FontWeight="SemiBold" VerticalAlignment="Center"
+                               TextWrapping="Wrap"
+                               Text="{Binding PowerModeWarningDescription}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
     </Grid>
 </wpfui:UiPage>

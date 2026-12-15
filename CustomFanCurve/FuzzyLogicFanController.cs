@@ -6,7 +6,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
     public static class FuzzyLogicFanController
     {
         private const int OutputSilent = 15;
-        private const int OutputMaintain = -1;
         private const int OutputSlightRamp = 40;
         private const int OutputAggressive = 70;
         private const int OutputMax = 100;

@@ -1,10 +1,7 @@
-using System;
 using System.Threading;
 using System.Windows;
 using System.Windows.Markup;
-using LenovoLegionToolkit.Lib;
 using LenovoLegionToolkit.Lib.Resources;
-using LenovoLegionToolkit.Lib.Utils;
 using Wpf.Ui.Controls;
 
 namespace LenovoLegionToolkit.Plugin.CustomFanCurve
@@ -13,7 +10,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
     {
         private CustomFanCurvePageViewModel? _viewModel;
         private CustomFanCurveConfigManager? _configManager;
-        private MachineInformation _machineInfo;
 
         public CustomFanCurvePage()
         {
@@ -30,8 +26,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
             _configManager = provider.ConfigManager;
             provider.ControlService.OnUIOpened();
-
-            _machineInfo = await Compatibility.GetMachineInformationAsync().ConfigureAwait(true);
 
             _viewModel = new CustomFanCurvePageViewModel(_configManager, provider.ControlService, provider.Monitoring);
             DataContext = _viewModel;
@@ -61,14 +55,11 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         {
             if (_configManager == null) return;
 
-            var series = _machineInfo.LegionSeries;
-            var isLegion = series != LegionSeries.ThinkBook && series != LegionSeries.Lenovo_Slim
-                && series != LegionSeries.IdeaPad
-                && series != LegionSeries.YOGA
-                && series != LegionSeries.Motorola && series != LegionSeries.Unknown;
-            var isITSMode = _machineInfo.Properties.SupportsITSMode;
-            
-            var window = new SettingsWindow(_configManager, isLegion, isITSMode)
+            var controlService = (Runtime.Provider as CustomFanCurveProvider)?.ControlService;
+            var showApplyToAllPowerModes = controlService?.HasCustomPowerModeGate ?? true;
+            var defaultWriteRpmInHundreds = controlService?.DefaultWriteRpmInHundreds ?? false;
+
+            var window = new SettingsWindow(_configManager, showApplyToAllPowerModes, defaultWriteRpmInHundreds)
             {
                 Owner = Window.GetWindow(this),
                 WindowStartupLocation = WindowStartupLocation.CenterOwner

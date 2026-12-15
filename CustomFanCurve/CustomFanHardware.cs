@@ -5,12 +5,14 @@ using System.Management;
 using System.Threading.Tasks;
 using LenovoLegionToolkit.Lib;
 using LenovoLegionToolkit.Lib.System.Management;
+using LenovoLegionToolkit.Lib.Utils;
 
 namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 {
     public interface ICustomFanHardware
     {
         bool IsSupported { get; }
+        bool DefaultWriteRpmInHundreds { get; }
         IReadOnlyList<int> AvailableFanIds { get; }
         Dictionary<int, int> MaxRpms { get; }
         Task InitializeAsync(Dictionary<int, int> savedMaxRpms);
@@ -36,6 +38,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         private const int FanSpeedUnitRpm = 100;
 
         public bool IsSupported { get; private set; }
+        public bool DefaultWriteRpmInHundreds { get; private set; }
         public IReadOnlyList<int> AvailableFanIds => _fanIds;
         public Dictionary<int, int> MaxRpms => new(_maxRpms);
 
@@ -93,6 +96,11 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             Logger.Debug("Fan discovery starting...");
 
             ReadFanTableData();
+            var machineInfo = await Compatibility.GetMachineInformationAsync().ConfigureAwait(false);
+            Logger.Debug($"MachineInfo: series={machineInfo.LegionSeries}, gen={machineInfo.Generation}, type={machineInfo.MachineType}, smartFanVersion={machineInfo.SmartFanVersion}");
+
+            DefaultWriteRpmInHundreds = _tableRpmSteps.Values.Any(step => step == FanSpeedUnitRpm)
+                && machineInfo.SmartFanVersion is > 0 and < 8;
 
             for (var fanId = 0; fanId <= 5; fanId++)
             {
@@ -102,7 +110,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                     if (maxRpm > 0)
                     {
                         fanTestDataWorks = true;
-                        _fanIds.Add(fanId);
+                        if (!_fanIds.Contains(fanId)) _fanIds.Add(fanId);
                         _maxRpms[fanId] = maxRpm;
                         Logger.Debug($"WMI fan test data: fanId={fanId} maxRpm={maxRpm}");
 
@@ -133,7 +141,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 Logger.Debug($"Fan discovery: WMI fan test data failed, using {savedMaxRpms.Count} saved fallback RPM(s): [{string.Join(", ", savedMaxRpms.Select(kv => $"{kv.Key}={kv.Value}rpm"))}]");
                 foreach (var kv in savedMaxRpms)
                 {
-                    _fanIds.Add(kv.Key);
+                    if (!_fanIds.Contains(kv.Key)) _fanIds.Add(kv.Key);
                     _maxRpms[kv.Key] = kv.Value;
                 }
             }
@@ -181,7 +189,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
                     if (maxRpm > 0)
                     {
-                        _fanIds.Add(fanId);
+                        if (!_fanIds.Contains(fanId)) _fanIds.Add(fanId);
                         _maxRpms[fanId] = maxRpm;
                     }
                 }
@@ -197,12 +205,13 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             return fanId switch
             {
                 2 => CapabilityID.GpuCurrentFanSpeed,
-                4 => CapabilityID.PchCurrentFanSpeed,
+                4 => CapabilityID.SystemCurrentFanSpeed,
+                5 => CapabilityID.ExtraSystemCurrentFanSpeed,
                 _ => CapabilityID.CpuCurrentFanSpeed,
             };
         }
 
-        private static async Task<int> ProbeMaxRpmAsync(CapabilityID cid)
+        private async Task<int> ProbeMaxRpmAsync(CapabilityID cid)
         {
             int maxRpm = 0;
 
@@ -234,12 +243,15 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             return maxRpm;
         }
 
-        private static int ToFanSpeedValue(int rpm)
+        private int ToFanSpeedValue(int rpm)
         {
             rpm = Math.Max(0, rpm);
 
             var settings = CustomFanCurveProvider.InstanceConfigManager?.Settings;
-            if (settings == null || !settings.WriteRpmInHundreds)
+            var writeInHundreds = settings != null
+                ? (settings.WriteRpmInHundreds || (!settings.IsWriteRpmInHundredsInitialized && DefaultWriteRpmInHundreds))
+                : DefaultWriteRpmInHundreds;
+            if (!writeInHundreds)
             {
                 return rpm;
             }
@@ -247,7 +259,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             return (int)Math.Round(rpm / (double)FanSpeedUnitRpm);
         }
 
-        private static async Task<int> WriteAndWaitStableAsync(CapabilityID cid, int targetRpm)
+        private async Task<int> WriteAndWaitStableAsync(CapabilityID cid, int targetRpm)
         {
             await WMI.LenovoOtherMethod.SetFeatureValueAsync(cid, ToFanSpeedValue(targetRpm)).ConfigureAwait(false);
 
@@ -322,7 +334,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             }
             else
             {
-                int percent = CustomFanCurveProvider.InstanceConfigManager?.Settings?.MinimumSpeedPercent ?? 10;
+                int percent = CustomFanCurveProvider.InstanceConfigManager?.Settings?.MinimumSpeedPercent ?? 15;
                 rpm = (int)Math.Round(GetMaxRpm(fanId) * Math.Clamp(percent, 0, 100) / 100.0);
             }
 
@@ -351,12 +363,19 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         {
             if (!_capabilityIds.TryGetValue(fanId, out var cid))
             {
+                Logger.Debug($"WMI GetFanRpm unavailable: fanId={fanId} no capability mapping");
                 return 0;
             }
 
             try
             {
-                return await WMI.LenovoOtherMethod.GetFeatureValueAsync(cid).ConfigureAwait(false);
+                var rpm = await WMI.LenovoOtherMethod.GetFeatureValueAsync(cid).ConfigureAwait(false);
+                if (rpm == 0)
+                {
+                    Logger.Debug($"WMI GetFanRpm returned 0: fanId={fanId} capability={cid}");
+                }
+
+                return rpm;
             }
             catch
             {

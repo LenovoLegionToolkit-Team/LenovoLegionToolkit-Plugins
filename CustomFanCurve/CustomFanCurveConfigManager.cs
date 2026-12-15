@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 
 namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 {
@@ -24,10 +25,9 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
         public void EnsureEntriesForFans(IReadOnlyList<int> fanIds)
         {
+            var changed = false;
             lock (_lock)
             {
-                var changed = false;
-
                 if (_settings.Entries.Any(e => e.FanId == 0))
                 {
                     _settings.Entries.Clear();
@@ -48,24 +48,35 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 if (changed)
                 {
                     _store.Save(_settings);
-                    SettingsChanged?.Invoke();
                 }
+            }
+
+            if (changed)
+            {
+                SettingsChanged?.Invoke();
             }
         }
 
-        public void UpdateSetting<T>(string propertyName, T value)
+        public void UpdateSettings(Action<CustomFanCurveSettings> applyChanges, string? changeDescription = null)
         {
+            var changed = false;
             lock (_lock)
             {
-                var prop = typeof(CustomFanCurveSettings).GetProperty(propertyName);
-                if (prop != null && prop.CanWrite)
+                var beforeJson = JsonConvert.SerializeObject(_settings);
+                applyChanges(_settings);
+                var afterJson = JsonConvert.SerializeObject(_settings);
+
+                if (beforeJson != afterJson)
                 {
-                    var oldValue = prop.GetValue(_settings);
-                    prop.SetValue(_settings, value);
-                    Logger.Debug($"Setting '{propertyName}' updated from '{oldValue}' to '{value}'");
+                    Logger.Debug(changeDescription != null ? $"Setting updated: {changeDescription}" : "Settings updated");
                     _store.Save(_settings);
-                    SettingsChanged?.Invoke();
+                    changed = true;
                 }
+            }
+
+            if (changed)
+            {
+                SettingsChanged?.Invoke();
             }
         }
 
@@ -83,8 +94,9 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 _settings.Entries.Add(entry);
                 Logger.Debug($"Saved fan curve entry for FanId {entry.FanId}: [{string.Join(", ", entry.CurveNodes.Select(n => $"{n.Temperature}C:{n.TargetPercent}%"))}]");
                 _store.Save(_settings);
-                SettingsChanged?.Invoke();
             }
+
+            SettingsChanged?.Invoke();
         }
 
         public async Task SaveEntryAsync(CustomFanCurveEntry entry)

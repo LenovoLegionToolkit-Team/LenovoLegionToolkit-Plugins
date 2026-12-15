@@ -1,10 +1,15 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
+using LenovoLegionToolkit.Lib;
 using LenovoLegionToolkit.Lib.Messaging;
+using LenovoLegionToolkit.Lib.Settings;
+using LenovoLegionToolkit.Lib.Utils;
 using LenovoLegionToolkit.Plugin.CustomFanCurve.Resources;
 
 namespace LenovoLegionToolkit.Plugin.CustomFanCurve
@@ -14,7 +19,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         private readonly CustomFanCurveConfigManager _configManager;
         private readonly CustomFanCurveService _controlService;
         private readonly ICustomFanMonitoringService _monitoring;
-        private readonly LenovoLegionToolkit.Lib.Settings.ApplicationSettings? _appSettings;
+        private readonly ApplicationSettings? _appSettings;
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -25,9 +30,14 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         public bool IsHardwareSensorsEnabled => _appSettings?.Store.EnableHardwareSensors ?? false;
         public bool IsHardwareSensorsWarningVisible => !IsHardwareSensorsEnabled;
 
-        public string HardwareSensorsWarningDescription => LenovoLegionToolkit.Lib.Utils.PawnIOHelper.IsPawnIOInstalled()
+        public string HardwareSensorsWarningDescription => PawnIOHelper.IsPawnIOInstalled()
             ? (Resource.ResourceManager.GetString("HardwareSensorsWarningDescription") ?? "Hardware sensors background polling must be enabled in settings for Custom Fan Curve to function.")
             : (Resource.ResourceManager.GetString("PawnIOWarningDescription") ?? "You need to install PawnIO first to use hardware sensors!");
+
+        public bool IsPowerModeWarningVisible => !IsProbing && (_controlService?.IsBlockedByPowerMode ?? false);
+
+        public string PowerModeWarningDescription => Resource.ResourceManager.GetString("CustomFanPowerModeWarningDescription")
+            ?? "Custom Fan Curve is enabled but inactive until you switch to Custom mode or enable \"Apply to All Power Modes\" in Settings.";
 
         private CustomFanCurveControlViewModel? _selectedFanViewModel;
         public CustomFanCurveControlViewModel? SelectedFanViewModel
@@ -69,6 +79,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                     _isProbing = value;
                     OnPropertyChanged();
                     OnPropertyChanged(nameof(IsUiEnabled));
+                    OnPropertyChanged(nameof(IsPowerModeWarningVisible));
                 }
             }
         }
@@ -121,7 +132,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             _monitoring = monitoring;
             try
             {
-                _appSettings = LenovoLegionToolkit.Lib.IoCContainer.Resolve<LenovoLegionToolkit.Lib.Settings.ApplicationSettings>();
+                _appSettings = IoCContainer.Resolve<ApplicationSettings>();
             }
             catch { /* Ignore */ }
 
@@ -129,12 +140,16 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             AddNodeCommand = new RelayCommand(() => SelectedFanViewModel?.AddNodeCommand.Execute(null));
 
             _configManager.SettingsChanged += OnSettingsChanged;
+            if (_controlService != null)
+            {
+                _controlService.StateChanged += OnControlStateChanged;
+            }
             MessagingCenter.Subscribe<SmartAutoTelemetryMessage>(this, OnSmartAutoTelemetry);
 
             OnSettingsChanged();
         }
 
-        public void LoadFans(System.Collections.Generic.IReadOnlyList<int> fanIds)
+        public void LoadFans(IReadOnlyList<int> fanIds)
         {
             foreach (var vm in FanViewModels)
             {
@@ -176,12 +191,18 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             }
         }
 
+        private void OnControlStateChanged()
+        {
+            Application.Current?.Dispatcher.InvokeAsync(() => OnPropertyChanged(nameof(IsPowerModeWarningVisible)));
+        }
+
         private void OnSettingsChanged()
         {
             OnPropertyChanged(nameof(IsCustomFanEnabled));
             OnPropertyChanged(nameof(IsSmartAutoEnabled));
             OnPropertyChanged(nameof(IsFullSpeed));
             OnPropertyChanged(nameof(IsSettingsEnabled));
+            OnPropertyChanged(nameof(IsPowerModeWarningVisible));
             if (IsSmartAutoEnabled && !IsCustomFanEnabled)
             {
                 DashboardThermalState = "-";
@@ -207,6 +228,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         {
             MessagingCenter.Unsubscribe<SmartAutoTelemetryMessage>(this);
             if (_configManager != null) _configManager.SettingsChanged -= OnSettingsChanged;
+            if (_controlService != null) _controlService.StateChanged -= OnControlStateChanged;
             foreach (var vm in FanViewModels)
             {
                 vm.Detach();

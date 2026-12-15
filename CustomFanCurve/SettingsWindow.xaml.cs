@@ -10,12 +10,12 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
     {
         private readonly SettingsViewModel _viewModel;
 
-        public SettingsWindow(CustomFanCurveConfigManager configManager, bool isLegionDevice, bool isITSModeDevice)
+        public SettingsWindow(CustomFanCurveConfigManager configManager, bool showApplyToAllPowerModes, bool defaultWriteRpmInHundreds)
         {
             var realCulture = Resource.Culture ?? Thread.CurrentThread.CurrentUICulture;
             this.Language = XmlLanguage.GetLanguage(realCulture.IetfLanguageTag);
             InitializeComponent();
-            _viewModel = new SettingsViewModel(configManager, isLegionDevice, isITSModeDevice);
+            _viewModel = new SettingsViewModel(configManager, showApplyToAllPowerModes, defaultWriteRpmInHundreds);
             DataContext = _viewModel;
         }
 

@@ -80,12 +80,30 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 var table = await _sensorsController.GetFanSpeedsAsync().ConfigureAwait(false);
                 foreach (var fanId in fanIds)
                 {
-                    result[fanId] = fanId switch
+                    if (fanId is 4 or 5)
+                    {
+                        foreach (var systemFan in table.SystemFans)
+                        {
+                            if (systemFan.FanId != fanId || systemFan.Speed < 0)
+                            {
+                                continue;
+                            }
+
+                            result[fanId] = systemFan.Speed;
+                            break;
+                        }
+                        continue;
+                    }
+
+                    int speed = fanId switch
                     {
                         2 => table.GpuFanSpeed,
-                        4 => table.PchFanSpeed,
                         _ => table.CpuFanSpeed,
                     };
+                    if (speed >= 0)
+                    {
+                        result[fanId] = speed;
+                    }
                 }
             }
             catch { /* Ignore */ }
