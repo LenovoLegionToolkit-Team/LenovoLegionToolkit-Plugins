@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using LenovoLegionToolkit.Lib;
+using LenovoLegionToolkit.Lib.Controllers.GodMode;
 using LenovoLegionToolkit.Lib.Controllers.Sensors;
 using LenovoLegionToolkit.Lib.Features;
 using LenovoLegionToolkit.Lib.Listeners;
@@ -22,15 +23,16 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         private readonly ICustomFanMonitoringService _monitoring;
 
         private readonly PowerModeFeature? _powerModeFeature;
+        private readonly GodModeController? _godModeController;
         private readonly ITSModeFeature? _itsModeFeature;
         private readonly ITSModeFeature? _itsModeFeatureFallback;
         private readonly PowerModeListener? _powerModeListener;
         private readonly ThermalModeListener? _thermalModeListener;
         private readonly ITSModeListener? _itsModeListener;
 
-        private bool _disposed;
-        private bool _isEnabled;
-        private bool _isFullSpeed;
+        private volatile bool _disposed;
+        private volatile bool _isEnabled;
+        private volatile bool _isFullSpeed;
         private bool _isMaxPerformanceMode;
         private bool _powerModeFeatureBroken;
         private int _uiOpenCount;
@@ -68,6 +70,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         {
             _configManager = configManager;
             _hardware = hardware;
+            _hardware.ConfigManager = configManager;
             _sensorProvider = sensorProvider;
             _monitoring = monitoring;
 
@@ -78,6 +81,15 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             catch (Exception ex)
             {
                 Logger.Debug($"PowerModeFeature resolve failed: {ex.GetType().Name}: {ex.Message}");
+            }
+
+            try
+            {
+                _godModeController = IoCContainer.Resolve<GodModeController>();
+            }
+            catch (Exception ex)
+            {
+                Logger.Debug($"GodModeController resolve failed: {ex.GetType().Name}: {ex.Message}");
             }
 
             if (_powerModeFeature != null)
@@ -107,6 +119,14 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 catch (Exception ex)
                 {
                     Logger.Debug($"ITSModeFeature fallback resolve failed: {ex.GetType().Name}: {ex.Message}");
+                }
+                try
+                {
+                    _itsModeListener = IoCContainer.Resolve<ITSModeListener>();
+                }
+                catch (Exception ex)
+                {
+                    Logger.Debug($"ITSModeListener resolve failed: {ex.GetType().Name}: {ex.Message}");
                 }
                 if (_itsModeFeatureFallback != null)
                     Logger.Debug("Power mode detection: ITSModeFeature also available as fallback");
@@ -184,6 +204,10 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 UpdateInternalSetting(() => _configManager.EnsureEntriesForFans(_hardware.AvailableFanIds));
                 Logger.Debug($"Fan entries ensured for {_hardware.AvailableFanIds.Count} fan(s)");
                 await ReevaluateStateAsync();
+                if (_hardware.DidProbeFans && !_isEnabled && !_isFullSpeed)
+                {
+                    await ReapplyGodModeIfActiveAsync().ConfigureAwait(false);
+                }
                 Logger.Debug("Service initialization complete");
             }
             finally
@@ -341,15 +365,43 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             }
         }
 
-        private async Task RestoreAutoFanAsync()
+        private Task RestoreAutoFanAsync()
+            => WithProcessLockAsync(async () =>
+            {
+                try
+                {
+                    await _hardware.RestoreAutoAsync().ConfigureAwait(false);
+                }
+                catch (Exception ex)
+                {
+                    Logger.Debug($"Failed to restore auto fan: {ex.Message}");
+                }
+
+                await ReapplyGodModeIfActiveAsync().ConfigureAwait(false);
+            });
+
+        private async Task ReapplyGodModeIfActiveAsync()
         {
+            if (_disposed || _godModeController == null || _powerModeFeature == null || _powerModeFeatureBroken || !SupportsCustomPowerMode())
+            {
+                return;
+            }
+
             try
             {
-                await _hardware.RestoreAutoAsync().ConfigureAwait(false);
+                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(3));
+                var state = await _powerModeFeature.GetStateAsync().WaitAsync(cts.Token).ConfigureAwait(false);
+                if (state != PowerModeState.GodMode)
+                {
+                    return;
+                }
+
+                Logger.Debug("Re-applying GodMode fan table so firmware restores its fan table");
+                await _godModeController.ApplyFanTableAsync().ConfigureAwait(false);
             }
             catch (Exception ex)
             {
-                Logger.Debug($"Failed to restore auto fan: {ex.Message}");
+                Logger.Debug($"Failed to re-apply GodMode state: {ex.Message}");
             }
         }
 
@@ -567,17 +619,27 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             }
         }
 
+        private static bool IsGpuFan(int fanId, IReadOnlyList<int> fanIds)
+        {
+            if (fanId == 2)
+                return true;
+
+            return fanIds.Count >= 2 && fanIds[0] == 0 && fanIds[1] == 1 && fanId == 1;
+        }
+
         private static float GetTemperatureForFan(CustomFanCurveEntry entry, IReadOnlyList<int> fanIds, float cpuTemp, float gpuTemp)
         {
             if (entry.SensorSource == SensorSource.MaxCpuGpu) return Math.Max(cpuTemp, gpuTemp);
             if (entry.SensorSource == SensorSource.AverageCpuGpu) return (cpuTemp + gpuTemp) / 2.0f;
 
-            for (var i = 0; i < fanIds.Count; i++)
-            {
-                if (fanIds[i] == entry.FanId)
-                    return i == 1 ? gpuTemp : cpuTemp;
-            }
-            return cpuTemp;
+            return IsGpuFan(entry.FanId, fanIds) ? gpuTemp : cpuTemp;
+        }
+
+        private static bool IsSleepingGpuSensor(CustomFanCurveEntry entry, IReadOnlyList<int> fanIds, float temp)
+        {
+            return temp <= 0
+                && entry.SensorSource == SensorSource.Default
+                && IsGpuFan(entry.FanId, fanIds);
         }
 
         private async Task ProcessFullSpeed(CustomFanCurveEntry entry, float temp)
@@ -701,6 +763,11 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 int stepRpm = _hardware.GetRpmStep(fanId);
                 int ceilingRpm = _hardware.GetMaxRpm(fanId);
                 int floorRpm = Math.Min(_hardware.GetMinRpm(fanId), ceilingRpm);
+                if (floorRpm > 0 && IsSleepingGpuSensor(entry, _hardware.AvailableFanIds, temp))
+                {
+                    idealRpm = Math.Max(idealRpm, floorRpm);
+                }
+
                 if (idealRpm > 0)
                 {
                     if (stepRpm > 1)
@@ -1001,7 +1068,9 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
         private async Task<bool> CheckIsMaxPerformanceModeAsync()
         {
-            if (_powerModeFeature != null && !_powerModeFeatureBroken)
+            var isItsDevice = _machineInfo?.Properties.SupportsITSMode == true;
+
+            if (!isItsDevice && _powerModeFeature != null && !_powerModeFeatureBroken)
             {
                 try
                 {
@@ -1041,7 +1110,16 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             return false;
         }
 
-        private async Task ForceRefreshAsync()
+        private Task ForceRefreshAsync()
+            => WithProcessLockAsync(async () =>
+            {
+                var snapshot = _configManager.Settings.UseCachedSnapshotForForcedRefresh
+                    ? _sensorProvider.LatestSnapshot
+                    : null;
+                await ProcessAsync(snapshot ?? new HardwareSensorSnapshot()).ConfigureAwait(false);
+            });
+
+        private async Task WithProcessLockAsync(Func<Task> action)
         {
             if (_disposed) return;
 
@@ -1057,11 +1135,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             try
             {
                 if (_disposed) return;
-
-                var snapshot = _configManager.Settings.UseCachedSnapshotForForcedRefresh
-                    ? _sensorProvider.LatestSnapshot
-                    : null;
-                await ProcessAsync(snapshot ?? new HardwareSensorSnapshot()).ConfigureAwait(false);
+                await action().ConfigureAwait(false);
             }
             finally
             {
@@ -1080,15 +1154,29 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
         public async Task TeardownAsync()
         {
-            if (_isEnabled || _isFullSpeed)
+            if (_disposed) return;
+
+            bool acquired = false;
+            try
             {
-                try
+                await _modeLock.WaitAsync().ConfigureAwait(false);
+                acquired = true;
+                if (_disposed) return;
+
+                if (_isEnabled || _isFullSpeed)
                 {
-                    await _hardware.RestoreAutoAsync().ConfigureAwait(false);
+                    _isEnabled = false;
+                    _isFullSpeed = false;
+                    await RestoreAutoFanAsync().ConfigureAwait(false);
                 }
-                catch (Exception ex)
+            }
+            catch (ObjectDisposedException) { }
+            finally
+            {
+                if (acquired)
                 {
-                    Logger.Debug($"Failed to restore auto fan during teardown: {ex.Message}");
+                    try { _modeLock.Release(); }
+                    catch (ObjectDisposedException) { }
                 }
             }
         }

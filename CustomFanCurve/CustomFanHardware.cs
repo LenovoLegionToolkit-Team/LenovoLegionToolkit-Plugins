@@ -13,6 +13,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
     {
         bool IsSupported { get; }
         bool DefaultWriteRpmInHundreds { get; }
+        bool DidProbeFans { get; }
         IReadOnlyList<int> AvailableFanIds { get; }
         Dictionary<int, int> MaxRpms { get; }
         Task InitializeAsync(Dictionary<int, int> savedMaxRpms);
@@ -22,6 +23,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         Task<int> GetFanRpmAsync(int fanId);
         int GetRpmStep(int fanId);
         Task RestoreAutoAsync();
+        CustomFanCurveConfigManager ConfigManager { get; set; }
     }
 
     internal class CustomFanHardware : ICustomFanHardware
@@ -37,8 +39,10 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
         private const int FanSpeedUnitRpm = 100;
 
+        public CustomFanCurveConfigManager ConfigManager { get; set; } = null!;
         public bool IsSupported { get; private set; }
         public bool DefaultWriteRpmInHundreds { get; private set; }
+        public bool DidProbeFans { get; private set; }
         public IReadOnlyList<int> AvailableFanIds => _fanIds;
         public Dictionary<int, int> MaxRpms => new(_maxRpms);
 
@@ -149,6 +153,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             {
                 Logger.Debug("Fan discovery: WMI fan test data failed and no saved RPMs, starting slow probe...");
                 await ProbeFansAsync();
+                DidProbeFans = true;
                 if (_maxRpms.Count > 0)
                 {
                     Logger.Debug($"Fan discovery: slow probe found {_maxRpms.Count} fan(s): [{string.Join(", ", _maxRpms.Select(kv => $"{kv.Key}={kv.Value}rpm"))}]");
@@ -247,7 +252,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         {
             rpm = Math.Max(0, rpm);
 
-            var settings = CustomFanCurveProvider.InstanceConfigManager?.Settings;
+            var settings = ConfigManager?.Settings;
             var writeInHundreds = settings != null
                 ? (settings.WriteRpmInHundreds || (!settings.IsWriteRpmInHundredsInitialized && DefaultWriteRpmInHundreds))
                 : DefaultWriteRpmInHundreds;
@@ -334,7 +339,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             }
             else
             {
-                int percent = CustomFanCurveProvider.InstanceConfigManager?.Settings?.MinimumSpeedPercent ?? 15;
+                int percent = ConfigManager?.Settings?.MinimumSpeedPercent ?? 15;
                 rpm = (int)Math.Round(GetMaxRpm(fanId) * Math.Clamp(percent, 0, 100) / 100.0);
             }
 
