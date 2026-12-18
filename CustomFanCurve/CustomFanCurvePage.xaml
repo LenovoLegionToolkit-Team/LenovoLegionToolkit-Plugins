@@ -10,7 +10,6 @@
     <Page.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
         <SolidColorBrush x:Key="PageAccentSecondaryBrush" Color="{DynamicResource SystemAccentColorSecondary}"/>
-        <SolidColorBrush x:Key="TextOnAccentBrush" Color="{DynamicResource TextOnAccentFillColorPrimary}"/>
         
         <Style x:Key="ThermalStateTextStyle" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
@@ -219,36 +218,22 @@
         </Grid>
 
         <StackPanel Grid.Row="2" Margin="0,12,0,0">
-            <Border Padding="8,6"
-                    Background="{DynamicResource PageAccentSecondaryBrush}"
-                    CornerRadius="6"
-                    Margin="0,0,0,8"
+            <Border Padding="8,4,8,6"
+                    Background="{DynamicResource SystemFillColorCautionBackgroundBrush}"
                     Visibility="{Binding IsHardwareSensorsWarningVisible, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}">
-                <Border.Style>
-                    <Style TargetType="Border">
-                        <Setter Property="Opacity" Value="1.0" />
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding IsCustomFanEnabled}" Value="False">
-                                <Setter Property="Opacity" Value="0.5" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Border.Style>
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                    <wpfui:SymbolIcon Margin="0,0,6,0" Foreground="{DynamicResource TextOnAccentBrush}" Symbol="Warning24" VerticalAlignment="Center"/>
-                    <TextBlock Foreground="{DynamicResource TextOnAccentBrush}" FontWeight="SemiBold" VerticalAlignment="Center"
+                    <wpfui:SymbolIcon Margin="0,0,4,0" Foreground="{DynamicResource SystemFillColorCautionBrush}" Symbol="Warning24" />
+                    <TextBlock Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextWrapping="Wrap"
                                Text="{Binding HardwareSensorsWarningDescription}" />
                 </StackPanel>
             </Border>
 
-            <Border Padding="8,6"
-                    Background="{DynamicResource PageAccentSecondaryBrush}"
-                    CornerRadius="6"
+            <Border Padding="8,4,8,6"
+                    Background="{DynamicResource SystemFillColorCautionBackgroundBrush}"
                     Visibility="{Binding IsPowerModeWarningVisible, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}">
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                    <wpfui:SymbolIcon Margin="0,0,6,0" Foreground="{DynamicResource TextOnAccentBrush}" Symbol="Info24" VerticalAlignment="Center"/>
-                    <TextBlock Foreground="{DynamicResource TextOnAccentBrush}" FontWeight="SemiBold" VerticalAlignment="Center"
-                               TextWrapping="Wrap"
+                    <wpfui:SymbolIcon Margin="0,0,4,0" Foreground="{DynamicResource SystemFillColorCautionBrush}" Symbol="Warning24" />
+                    <TextBlock Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextWrapping="Wrap"
                                Text="{Binding PowerModeWarningDescription}" />
                 </StackPanel>
             </Border>
