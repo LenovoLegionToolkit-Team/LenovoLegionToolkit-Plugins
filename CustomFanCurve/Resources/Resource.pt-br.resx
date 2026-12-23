@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>Reduz batimentos audíveis e ressonância harmônica aplicando um desvio quando os alvos são muito próximos.</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>Curva de ventoinha personalizada</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>Restaura o controle automático padrão da BIOS quando desativado.</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>Curva de ventoinha personalizada</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>Reaplica os alvos da curva personalizada após trocar o modo de energia.</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>Forçar gravação quando alvo for 0</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>Força a gravação no EC quando as RPM alvo forem 0 para garantir a parada total das ventoinhas.</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>Velocidade máxima...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>Intervalo de atualização (ms) do painel de monitoramento.</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>Usar captura em cache na atualização forçada</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>Usa a captura em cache do sensor em vez de esperar um novo ciclo de leitura durante a atualização forçada.</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>Curva de ventoinha personalizada (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>Você precisa instalar primeiro o PawnIO para usar sensores de hardware!</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>Gravar máximo cada ciclo em velocidade total</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>Grava as RPM máximas em cada ciclo de cálculo em modo de velocidade máxima.</value>
   </data>
 </root>

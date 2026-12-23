@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>Mindert hörbare Schwebungen und Resonanzen durch einen Drehzahlversatz bei zu ähnlichen Lüfterzielen.</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>Benutzerdefinierte Lüfterkurve</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>Stellt bei Deaktivierung die standardmäßige automatische BIOS-Lüftersteuerung wieder her.</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>Benutzerdefinierte Lüfterkurve</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>Wendet die Ziele der benutzerdefinierten Kurve nach einem Energiemoduswechsel erneut an.</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>Schreiben erzwingen wenn Ziel 0 ist</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>Erzwingt das Schreiben an den EC bei Ziel-RPM 0 für einen vollständigen Lüfterstopp.</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>Volle Drehzahl...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>Aktualisierungsintervall (ms) für das Überwachungsfeld.</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>Zwischengespeicherten Snapshot für erzwungene Aktualisierung nutzen</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>Nutzt den zwischengespeicherten Sensor-Snapshot statt auf einen neuen Abfragezyklus zu warten.</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>Benutzerdefinierte Lüfterkurve (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>Sie müssen zuerst PawnIO installieren, um Hardware-Sensoren zu verwenden!</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>Bei voller Drehzahl jeden Zyklus Max schreiben</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>Maximale RPM in jedem Berechnungszyklus im Vollgasmodus schreiben.</value>
   </data>
 </root>

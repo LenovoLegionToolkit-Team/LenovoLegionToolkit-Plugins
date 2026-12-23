@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>ファンの目標速度が近すぎる場合に速度オフセットを加えてうなり音や共鳴を抑えます。</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>カスタムファンカーブ</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>無効にすると BIOS の標準自動ファン制御に戻ります。</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>カスタムファンカーブ</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>電源モード切替後にカスタムファンカーブ目標を再適用します。</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>目標 0 時に強制書き込み</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>ファンを確実に停止させるため目標 RPM が 0 のときに EC への書き込みを強制します。</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>最大速度中...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>監視パネルの更新間隔 (ms) です。</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>強制更新にキャッシュスナップショットを使用</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>強制更新時に新しいポーリングサイクルを待たずキャッシュ済みセンサースナップショットを使用します。</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>カスタムファンカーブ (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>ハードウェアセンサーを使用するには先に PawnIO をインストールする必要があります！</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>最大速度時に毎サイクル最大値を書き込む</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>最大速度モードで毎計算サイクル最大 RPM を書き込みます。</value>
   </data>
 </root>

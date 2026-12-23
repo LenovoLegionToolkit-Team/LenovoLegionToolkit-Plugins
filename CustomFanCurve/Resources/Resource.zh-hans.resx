@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>当风扇转速非常接近时，通过微调转速来避免产生共振拍频。</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>自定义风扇曲线</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>关闭后将恢复 EC 自动风扇控制。</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>自定义风扇曲线</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>切换电源模式后重新应用自定义风扇曲线目标。</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>目标为 0 时强制写入</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>当目标转速为 0 时，始终向 EC 写入控制信号以确保风扇确实停转。</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>全速中...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>监控面板的刷新间隔时间 (ms)。</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>强制刷新使用缓存快照</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>强制刷新期间直接使用缓存的传感器快照，而非等待新的轮询周期。</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>自定义风扇曲线 (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>您需要先安装 PawnIO 才能使用硬件传感器！</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>全速模式下每周期写入最大转速</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>全速模式下每个计算周期都写入最大 RPM。</value>
   </data>
 </root>

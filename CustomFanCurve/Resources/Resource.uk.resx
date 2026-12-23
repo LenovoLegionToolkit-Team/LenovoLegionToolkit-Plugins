@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>Зменшує биття та гармонічний резонанс, зміщуючи швидкість коли цілі вентиляторів надто близькі.</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>Користувацька крива вентиляторів</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>Повертає стандартне автоматичне керування BIOS коли вимкнено.</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>Користувацька крива вентиляторів</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>Повторно застосовує цілі користувацької кривої після зміни режиму живлення.</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>Примусовий запис за цілі 0</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>Примусово записує 0 в EC щоб гарантувати повну зупинку вентиляторів.</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>Максимум...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>Інтервал оновлення (мс) панелі моніторингу.</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>Кешований знімок для примусового оновлення</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>Використовує кешований знімок датчиків замість очікування нового циклу опитування.</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>Користувацька крива вентиляторів (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>Для використання апаратних датчиків спочатку потрібно встановити PawnIO!</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>Максимум щоциклу на повній швидкості</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>Записувати максимальні RPM кожного циклу розрахунку в режимі повної швидкості.</value>
   </data>
 </root>

@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>Ogranicza słyszalne dudnienie i rezonans poprzez przesunięcie prędkości, gdy cele wentylatorów są zbyt zbliżone.</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>Niestandardowa krzywa wentylatorów</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>Przy wyłączeniu przywraca domyślne automatyczne sterowanie BIOS.</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>Niestandardowa krzywa wentylatorów</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>Ponownie stosuje cele krzywej niestandardowej po zmianie trybu zasilania.</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>Wymuś zapis przy celu 0</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>Wymusza zapis do EC przy docelowych 0 RPM, aby zagwarantować całkowite zatrzymanie wentylatorów.</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>Pełna prędkość...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>Interwał odświeżania (ms) panelu monitorowania.</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>Użyj zrzutu z pamięci podręcznej do wymuszonego odświeżenia</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>Używa zapisanego zrzutu czujników zamiast czekać na nowy cykl odczytu podczas wymuszonego odświeżenia.</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>Niestandardowa krzywa wentylatorów (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>Aby korzystać z czujników sprzętowych, musisz najpierw zainstalować PawnIO!</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>Zapisuj maksimum w każdym cyklu przy pełnej prędkości</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>Zapisuj maksymalne RPM w każdym cyklu obliczeniowym w trybie pełnej prędkości.</value>
   </data>
 </root>

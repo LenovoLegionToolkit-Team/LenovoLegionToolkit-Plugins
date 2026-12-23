@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>Reduce bătăile acustice și rezonanța armonică aplicând un decalaj când țintele ventilatoarelor sunt prea apropiate.</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>Curbă ventilator personalizată</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>Restaurează controlul automat implicit din BIOS la dezactivare.</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>Curbă ventilator personalizată</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>Reaplică țintele curbei personalizate după schimbarea modului de alimentare.</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>Forțează scrierea când ținta este 0</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>Forțează scrierea în EC când RPM țintă sunt 0 pentru a asigura oprirea completă a ventilatoarelor.</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>Turație maximă...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>Intervalul de reîmprospătare (ms) pentru panoul de monitorizare.</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>Folosește captura din cache la reîmprospătarea forțată</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>Folosește captura senzorului din cache în loc să aștepte un nou ciclu de interogare la reîmprospătarea forțată.</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>Curbă ventilator personalizată (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>Trebuie să instalați mai întâi PawnIO pentru a utiliza senzorii hardware!</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>Scrie maxim în fiecare ciclu la turație maximă</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>Scrie RPM maxim la fiecare ciclu de calcul în modul turație maximă.</value>
   </data>
 </root>

@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>Giảm nhiễu phách và cộng hưởng âm bằng cách lệch nhẹ tốc độ khi mục tiêu các quạt quá giống nhau.</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>Đường cong quạt tùy chỉnh</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>Khôi phục điều khiển quạt tự động mặc định của BIOS khi tắt.</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>Đường cong quạt tùy chỉnh</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>Áp dụng lại các mức quạt tùy chỉnh sau khi chuyển chế độ nguồn.</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>Buộc ghi khi mục tiêu là 0</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>Buộc ghi xuống EC khi RPM mục tiêu bằng 0 để đảm bảo quạt dừng hoàn toàn.</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>Tốc độ tối đa...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>Khoảng thời gian làm mới (ms) cho bảng theo dõi.</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>Dùng bản ghi đệm khi làm mới bắt buộc</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>Dùng ảnh chụp cảm biến đã lưu đệm thay vì chờ chu kỳ đọc mới khi làm mới bắt buộc.</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>Đường cong quạt tùy chỉnh (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>Bạn cần cài đặt PawnIO trước để sử dụng cảm biến phần cứng!</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>Ghi mức tối đa mỗi chu kỳ khi tốc độ tối đa</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>Ghi RPM tối đa ở mỗi chu kỳ tính toán trong chế độ tốc độ tối đa.</value>
   </data>
 </root>

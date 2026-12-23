@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>Fan hedefleri birbirine çok yakın olduğunda hız kaydırması uygulayarak vuruntu frekanslarını ve rezonansı azaltır.</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>Özel Fan Eğrisi</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>Devre dışı bırakıldığında varsayılan BIOS otomatik fan kontrolünü geri yükler.</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>Özel Fan Eğrisi</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>Güç modlarını değiştirdikten sonra özel fan eğrisi hedeflerini yeniden uygular.</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>Hedef 0 İken Zorla Yaz</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>Fanların tamamen durmasını sağlamak için hedef RPM 0 olduğunda EC'ye yazmayı zorlar.</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>Tam Hız...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>İzleme paneli için yenileme aralığı (ms).</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>Zorla Yenilemede Önbellek Anlık Görüntüsü Kullan</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>Zorla yenileme sırasında yeni yoklama döngüsünü beklemek yerine önbellekteki sensör görüntüsünü kullanır.</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>Özel Fan Eğrisi (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>Donanım sensörlerini kullanmak için önce PawnIO kurmalısınız!</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>Tam Hızda Her Döngüde Maksimum Yaz</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>Tam hız modunda her hesaplama döngüsünde maksimum RPM yazar.</value>
   </data>
 </root>

@@ -35,41 +35,11 @@
                                     <wpfui:CardControl Margin="0,0,0,8" Padding="16,12">
                                         <wpfui:CardControl.Header>
                                             <StackPanel Margin="0,0,16,0">
-                                                <TextBlock Text="{x:Static res:Resource.UseCachedSnapshot}" FontSize="13" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                                                <TextBlock Text="{x:Static res:Resource.UseCachedSnapshotDesc}" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
-                                            </StackPanel>
-                                        </wpfui:CardControl.Header>
-                                        <wpfui:ToggleSwitch VerticalAlignment="Center" IsChecked="{Binding UseCachedSnapshotForForcedRefresh}"/>
-                                    </wpfui:CardControl>
-                                    
-                                    <wpfui:CardControl Margin="0,0,0,8" Padding="16,12">
-                                        <wpfui:CardControl.Header>
-                                            <StackPanel Margin="0,0,16,0">
-                                                <TextBlock Text="{x:Static res:Resource.WriteEachCycle}" FontSize="13" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                                                <TextBlock Text="{x:Static res:Resource.WriteEachCycleDesc}" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
-                                            </StackPanel>
-                                        </wpfui:CardControl.Header>
-                                        <wpfui:ToggleSwitch VerticalAlignment="Center" IsChecked="{Binding EnableMaxFanWriteEachCycle}"/>
-                                    </wpfui:CardControl>
-                                    
-                                    <wpfui:CardControl Margin="0,0,0,8" Padding="16,12">
-                                        <wpfui:CardControl.Header>
-                                            <StackPanel Margin="0,0,16,0">
                                                 <TextBlock Text="{x:Static res:Resource.AlwaysWriteRpm}" FontSize="13" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                                 <TextBlock Text="{x:Static res:Resource.AlwaysWriteRpmDesc}" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
                                             </StackPanel>
                                         </wpfui:CardControl.Header>
                                         <wpfui:ToggleSwitch VerticalAlignment="Center" IsChecked="{Binding AlwaysWriteRpm}"/>
-                                    </wpfui:CardControl>
-                                    
-                                    <wpfui:CardControl Margin="0,0,0,8" Padding="16,12">
-                                        <wpfui:CardControl.Header>
-                                            <StackPanel Margin="0,0,16,0">
-                                                <TextBlock Text="{x:Static res:Resource.ForceWriteWhenRpmZero}" FontSize="13" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                                                <TextBlock Text="{x:Static res:Resource.ForceWriteWhenRpmZeroDesc}" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
-                                            </StackPanel>
-                                        </wpfui:CardControl.Header>
-                                        <wpfui:ToggleSwitch VerticalAlignment="Center" IsChecked="{Binding ForceWriteWhenRpmZero}"/>
                                     </wpfui:CardControl>
                                     
                                     <wpfui:CardControl Margin="0,0,0,8" Padding="16,12">

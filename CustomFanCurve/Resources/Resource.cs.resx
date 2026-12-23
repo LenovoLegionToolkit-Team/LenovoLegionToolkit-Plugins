@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>Omezuje slyšitelné rázy a rezonanci posunem otáček, když jsou cíle ventilátorů příliš podobné.</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>Vlastní křivka ventilátorů</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>Po vypnutí obnoví výchozí automatické řízení BIOSu.</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>Vlastní křivka ventilátorů</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>Znovu aplikuje cíle vlastní křivky ventilátorů po přepnutí režimu napájení.</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>Vynutit zápis při cíli 0</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>Vynutí zápis do EC při cílových 0 RPM pro jistotu úplného zastavení ventilátorů.</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>Plná rychlost...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>Interval obnovování (ms) monitorovacího panelu.</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>Použít snímek z mezipaměti při vynuceném obnovení</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>Použije snímek ze senzoru v mezipaměti místo čekání na nový cyklus dotazování.</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>Vlastní křivka ventilátorů (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>Pro použití hardwarových senzorů musíte nejprve nainstalovat PawnIO!</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>Zapisovat maximum každý cyklus při plné rychlosti</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>Zapisovat maximální RPM každý výpočetní cyklus v režimu plné rychlosti.</value>
   </data>
 </root>

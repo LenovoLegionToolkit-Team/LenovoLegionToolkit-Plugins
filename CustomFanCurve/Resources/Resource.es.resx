@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>Reduce las frecuencias de batido audibles y la resonancia armónica aplicando un desfase cuando los objetivos de ventiladores son muy parecidos.</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>Curva de ventilador personalizada</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>Restaura el control automático predeterminado de la BIOS cuando se desactiva.</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>Curva de ventilador personalizada</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>Vuelve a aplicar los objetivos de la curva personalizada después de cambiar el modo de energía.</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>Forzar escritura si el objetivo es 0</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>Fuerza la escritura al EC cuando las RPM objetivo son 0 para asegurar que los ventiladores se detengan por completo.</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>Velocidad máxima...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>Intervalo de actualización (ms) para el panel de monitoreo.</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>Usar captura en caché al forzar actualización</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>Usa la captura en caché del sensor en lugar de esperar un nuevo sondeo durante una actualización forzada.</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>Curva de ventilador personalizada (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>¡Debes instalar PawnIO primero para usar sensores de hardware!</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>Escribir máximo cada ciclo en velocidad completa</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>Escribe las RPM máximas en cada ciclo de cálculo en modo de velocidad máxima.</value>
   </data>
 </root>

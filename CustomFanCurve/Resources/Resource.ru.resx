@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>Снижает биения и гармонический резонанс сдвигом скорости при слишком близких целях вентиляторов.</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>Пользовательская кривая вентиляторов</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>Восстанавливает стандартное автоматическое управление BIOS при отключении.</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>Пользовательская кривая вентиляторов</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>Повторно применяет цели пользовательской кривой после смены режима питания.</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>Принудительная запись при цели 0</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>Принудительно записывает 0 в EC для гарантированной полной остановки вентиляторов.</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>Максимум...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>Интервал обновления (мс) панели мониторинга.</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>Кэшированный снимок при принудительном обновлении</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>Использует кэшированный снимок датчиков вместо ожидания нового цикла опроса.</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>Пользовательская кривая вентиляторов (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>Для использования аппаратных датчиков сначала необходимо установить PawnIO!</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>Максимум каждый цикл на полной скорости</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>Записывать максимальные RPM в каждом цикле расчёта в режиме полной скорости.</value>
   </data>
 </root>

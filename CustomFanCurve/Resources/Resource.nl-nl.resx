@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>Beperkt hoorbare zwevingen en harmonische resonantie door een snelheidsoffset toe te passen bij te gelijke doelen.</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>Aangepaste ventilatorcurve</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>Herstelt de standaard automatische BIOS-ventilatorregeling wanneer uitgeschakeld.</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>Aangepaste ventilatorcurve</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>Past de doelen van de aangepaste ventilatorcurve opnieuw toe na wisselen van energiemodus.</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>Schrijven forceren bij doel 0</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>Forceert schrijven naar de EC wanneer de doel-RPM 0 is zodat ventilatoren volledig stoppen.</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>Volle snelheid...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>Vernieuwingsinterval (ms) voor het monitoringpaneel.</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>Snapshot uit cache gebruiken voor geforceerd vernieuwen</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>Gebruikt de gecachete sensorsnapshot in plaats van te wachten op een nieuwe pollingcyclus bij geforceerd vernieuwen.</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>Aangepaste ventilatorcurve (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>Installeer eerst PawnIO om hardwaresensoren te kunnen gebruiken!</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>Elke cyclus max schrijven bij volle snelheid</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>Schrijf maximale RPM bij elke berekeningscyclus in modus voor volle snelheid.</value>
   </data>
 </root>

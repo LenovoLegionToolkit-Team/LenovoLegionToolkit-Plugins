@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>Mitigates audible beat frequencies and harmonic resonance by applying a speed offset when fan targets are too similar.</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>Custom Fan Curve</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>Restores default BIOS automatic fan control when disabled.</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>Custom Fan Curve</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>Re-applies custom fan curve targets after switching power modes.</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>Force Write When Target is 0</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>Forces writing to the EC when target RPM is 0 to ensure fans halt completely.</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>Full Speed...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>Refresh interval (ms) for the monitoring panel.</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>Use Cached Snapshot for Forced Refresh</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>Uses the cached sensor snapshot instead of waiting for a new polling cycle during forced refresh.</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>Custom Fan Curve (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>You need to install PawnIO first to use hardware sensors!</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>Write Max Each Cycle in Full Speed</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>Write max RPM every calculation cycle in full speed mode.</value>
   </data>
 </root>

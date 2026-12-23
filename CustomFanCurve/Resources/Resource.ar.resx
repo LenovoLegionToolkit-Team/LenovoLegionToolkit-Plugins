@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>يخفف الترددات المزعجة والرنين التوافقي عبر تطبيق إزاحة للسرعة عند تقارب أهداف المراوح.</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>منحنى المروحة المخصص</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>يستعيد التحكم التلقائي الافتراضي من BIOS عند تعطيله.</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>منحنى المروحة المخصص</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>يعيد تطبيق أهداف منحنى المروحة المخصص بعد تبديل أوضاع الطاقة.</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>فرض الكتابة عند الهدف 0</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>يفرض الكتابة إلى EC عندما يكون RPM المستهدف 0 لضمان توقف المراوح تماماً.</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>السرعة القصوى...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>فاصل تحديث لوحة المراقبة (مللي ثانية).</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>استخدام اللقطة المخزنة للتحديث الإجباري</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>يستخدم لقطة المستشعر المخزنة مؤقتاً بدلاً من انتظار دورة استطلاع جديدة أثناء التحديث الإجباري.</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>منحنى المروحة المخصص (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>تحتاج إلى تثبيت PawnIO أولاً لاستخدام مستشعرات العتاد!</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>كتابة الحد الأقصى كل دورة بالسرعة الكاملة</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>كتابة أقصى RPM في كل دورة حساب في وضع السرعة الكاملة.</value>
   </data>
 </root>

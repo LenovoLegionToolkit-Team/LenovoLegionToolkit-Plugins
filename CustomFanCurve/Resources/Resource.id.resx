@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>Mengurangi frekuensi layangan dan resonansi harmonik dengan menerapkan offset kecepatan ketika target kipas terlalu mirip.</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>Kurva Kipas Kustom</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>Mengembalikan kontrol kipas otomatis bawaan BIOS saat dinonaktifkan.</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>Kurva Kipas Kustom</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>Menerapkan ulang target kurva kipas kustom setelah mengganti mode daya.</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>Paksa Tulis Saat Target 0</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>Memaksa penulisan ke EC saat target RPM bernilai 0 untuk memastikan kipas berhenti sepenuhnya.</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>Kecepatan Penuh...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>Interval penyegaran (ms) untuk panel pemantauan.</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>Gunakan Snapshot Cache untuk Segarkan Paksa</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>Menggunakan snapshot sensor dari cache alih-alih menunggu siklus polling baru saat penyegaran paksa.</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>Kurva Kipas Kustom (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>Anda harus memasang PawnIO terlebih dahulu untuk menggunakan sensor perangkat keras!</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>Tulis Maks Tiap Siklus pada Kecepatan Penuh</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>Menulis RPM maksimum setiap siklus kalkulasi dalam mode kecepatan penuh.</value>
   </data>
 </root>

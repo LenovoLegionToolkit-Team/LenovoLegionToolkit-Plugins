@@ -18,7 +18,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             ShowApplyToAllPowerModes = showApplyToAllPowerModes;
             var s = configManager.Settings;
 
-            _isCustomFanEnabled = s.IsCustomFanEnabled;
             _applyToAllPowerModes = s.ApplyToAllPowerModes;
             _debugMode = s.DebugMode;
             _sensorIntervalMs = s.SensorIntervalMs;
@@ -28,7 +27,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             _ignoreZeroTemperature = s.IgnoreZeroTemperature;
             _alwaysWriteRpm = s.AlwaysWriteRpm;
             _writeRpmInHundreds = s.WriteRpmInHundreds;
-            _forceWriteWhenRpmZero = s.ForceWriteWhenRpmZero;
             _minimumRpmChangeToApply = s.MinimumRpmChangeToApply;
             _minimumSpeedPercent = s.MinimumSpeedPercent;
             _spinUpBoostEnabled = s.SpinUpBoostEnabled;
@@ -40,8 +38,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             _forceRefreshOnEnable = s.ForceRefreshOnEnable;
             _clearCachedStateWhenLeavingCustomMode = s.ClearCachedStateWhenLeavingCustomMode;
             _uiUpdateIntervalMs = s.UiUpdateIntervalMs;
-            _useCachedSnapshotForForcedRefresh = s.UseCachedSnapshotForForcedRefresh;
-            _enableMaxFanWriteEachCycle = s.EnableMaxFanWriteEachCycle;
             
             _emaAlpha = s.EmaAlpha;
             _stepDownRateRpmPerSec = s.StepDownRateRpmPerSec;
@@ -75,7 +71,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         {
             _configManager.UpdateSettings(s =>
             {
-                s.IsCustomFanEnabled = _isCustomFanEnabled;
                 s.ApplyToAllPowerModes = _applyToAllPowerModes;
                 s.DebugMode = _debugMode;
                 s.SensorIntervalMs = _sensorIntervalMs;
@@ -85,7 +80,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 s.IgnoreZeroTemperature = _ignoreZeroTemperature;
                 s.AlwaysWriteRpm = _alwaysWriteRpm;
                 s.WriteRpmInHundreds = _writeRpmInHundreds;
-                s.ForceWriteWhenRpmZero = _forceWriteWhenRpmZero;
                 s.MinimumRpmChangeToApply = _minimumRpmChangeToApply;
                 s.MinimumSpeedPercent = _minimumSpeedPercent;
                 s.SpinUpBoostEnabled = _spinUpBoostEnabled;
@@ -97,8 +91,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 s.ForceRefreshOnEnable = _forceRefreshOnEnable;
                 s.ClearCachedStateWhenLeavingCustomMode = _clearCachedStateWhenLeavingCustomMode;
                 s.UiUpdateIntervalMs = _uiUpdateIntervalMs;
-                s.UseCachedSnapshotForForcedRefresh = _useCachedSnapshotForForcedRefresh;
-                s.EnableMaxFanWriteEachCycle = _enableMaxFanWriteEachCycle;
 
                 s.EmaAlpha = _emaAlpha;
                 s.StepDownRateRpmPerSec = _stepDownRateRpmPerSec;
@@ -124,20 +116,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
                 s.EnableMinimumRpmChangeToApply = _enableMinimumRpmChangeToApply;
             });
-        }
-
-        private bool _isCustomFanEnabled;
-        public bool IsCustomFanEnabled
-        {
-            get => _isCustomFanEnabled;
-            set
-            {
-                if (_isCustomFanEnabled != value)
-                {
-                    _isCustomFanEnabled = value;
-                    OnPropertyChanged();
-                }
-            }
         }
 
         private bool _applyToAllPowerModes;
@@ -262,20 +240,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 if (_writeRpmInHundreds != value)
                 {
                     _writeRpmInHundreds = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        private bool _forceWriteWhenRpmZero;
-        public bool ForceWriteWhenRpmZero
-        {
-            get => _forceWriteWhenRpmZero;
-            set
-            {
-                if (_forceWriteWhenRpmZero != value)
-                {
-                    _forceWriteWhenRpmZero = value;
                     OnPropertyChanged();
                 }
             }
@@ -436,34 +400,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             }
         }
 
-        private bool _useCachedSnapshotForForcedRefresh;
-        public bool UseCachedSnapshotForForcedRefresh
-        {
-            get => _useCachedSnapshotForForcedRefresh;
-            set
-            {
-                if (_useCachedSnapshotForForcedRefresh != value)
-                {
-                    _useCachedSnapshotForForcedRefresh = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        private bool _enableMaxFanWriteEachCycle;
-        public bool EnableMaxFanWriteEachCycle
-        {
-            get => _enableMaxFanWriteEachCycle;
-            set
-            {
-                if (_enableMaxFanWriteEachCycle != value)
-                {
-                    _enableMaxFanWriteEachCycle = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
         private double _emaAlpha;
         public double EmaAlpha
         {
@@ -618,7 +554,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         {
             var defaultSettings = new CustomFanCurveSettings();
 
-            IsCustomFanEnabled = defaultSettings.IsCustomFanEnabled;
             ApplyToAllPowerModes = defaultSettings.ApplyToAllPowerModes;
             DebugMode = defaultSettings.DebugMode;
             SensorIntervalMs = defaultSettings.SensorIntervalMs;
@@ -628,7 +563,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             IgnoreZeroTemperature = defaultSettings.IgnoreZeroTemperature;
             AlwaysWriteRpm = defaultSettings.AlwaysWriteRpm;
             WriteRpmInHundreds = _defaultWriteRpmInHundreds;
-            ForceWriteWhenRpmZero = defaultSettings.ForceWriteWhenRpmZero;
             MinimumRpmChangeToApply = defaultSettings.MinimumRpmChangeToApply;
             MinimumSpeedPercent = defaultSettings.MinimumSpeedPercent;
             SpinUpBoostEnabled = defaultSettings.SpinUpBoostEnabled;
@@ -640,8 +574,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             ForceRefreshOnEnable = defaultSettings.ForceRefreshOnEnable;
             ClearCachedStateWhenLeavingCustomMode = defaultSettings.ClearCachedStateWhenLeavingCustomMode;
             UiUpdateIntervalMs = defaultSettings.UiUpdateIntervalMs;
-            UseCachedSnapshotForForcedRefresh = defaultSettings.UseCachedSnapshotForForcedRefresh;
-            EnableMaxFanWriteEachCycle = defaultSettings.EnableMaxFanWriteEachCycle;
             
             EmaAlpha = defaultSettings.EmaAlpha;
             StepDownRateRpmPerSec = defaultSettings.StepDownRateRpmPerSec;

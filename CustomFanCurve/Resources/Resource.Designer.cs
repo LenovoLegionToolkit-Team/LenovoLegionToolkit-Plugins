@@ -474,23 +474,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
             }
         }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Custom Fan Curve.
-        /// </summary>
-        public static string EnableCurve {
-            get {
-                return ResourceManager.GetString("EnableCurve", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Restores default BIOS automatic fan control when disabled..
-        /// </summary>
-        public static string EnableCurveDesc {
-            get {
-                return ResourceManager.GetString("EnableCurveDesc", resourceCulture);
-            }
-        }
         
         /// <summary>
         ///   Looks up a localized string similar to Custom Fan Curve.
@@ -640,23 +624,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
             }
         }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Force Write When Target is 0.
-        /// </summary>
-        public static string ForceWriteWhenRpmZero {
-            get {
-                return ResourceManager.GetString("ForceWriteWhenRpmZero", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Forces writing to the EC when target RPM is 0 to ensure fans halt completely..
-        /// </summary>
-        public static string ForceWriteWhenRpmZeroDesc {
-            get {
-                return ResourceManager.GetString("ForceWriteWhenRpmZeroDesc", resourceCulture);
-            }
-        }
         
         /// <summary>
         ///   Looks up a localized string similar to Full Speed....
@@ -1373,23 +1341,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
             }
         }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Use Cached Snapshot for Forced Refresh.
-        /// </summary>
-        public static string UseCachedSnapshot {
-            get {
-                return ResourceManager.GetString("UseCachedSnapshot", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Uses the cached sensor snapshot instead of waiting for a new polling cycle during forced refresh..
-        /// </summary>
-        public static string UseCachedSnapshotDesc {
-            get {
-                return ResourceManager.GetString("UseCachedSnapshotDesc", resourceCulture);
-            }
-        }
         
         /// <summary>
         ///   Looks up a localized string similar to Custom Fan Curve (WMI).
@@ -1400,22 +1352,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
             }
         }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Write Max Each Cycle in Full Speed.
-        /// </summary>
-        public static string WriteEachCycle {
-            get {
-                return ResourceManager.GetString("WriteEachCycle", resourceCulture);
-            }
-        }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Write max RPM every calculation cycle in full speed mode..
-        /// </summary>
-        public static string WriteEachCycleDesc {
-            get {
-                return ResourceManager.GetString("WriteEachCycleDesc", resourceCulture);
-            }
-        }
     }
 }

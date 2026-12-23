@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>Μειώνει τους ακουστούς παλμούς και τον αρμονικό συντονισμό εφαρμόζοντας μετατόπιση ταχύτητας όταν οι στόχοι μοιάζουν πολύ.</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>Προσαρμοσμένη καμπύλη ανεμιστήρων</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>Επαναφέρει τον προεπιλεγμένο αυτόματο έλεγχο BIOS όταν απενεργοποιείται.</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>Προσαρμοσμένη καμπύλη ανεμιστήρων</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>Εφαρμόζει ξανά τους στόχους της προσαρμοσμένης καμπύλης μετά την αλλαγή λειτουργίας ισχύος.</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>Αναγκαστική εγγραφή όταν ο στόχος είναι 0</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>Επιβάλλει εγγραφή στον EC όταν ο στόχος RPM είναι 0 ώστε να διασφαλιστεί η πλήρης διακοπή των ανεμιστήρων.</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>Πλήρης ταχύτητα...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>Διάστημα ανανέωσης (ms) για το πλαίσιο παρακολούθησης.</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>Χρήση αποθηκευμένου στιγμιοτύπου στην αναγκαστική ανανέωση</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>Χρησιμοποιεί το αποθηκευμένο στιγμιότυπο αισθητήρων αντί να αναμένει νέο κύκλο ελέγχου στην αναγκαστική ανανέωση.</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>Προσαρμοσμένη καμπύλη ανεμιστήρων (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>Πρέπει πρώτα να εγκαταστήσετε το PawnIO για να χρησιμοποιήσετε αισθητήρες υλικού!</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>Εγγραφή μέγιστου σε κάθε κύκλο πλήρους ταχύτητας</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>Γράφει τα μέγιστα RPM σε κάθε κύκλο υπολογισμού στη λειτουργία μέγιστης ταχύτητας.</value>
   </data>
 </root>

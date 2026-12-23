@@ -255,12 +255,6 @@
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>當風扇目標轉速過於接近時套用速度偏移，以減輕拍頻與諧振噪音。</value>
   </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>自訂風扇曲線</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>停用時恢復預設 BIOS 自動風扇控制。</value>
-  </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>自訂風扇曲線</value>
   </data>
@@ -308,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>切換電源模式後重新套用自訂風扇曲線目標。</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>目標為 0 時強制寫入</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>目標轉速為 0 時強制寫入 EC 以確保風扇完全停轉。</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>全速中...</value>
@@ -552,12 +540,6 @@
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>監控面板的重新整理間隔 (ms)。</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>強制重新整理使用快取快照</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>強制重新整理期間使用快取的感測器快照，而非等待新的輪詢週期。</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>自訂風扇曲線 (WMI)</value>
   </data>
@@ -566,11 +548,5 @@
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>您必須先安裝 PawnIO 才能使用硬體感測器！</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>全速模式下每週期寫入最大轉速</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>全速模式下每個計算週期都寫入最大 RPM。</value>
   </data>
 </root>
