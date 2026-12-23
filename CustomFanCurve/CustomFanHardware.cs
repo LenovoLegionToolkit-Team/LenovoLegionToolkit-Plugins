@@ -76,7 +76,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                             _tableRpmSteps[fanId] = _tableRpmSteps.TryGetValue(fanId, out var knownStep) ? Math.Max(knownStep, step) : step;
                         }
 
-                        Logger.Debug($"Firmware fan table: fanId={fanId} min={minRpm} max={maxRpm} step={step}");
+                        Logger.Debug($"Fan{fanId}: firmware fan table min={minRpm} max={maxRpm} step={step}");
                     }
                 }
             }
@@ -97,11 +97,10 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             }
 
             var fanTestDataWorks = false;
-            Logger.Debug("Fan discovery starting...");
 
             ReadFanTableData();
             var machineInfo = await Compatibility.GetMachineInformationAsync().ConfigureAwait(false);
-            Logger.Debug($"MachineInfo: series={machineInfo.LegionSeries}, gen={machineInfo.Generation}, type={machineInfo.MachineType}, smartFanVersion={machineInfo.SmartFanVersion}");
+            Logger.Debug($"MachineInfo: series={machineInfo.LegionSeries} gen={machineInfo.Generation} type={machineInfo.MachineType ?? "unknown"} bios={machineInfo.BiosVersionRaw ?? "unknown"} smartFanVersion={machineInfo.SmartFanVersion}");
 
             DefaultWriteRpmInHundreds = _tableRpmSteps.Values.Any(step => step == FanSpeedUnitRpm)
                 && machineInfo.SmartFanVersion is > 0 and < 8;
@@ -116,25 +115,23 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                         fanTestDataWorks = true;
                         if (!_fanIds.Contains(fanId)) _fanIds.Add(fanId);
                         _maxRpms[fanId] = maxRpm;
-                        Logger.Debug($"WMI fan test data: fanId={fanId} maxRpm={maxRpm}");
 
                         var minRpm = await WMI.LenovoFanTestData.GetFanMinSpeedAsync(fanId).ConfigureAwait(false);
                         if (minRpm > 0)
                         {
                             _minRpms[fanId] = minRpm;
-                            Logger.Debug($"WMI fan test data: fanId={fanId} minRpm={minRpm}");
                         }
                     }
                 }
                 catch (Exception ex)
                 {
-                    Logger.Debug($"WMI fan test data failed for fanId={fanId}: {ex.GetType().Name}: {ex.Message}");
+                    Logger.Debug($"Fan{fanId}: WMI fan test data failed: {ex.GetType().Name}: {ex.Message}");
                 }
             }
 
             if (fanTestDataWorks)
             {
-                Logger.Debug($"Fan discovery: WMI fan test data succeeded, found {_maxRpms.Count} fan(s): [{string.Join(", ", _maxRpms.Select(kv => $"{kv.Key}={kv.Value}rpm"))}]");
+                Logger.Debug($"Fan discovery: WMI test data succeeded ({_maxRpms.Count} fan(s)): [{string.Join(", ", _maxRpms.Select(kv => $"Fan{kv.Key}={_minRpms.GetValueOrDefault(kv.Key)}..{kv.Value}rpm"))}]");
                 foreach (var kv in _maxRpms)
                 {
                     savedMaxRpms[kv.Key] = kv.Value;
@@ -142,7 +139,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             }
             else if (savedMaxRpms.Count > 0)
             {
-                Logger.Debug($"Fan discovery: WMI fan test data failed, using {savedMaxRpms.Count} saved fallback RPM(s): [{string.Join(", ", savedMaxRpms.Select(kv => $"{kv.Key}={kv.Value}rpm"))}]");
+                Logger.Debug($"Fan discovery: WMI fan test data failed, using {savedMaxRpms.Count} saved fallback RPM(s): [{string.Join(", ", savedMaxRpms.Select(kv => $"Fan{kv.Key}={kv.Value}rpm"))}]");
                 foreach (var kv in savedMaxRpms)
                 {
                     if (!_fanIds.Contains(kv.Key)) _fanIds.Add(kv.Key);
@@ -156,7 +153,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 DidProbeFans = true;
                 if (_maxRpms.Count > 0)
                 {
-                    Logger.Debug($"Fan discovery: slow probe found {_maxRpms.Count} fan(s): [{string.Join(", ", _maxRpms.Select(kv => $"{kv.Key}={kv.Value}rpm"))}]");
+                    Logger.Debug($"Fan discovery: slow probe found {_maxRpms.Count} fan(s): [{string.Join(", ", _maxRpms.Select(kv => $"Fan{kv.Key}={kv.Value}rpm"))}]");
                 }
                 else
                 {
@@ -174,7 +171,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             }
 
             IsSupported = await CheckSupportAsync().ConfigureAwait(false);
-            Logger.Debug($"Fan discovery complete: IsSupported={IsSupported}, fans=[{string.Join(", ", _fanIds.Select(id => $"{id}({_capabilityIds[id]})"))}]");
+            Logger.Debug($"Discovery complete: supported={IsSupported} defaultWriteRpmInHundreds={DefaultWriteRpmInHundreds} fans=[{string.Join(", ", _fanIds.Select(id => $"Fan{id}({_capabilityIds[id]})"))}]");
             _initialized = true;
         }
 
@@ -186,11 +183,11 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 try
                 {
                     var cid = GetCapabilityForFanId(fanId);
-                    Logger.Debug($"Slow probe: starting probe for fanId={fanId} capability={cid}");
+                    Logger.Debug($"Fan{fanId}: slow probe starting capability={cid}");
 
                     var maxRpm = await ProbeMaxRpmAsync(cid).ConfigureAwait(false);
                     await WMI.LenovoOtherMethod.SetFeatureValueAsync(cid, 0).ConfigureAwait(false);
-                    Logger.Debug($"Slow probe: fanId={fanId} capability={cid} maxRpm={maxRpm}");
+                    Logger.Debug($"Fan{fanId}: slow probe capability={cid} maxRpm={maxRpm}");
 
                     if (maxRpm > 0)
                     {
@@ -200,7 +197,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 }
                 catch (Exception ex)
                 {
-                    Logger.Debug($"Slow probe failed for fanId={fanId}: {ex.GetType().Name}: {ex.Message}");
+                    Logger.Debug($"Fan{fanId}: slow probe failed: {ex.GetType().Name}: {ex.Message}");
                 }
             }
         }
@@ -367,19 +364,13 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         {
             if (!_capabilityIds.TryGetValue(fanId, out var cid))
             {
-                Logger.Debug($"WMI GetFanRpm unavailable: fanId={fanId} no capability mapping");
+                Logger.Debug($"Fan{fanId}: WMI GetFanRpm unavailable (no capability mapping)");
                 return 0;
             }
 
             try
             {
-                var rpm = await WMI.LenovoOtherMethod.GetFeatureValueAsync(cid).ConfigureAwait(false);
-                if (rpm == 0)
-                {
-                    Logger.Debug($"WMI GetFanRpm returned 0: fanId={fanId} capability={cid}");
-                }
-
-                return rpm;
+                return await WMI.LenovoOtherMethod.GetFeatureValueAsync(cid).ConfigureAwait(false);
             }
             catch
             {

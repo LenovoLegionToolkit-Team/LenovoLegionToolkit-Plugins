@@ -186,13 +186,11 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         {
             try
             {
-                Logger.Debug("Service initialization starting...");
                 _machineInfo = await Compatibility.GetMachineInformationAsync().ConfigureAwait(false);
                 var settings = _configManager.Settings;
                 _activeSensorIntervalMs = settings.SensorIntervalMs;
                 var saved = settings.FanMaxRpms;
                 await _hardware.InitializeAsync(saved).ConfigureAwait(false);
-                Logger.Debug($"Hardware initialization complete: IsSupported={_hardware.IsSupported}, DefaultWriteRpmInHundreds={_hardware.DefaultWriteRpmInHundreds}, AvailableFanIds=[{string.Join(", ", _hardware.AvailableFanIds)}]");
                 EnsureWriteRpmInHundredsInitializedCore();
                 if (saved.Count > 0 && !_configManager.Settings.FallbackProbeDone)
                 {
@@ -201,13 +199,11 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 }
 
                 UpdateInternalSetting(() => _configManager.EnsureEntriesForFans(_hardware.AvailableFanIds));
-                Logger.Debug($"Fan entries ensured for {_hardware.AvailableFanIds.Count} fan(s)");
                 await ReevaluateStateAsync();
                 if (_hardware.DidProbeFans && !_isEnabled && !_isFullSpeed)
                 {
                     await ReapplyGodModeIfActiveAsync().ConfigureAwait(false);
                 }
-                Logger.Debug("Service initialization complete");
             }
             finally
             {
@@ -792,8 +788,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                     idealRpm = Math.Clamp(idealRpm, floorRpm, ceilingRpm);
                 }
 
-                Logger.Debug($"Fan{fanId}: normalized ideal={idealRpm} floor={floorRpm} ceiling={ceilingRpm} step={stepRpm}");
-
                 // Asymmetric Step-Down: Smooths fan deceleration to prevent bearing wear and audible chopping.
                 int lastCalcRpm = _lastCalcRpm.TryGetValue(fanId, out int value) ? value : idealRpm;
                 targetRpm = idealRpm;
@@ -882,9 +876,9 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             catch (Exception ex)
             {
                 if (ex is OperationCanceledException || ex is TimeoutException)
-                    Logger.Debug($"Timeout writing fan RPM for fan {fanId}. EC is unresponsive in this power mode.");
+                    Logger.Debug($"Fan{fanId}: write timed out");
                 else
-                    Logger.Debug($"Failed to write fan RPM for fan {fanId}: {ex.Message}");
+                    Logger.Debug($"Fan{fanId}: write failed: {ex.Message}");
                     
                 return currentRpm;
             }
