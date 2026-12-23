@@ -10,18 +10,18 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         private const int OutputAggressive = 70;
         private const int OutputMax = 100;
 
-        public static int CalculateSmartRpm(HardwareSensorSnapshot snapshot, float evalTemp, int maxRpm, int currentTargetRpm, int fanIndex)
+        public static int CalculateSmartRpm(HardwareSensorSnapshot snapshot, float evalTemp, int maxRpm, bool isGpuFan, bool isSystemFan)
         {
             if (evalTemp >= 90) return maxRpm;
 
             float temp = evalTemp;
             float power = snapshot[SensorItem.CpuPower];
 
-            if (fanIndex == 1)
+            if (isGpuFan)
             {
                 power = snapshot[SensorItem.GpuPower] > 0 ? snapshot[SensorItem.GpuPower] : snapshot[SensorItem.CpuPower];
             }
-            else if (fanIndex > 1)
+            else if (isSystemFan)
             {
                 power = Math.Max(snapshot[SensorItem.CpuPower], snapshot[SensorItem.GpuPower]);
             }
@@ -31,7 +31,9 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             float loadFactor;
             if (power < 0)
             {
-                float usage = fanIndex == 1 ? snapshot[SensorItem.GpuUtilization] : (fanIndex == 0 ? snapshot[SensorItem.CpuUtilization] : Math.Max(snapshot[SensorItem.CpuUtilization], snapshot[SensorItem.GpuUtilization]));
+                float usage = isGpuFan
+                    ? snapshot[SensorItem.GpuUtilization]
+                    : (isSystemFan ? Math.Max(snapshot[SensorItem.CpuUtilization], snapshot[SensorItem.GpuUtilization]) : snapshot[SensorItem.CpuUtilization]);
                 loadFactor = Math.Clamp((usage - 20f) / (70f - 20f), 0f, 1f);
             }
             else

@@ -45,7 +45,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         private readonly ConcurrentDictionary<int, long> _lastCalcTick = new();
         private readonly ConcurrentDictionary<int, long> _lastUiUpdateTicks = new();
         private readonly ConcurrentDictionary<int, double> _emaTemp = new();
-        private readonly ConcurrentDictionary<int, int> _lastIdealRpm = new();
         private readonly ConcurrentDictionary<int, long> _lastWriteTick = new();
 
         private readonly ConcurrentDictionary<int, float> _lastRawTemp = new();
@@ -460,6 +459,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         {
             if (!_isEnabled && !_isFullSpeed) return;
 
+            var now = DateTime.UtcNow.Ticks;
             var cpuTemp = Math.Max(0, snapshot[SensorItem.CpuTemperature]);
             var gpuTemp = Math.Max(0, snapshot[SensorItem.GpuCoreTemperature]);
 
@@ -472,6 +472,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             var fanSpeeds = await _sensorProvider.GetFanSpeedsAsync(_hardware.AvailableFanIds).ConfigureAwait(false);
 
             var results = new Dictionary<int, (bool ShouldWrite, int TargetRpm, int CurrentRpm, float Temp)>();
+            var criticalResults = new Dictionary<int, (int TargetRpm, int CurrentRpm)>();
 
             var criticalTemp = _configManager.Settings.CriticalTemp;
             foreach (var entry in _configManager.GetAllEntries())
@@ -480,7 +481,8 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
                 if (!_isFullSpeed && criticalTemp > 0 && Math.Max(cpuTemp, gpuTemp) >= criticalTemp)
                 {
-                    await ProcessFullSpeed(entry, temp).ConfigureAwait(false);
+                    int currentRpm = await ProcessFullSpeed(entry, temp).ConfigureAwait(false);
+                    criticalResults[entry.FanId] = (_hardware.GetMaxRpm(entry.FanId), currentRpm);
                     Logger.Debug($"Fan{entry.FanId}: CRITICAL TEMP override (maxTemp={Math.Max(cpuTemp, gpuTemp):F0} >= criticalTemp={criticalTemp})");
                     continue;
                 }
@@ -496,7 +498,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                         try { currentRpm = await _hardware.GetFanRpmAsync(entry.FanId).ConfigureAwait(false); }
                         catch { /* Ignore */ }
                     }
-                    var res = await ProcessCurveMathAsync(entry, temp, snapshot, currentRpm);
+                    var res = await ProcessCurveMathAsync(entry, temp, snapshot, currentRpm, now);
                     results[entry.FanId] = (res.ShouldWrite, res.TargetRpm, currentRpm, temp);
                 }
             }
@@ -523,33 +525,9 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
                         minRpm1 = Math.Min(minRpm1, maxRpm1);
                         newTargetRpm1 = Math.Clamp(newTargetRpm1, minRpm1, maxRpm1);
-                        
-                        var hadLast = _lastAppliedRpm.TryGetValue(fan1, out var lastApplied);
-                        var delta = hadLast ? Math.Abs(lastApplied - newTargetRpm1) : int.MaxValue;
-                        bool isSteppingDown = _lastIdealRpm.TryGetValue(fan1, out var ideal) && _lastCalcRpm.TryGetValue(fan1, out var calc) && ideal < calc;
-                        var minRpmChange = _configManager.Settings.EnableMinimumRpmChangeToApply ? _configManager.Settings.MinimumRpmChangeToApply : 0;
-                        var requiredDelta = isSteppingDown ? _configManager.Settings.StepDownSpamProtectionDelta : minRpmChange;
-                        
-                        var isSameOrClose = hadLast && (delta < requiredDelta || newTargetRpm1 == lastApplied);
-                        if (isSameOrClose)
-                        {
-                            newTargetRpm1 = lastApplied;
-                        }
 
-                        _lastWriteTick.TryGetValue(fan1, out var lastWrite);
-                        bool isKeepAlive = (DateTime.UtcNow.Ticks - lastWrite) >= TimeSpan.FromSeconds(2.5).Ticks;
-
-                        bool isFanStuck = Math.Abs(r1.CurrentRpm - newTargetRpm1) > 500;
-
-                        bool shouldWrite = _configManager.Settings.EnableMaxFanWriteEachCycle
-                            || (!isSameOrClose)
-                            || (_configManager.Settings.ForceWriteWhenRpmZero && newTargetRpm1 == 0 && isKeepAlive)
-                            || (_configManager.Settings.AlwaysWriteRpm && newTargetRpm1 > 0 && isKeepAlive)
-                            || (isFanStuck && newTargetRpm1 > 0 && isKeepAlive);
-
-                        if (shouldWrite) _lastWriteTick[fan1] = DateTime.UtcNow.Ticks;
-
-                        results[fan1] = (shouldWrite, newTargetRpm1, r1.CurrentRpm, r1.Temp);
+                        var decision = EvaluateWriteDecision(fan1, newTargetRpm1, r1.CurrentRpm, now);
+                        results[fan1] = (decision.ShouldWrite, decision.TargetRpm, r1.CurrentRpm, r1.Temp);
                     }
                 }
             }
@@ -570,17 +548,18 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
                 foreach (var fanId in results.Keys.ToList())
                 {
-                    var (ShouldWrite, TargetRpm, CurrentRpm, Temp) = results[fanId];
+                    var r = results[fanId];
                     int maxRpm = _hardware.GetMaxRpm(fanId);
                     int newTargetRpm = (int)Math.Round(maxPercent / 100.0 * maxRpm);
                     int minRpm = _hardware.GetMinRpm(fanId);
                     if (newTargetRpm > 0 && newTargetRpm < minRpm) newTargetRpm = minRpm;
                     newTargetRpm = Math.Clamp(newTargetRpm, 0, maxRpm);
 
-                    if (newTargetRpm != TargetRpm)
+                    if (newTargetRpm != r.TargetRpm)
                     {
-                        Logger.Debug($"Fan{fanId}: SyncFanLevel override {TargetRpm} -> {newTargetRpm} RPM (maxPercent={maxPercent:F1}%)");
-                        results[fanId] = (true, newTargetRpm, CurrentRpm, Temp);
+                        Logger.Debug($"Fan{fanId}: SyncFanLevel override {r.TargetRpm} -> {newTargetRpm} RPM (maxPercent={maxPercent:F1}%)");
+                        var decision = EvaluateWriteDecision(fanId, newTargetRpm, r.CurrentRpm, now);
+                        results[fanId] = (decision.ShouldWrite, decision.TargetRpm, r.CurrentRpm, r.Temp);
                     }
                 }
             }
@@ -594,6 +573,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
                     if (r.ShouldWrite)
                     {
+                        _lastWriteTick[fanId] = now;
                         finalRpm = await WriteFanRpmAsync(fanId, r.TargetRpm, r.CurrentRpm);
                     }
                     else if (finalRpm == 0 && r.TargetRpm > 0 && _lastAppliedRpm.TryGetValue(fanId, out var lastApplied))
@@ -610,7 +590,13 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             if (_configManager.Settings.IsSmartAutoEnabled && !_isFullSpeed)
             {
                 var telemetry = FuzzyLogicFanController.GetGlobalTelemetryStrings(snapshot);
-                var outputStr = string.Join(" | ", results.OrderBy(kv => kv.Key).Select(kv => 
+                var telemetryFans = new Dictionary<int, (int TargetRpm, int CurrentRpm)>();
+                foreach (var kv in results)
+                    telemetryFans[kv.Key] = (kv.Value.TargetRpm, kv.Value.CurrentRpm);
+                foreach (var kv in criticalResults)
+                    telemetryFans[kv.Key] = kv.Value;
+
+                var outputStr = string.Join(" | ", telemetryFans.OrderBy(kv => kv.Key).Select(kv => 
                 {
                     string fanName = kv.Key switch { 2 => "GPU Fan", 4 or 5 => "System Fan", 1 => "CPU Fan", _ => $"Fan {kv.Key}" };
                     return $"{fanName}: {kv.Value.CurrentRpm} RPM (Target: {kv.Value.TargetRpm})";
@@ -642,7 +628,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 && IsGpuFan(entry.FanId, fanIds);
         }
 
-        private async Task ProcessFullSpeed(CustomFanCurveEntry entry, float temp)
+        private async Task<int> ProcessFullSpeed(CustomFanCurveEntry entry, float temp)
         {
             var fanId = entry.FanId;
             var max = _hardware.GetMaxRpm(fanId);
@@ -668,13 +654,43 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             catch { /* Ignore */ }
 
             TryUpdateMonitoring(fanId, temp, currentRpm, max, true);
+            return currentRpm;
         }
 
-        private async Task<(bool ShouldWrite, int TargetRpm, int CurrentRpm)> ProcessCurveMathAsync(CustomFanCurveEntry entry, float temp, HardwareSensorSnapshot snapshot, int currentRpm)
+        private (bool ShouldWrite, int TargetRpm) EvaluateWriteDecision(int fanId, int targetRpm, int currentRpm, long now)
+        {
+            var settings = _configManager.Settings;
+            var hadLast = _lastAppliedRpm.TryGetValue(fanId, out var lastApplied);
+            var isSteppingDown = hadLast && targetRpm < lastApplied;
+            var delta = hadLast ? Math.Abs(lastApplied - targetRpm) : int.MaxValue;
+
+            var minRpmChange = settings.EnableMinimumRpmChangeToApply ? settings.MinimumRpmChangeToApply : 0;
+            var requiredDelta = isSteppingDown && settings.EnableStepDownGlide ? settings.StepDownSpamProtectionDelta : minRpmChange;
+            var floorRpm = Math.Min(_hardware.GetMinRpm(fanId), _hardware.GetMaxRpm(fanId));
+            var isSteppingToFloor = isSteppingDown && targetRpm <= floorRpm;
+            var isSameOrClose = hadLast && !isSteppingToFloor && (delta < requiredDelta || targetRpm == lastApplied);
+            if (isSameOrClose)
+            {
+                targetRpm = lastApplied;
+            }
+
+            _lastWriteTick.TryGetValue(fanId, out var lastWrite);
+            bool isKeepAlive = (now - lastWrite) >= TimeSpan.FromSeconds(2.5).Ticks;
+            bool isFanStuck = Math.Abs(currentRpm - targetRpm) > 500;
+
+            var shouldWrite = !isSameOrClose
+                || (settings.AlwaysWriteRpm && targetRpm > 0 && isKeepAlive)
+                || (isFanStuck && targetRpm > 0 && isKeepAlive);
+
+            Logger.Debug($"Fan{fanId}: shouldWrite={shouldWrite} targetRpm={targetRpm} currentRpm={currentRpm} lastApplied={lastApplied} delta={delta} requiredDelta={requiredDelta} isSteppingDown={isSteppingDown}");
+
+            return (shouldWrite, targetRpm);
+        }
+
+        private Task<(bool ShouldWrite, int TargetRpm, int CurrentRpm)> ProcessCurveMathAsync(CustomFanCurveEntry entry, float temp, HardwareSensorSnapshot snapshot, int currentRpm, long now)
         {
             var fanId = entry.FanId;
             var settings = _configManager.Settings;
-            var now = DateTime.UtcNow.Ticks;
             var delayTicks = TimeSpan.FromMilliseconds(settings.CalculationDelayMs).Ticks;
 
             // Exponential Moving Average (EMA) Smoothing: Low-pass filter to ignore brief temperature fluctuations.
@@ -709,7 +725,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                         if (rateOfChange > settings.DerivativeSpikeThreshold)
                         {
                             float predictedTemp = (float)(temp + (rateOfChange * settings.DerivativeLookaheadSeconds));
-                            float maxAllowed = Math.Max(temp, (float)settings.SafeMaxTemp);
+                            float maxAllowed = Math.Max(temp, 100f);
                             float spikeTemp = Math.Clamp(predictedTemp, temp, maxAllowed);
                             calcTemp = Math.Max(calcTemp, spikeTemp);
                             Logger.Debug($"Fan{fanId}: DerivativePredictor fired rateOfChange={rateOfChange:F1}°C/s predicted={spikeTemp:F1}°C");
@@ -723,8 +739,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             _lastCalcTick.TryGetValue(fanId, out var lastTick);
             _lastCalcRpm.TryGetValue(fanId, out var cachedRpm);
 
-            bool isSteppingDown = _lastIdealRpm.ContainsKey(fanId) && _lastCalcRpm.ContainsKey(fanId) && _lastIdealRpm[fanId] < _lastCalcRpm[fanId];
-
             var needRecalc = !_lastCalcTick.ContainsKey(fanId) || now - lastTick >= delayTicks;
 
             int targetRpm;
@@ -732,12 +746,12 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             {
                 int idealRpm;
                 float evalTemp = calcTemp;
+                var availIds = _hardware.AvailableFanIds;
                 if (settings.IsSmartAutoEnabled)
                 {
-                    var availIds = _hardware.AvailableFanIds;
-                    int fanIndex = 0;
-                    for (int fi = 0; fi < availIds.Count; fi++) { if (availIds[fi] == fanId) { fanIndex = fi; break; } }
-                    idealRpm = FuzzyLogicFanController.CalculateSmartRpm(snapshot, evalTemp, _hardware.GetMaxRpm(fanId), cachedRpm, fanIndex);
+                    bool isGpuFan = IsGpuFan(fanId, availIds);
+                    bool isSystemFan = fanId is 4 or 5 || (!isGpuFan && availIds.Count > 2 && fanId != availIds[0]);
+                    idealRpm = FuzzyLogicFanController.CalculateSmartRpm(snapshot, evalTemp, _hardware.GetMaxRpm(fanId), isGpuFan, isSystemFan);
                 }
                 else
                 {
@@ -748,7 +762,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                     }
 
                     var r = CustomFanCurveCalculator.Calculate(entry, evalTemp, _hardware.GetMaxRpm(fanId));
-                    if (!r.HasValue) return (false, cachedRpm, 0);
+                    if (!r.HasValue) return Task.FromResult((false, cachedRpm, 0));
                     idealRpm = Math.Min(r.Value, _hardware.GetMaxRpm(fanId));
                 }
 
@@ -763,9 +777,9 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 int stepRpm = _hardware.GetRpmStep(fanId);
                 int ceilingRpm = _hardware.GetMaxRpm(fanId);
                 int floorRpm = Math.Min(_hardware.GetMinRpm(fanId), ceilingRpm);
-                if (floorRpm > 0 && IsSleepingGpuSensor(entry, _hardware.AvailableFanIds, temp))
+                if (IsSleepingGpuSensor(entry, availIds, temp))
                 {
-                    idealRpm = Math.Max(idealRpm, floorRpm);
+                    idealRpm = Math.Max(floorRpm, safeMinRpm);
                 }
 
                 if (idealRpm > 0)
@@ -793,17 +807,15 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                     Logger.Debug($"Fan{fanId}: stepDown ideal={idealRpm} current={lastCalcRpm} maxDrop={maxDrop} dtSec={dtSeconds:F4} -> target={targetRpm}");
                 }
 
-                int minRpm = _hardware.GetMinRpm(fanId);
-                if (targetRpm > 0 && targetRpm < minRpm)
+                if (targetRpm > 0 && targetRpm < floorRpm)
                 {
                     targetRpm = 0;
                 }
 
-                _lastIdealRpm[fanId] = idealRpm;
                 _lastCalcRpm[fanId] = targetRpm;
                 _lastCalcTick[fanId] = now;
 
-                Logger.Debug($"Fan{fanId}: recalc idealRpm={idealRpm} cachedRpm={cachedRpm} -> targetRpm={targetRpm} evalTemp={evalTemp:F1} isSteppingDown={isSteppingDown}");
+                Logger.Debug($"Fan{fanId}: recalc idealRpm={idealRpm} cachedRpm={cachedRpm} -> targetRpm={targetRpm} evalTemp={evalTemp:F1}");
             }
             else
             {
@@ -839,36 +851,8 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 Logger.Debug($"Fan{fanId}: softLanding targetRpm={targetRpm} currentRpm={currentRpm}");
             }
 
-            var hadLast = _lastAppliedRpm.TryGetValue(fanId, out var lastApplied);
-            var delta = hadLast ? Math.Abs(lastApplied - targetRpm) : int.MaxValue;
-
-            var minRpmChange = settings.EnableMinimumRpmChangeToApply ? settings.MinimumRpmChangeToApply : 0;
-            var requiredDelta = isSteppingDown ? settings.StepDownSpamProtectionDelta : minRpmChange;
-            var isSameOrClose = hadLast && (delta < requiredDelta || targetRpm == lastApplied);
-            if (isSameOrClose)
-            {
-                targetRpm = lastApplied;
-            }
-
-            var isSteppingToZero = isSteppingDown && targetRpm <= 0;
-
-            _lastWriteTick.TryGetValue(fanId, out var lastWrite);
-            bool isKeepAlive = (now - lastWrite) >= TimeSpan.FromSeconds(2.5).Ticks;
-
-            bool isFanStuck = Math.Abs(currentRpm - targetRpm) > 500;
-
-            var shouldWrite = settings.EnableMaxFanWriteEachCycle
-                || !isSameOrClose
-                || isSteppingToZero
-                || (settings.ForceWriteWhenRpmZero && targetRpm == 0 && isKeepAlive)
-                || (settings.AlwaysWriteRpm && targetRpm > 0 && isKeepAlive)
-                || (isFanStuck && targetRpm > 0 && isKeepAlive);
-
-            if (shouldWrite) _lastWriteTick[fanId] = now;
-
-            Logger.Debug($"Fan{fanId}: shouldWrite={shouldWrite} targetRpm={targetRpm} currentRpm={currentRpm} lastApplied={lastApplied} delta={delta} requiredDelta={requiredDelta} isSteppingDown={isSteppingDown}");
-
-            return (shouldWrite, targetRpm, currentRpm);
+            var decision = EvaluateWriteDecision(fanId, targetRpm, currentRpm, now);
+            return Task.FromResult((decision.ShouldWrite, decision.TargetRpm, currentRpm));
         }
 
         private async Task<int> WriteFanRpmAsync(int fanId, int targetRpm, int currentRpm)
@@ -877,9 +861,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
             try
             {
-                var hasLastApplied = _lastAppliedRpm.TryGetValue(fanId, out var lastAppliedVal);
-                var isPreviouslyStopped = !hasLastApplied || lastAppliedVal == 0;
-                if (settings.SpinUpBoostEnabled && targetRpm > 0 && isPreviouslyStopped && targetRpm < settings.SpinUpBoostRpm)
+                if (settings.SpinUpBoostEnabled && targetRpm > 0 && currentRpm <= 0 && targetRpm < settings.SpinUpBoostRpm)
                 {
                     await _hardware.SetFanRpmAsync(fanId, settings.SpinUpBoostRpm).ConfigureAwait(false);
                     await Task.Delay(settings.SpinUpBoostDurationMs).ConfigureAwait(false);
@@ -1049,6 +1031,10 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 _lastAppliedRpm.Clear();
                 _lastCalcRpm.Clear();
                 _lastCalcTick.Clear();
+                _lastWriteTick.Clear();
+                _emaTemp.Clear();
+                _lastRawTemp.Clear();
+                _lastRawTempTick.Clear();
             }
         }
 
@@ -1113,10 +1099,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         private Task ForceRefreshAsync()
             => WithProcessLockAsync(async () =>
             {
-                var snapshot = _configManager.Settings.UseCachedSnapshotForForcedRefresh
-                    ? _sensorProvider.LatestSnapshot
-                    : null;
-                await ProcessAsync(snapshot ?? new HardwareSensorSnapshot()).ConfigureAwait(false);
+                await ProcessAsync(_sensorProvider.LatestSnapshot ?? new HardwareSensorSnapshot()).ConfigureAwait(false);
             });
 
         private async Task WithProcessLockAsync(Func<Task> action)

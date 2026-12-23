@@ -328,20 +328,19 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
         public int GetMinRpm(int fanId)
         {
-            int rpm;
+            int hardwareMin = 0;
             if (_tableMinRpms.TryGetValue(fanId, out var tableMin) && tableMin > 0)
             {
-                rpm = tableMin;
+                hardwareMin = tableMin;
             }
-            else if (_minRpms.TryGetValue(fanId, out var probed))
+            else if (_minRpms.TryGetValue(fanId, out var probed) && probed > 0)
             {
-                rpm = probed;
+                hardwareMin = probed;
             }
-            else
-            {
-                int percent = ConfigManager?.Settings?.MinimumSpeedPercent ?? 15;
-                rpm = (int)Math.Round(GetMaxRpm(fanId) * Math.Clamp(percent, 0, 100) / 100.0);
-            }
+
+            int percent = ConfigManager?.Settings?.MinimumSpeedPercent ?? 15;
+            int userMinRpm = (int)Math.Round(GetMaxRpm(fanId) * Math.Clamp(percent, 0, 100) / 100.0);
+            int rpm = Math.Max(hardwareMin, userMinRpm);
 
             int step = GetRpmStep(fanId);
             if (step > 1 && rpm > 0)
