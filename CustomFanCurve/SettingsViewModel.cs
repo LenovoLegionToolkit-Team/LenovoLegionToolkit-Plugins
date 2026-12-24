@@ -184,6 +184,8 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 {
                     _isSmartAutoEnabled = value;
                     OnPropertyChanged();
+                    OnPropertyChanged(nameof(IsManualCurveTuningEnabled));
+                    OnPropertyChanged(nameof(IsHysteresisDeadzoneEnabled));
                 }
             }
         }
@@ -513,11 +515,22 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             set { if (_enablePredictiveEngine != value) { _enablePredictiveEngine = value; OnPropertyChanged(); } }
         }
 
+        public bool IsManualCurveTuningEnabled => !IsSmartAutoEnabled;
+        public bool IsHysteresisDeadzoneEnabled => !IsSmartAutoEnabled && EnableHysteresis;
+
         private bool _enableHysteresis;
         public bool EnableHysteresis
         {
             get => _enableHysteresis;
-            set { if (_enableHysteresis != value) { _enableHysteresis = value; OnPropertyChanged(); } }
+            set
+            {
+                if (_enableHysteresis != value)
+                {
+                    _enableHysteresis = value;
+                    OnPropertyChanged();
+                    OnPropertyChanged(nameof(IsHysteresisDeadzoneEnabled));
+                }
+            }
         }
 
         private bool _enableStepDownGlide;
