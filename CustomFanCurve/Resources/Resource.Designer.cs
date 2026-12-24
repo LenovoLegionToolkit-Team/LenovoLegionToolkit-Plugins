@@ -1070,11 +1070,92 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Active Cooling.
+        /// </summary>
+        public static string SmartAutoDecisionActive {
+            get {
+                return ResourceManager.GetString("SmartAutoDecisionActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aggressive Cooling.
+        /// </summary>
+        public static string SmartAutoDecisionAggressive {
+            get {
+                return ResourceManager.GetString("SmartAutoDecisionAggressive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Balanced Cooling.
+        /// </summary>
+        public static string SmartAutoDecisionBalanced {
+            get {
+                return ResourceManager.GetString("SmartAutoDecisionBalanced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Max Cooling Override.
+        /// </summary>
+        public static string SmartAutoDecisionMaxOverride {
+            get {
+                return ResourceManager.GetString("SmartAutoDecisionMaxOverride", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pre-emptive Ramp Up.
+        /// </summary>
+        public static string SmartAutoDecisionPreemptive {
+            get {
+                return ResourceManager.GetString("SmartAutoDecisionPreemptive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ramping for Load.
+        /// </summary>
+        public static string SmartAutoDecisionRamping {
+            get {
+                return ResourceManager.GetString("SmartAutoDecisionRamping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maintaining Silent Profile.
+        /// </summary>
+        public static string SmartAutoDecisionSilent {
+            get {
+                return ResourceManager.GetString("SmartAutoDecisionSilent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dampening Brief Spike.
+        /// </summary>
+        public static string SmartAutoDecisionSpikeDampen {
+            get {
+                return ResourceManager.GetString("SmartAutoDecisionSpikeDampen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Autonomously manages fan speeds using fuzzy logic from real-time temperature and power consumption while bypassing manual curves..
         /// </summary>
         public static string SmartAutoDescription {
             get {
                 return ResourceManager.GetString("SmartAutoDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Fan Curve is disabled..
+        /// </summary>
+        public static string SmartAutoDisabled {
+            get {
+                return ResourceManager.GetString("SmartAutoDisabled", resourceCulture);
             }
         }
         
@@ -1097,11 +1178,47 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Heavy Load.
+        /// </summary>
+        public static string SmartAutoPowerHeavy {
+            get {
+                return ResourceManager.GetString("SmartAutoPowerHeavy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Idle.
+        /// </summary>
+        public static string SmartAutoPowerIdle {
+            get {
+                return ResourceManager.GetString("SmartAutoPowerIdle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Light Load.
+        /// </summary>
+        public static string SmartAutoPowerLight {
+            get {
+                return ResourceManager.GetString("SmartAutoPowerLight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Power Load:.
         /// </summary>
         public static string SmartAutoPowerLoad {
             get {
                 return ResourceManager.GetString("SmartAutoPowerLoad", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to N/A.
+        /// </summary>
+        public static string SmartAutoPowerUnavailable {
+            get {
+                return ResourceManager.GetString("SmartAutoPowerUnavailable", resourceCulture);
             }
         }
         
@@ -1115,11 +1232,47 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cold.
+        /// </summary>
+        public static string SmartAutoThermalCold {
+            get {
+                return ResourceManager.GetString("SmartAutoThermalCold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Critical.
+        /// </summary>
+        public static string SmartAutoThermalCritical {
+            get {
+                return ResourceManager.GetString("SmartAutoThermalCritical", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hot.
+        /// </summary>
+        public static string SmartAutoThermalHot {
+            get {
+                return ResourceManager.GetString("SmartAutoThermalHot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Thermal State:.
         /// </summary>
         public static string SmartAutoThermalState {
             get {
                 return ResourceManager.GetString("SmartAutoThermalState", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warm.
+        /// </summary>
+        public static string SmartAutoThermalWarm {
+            get {
+                return ResourceManager.GetString("SmartAutoThermalWarm", resourceCulture);
             }
         }
         

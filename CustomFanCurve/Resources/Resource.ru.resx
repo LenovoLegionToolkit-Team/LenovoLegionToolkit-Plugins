@@ -450,8 +450,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>Решение:</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>Активное охлаждение</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>Агрессивное охлаждение</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>Сбалансированное охлаждение</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>Максимальное охлаждение</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>Упреждающий разгон</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>Разгон под нагрузкой</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>Поддержание тихого профиля</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>Сглаживание краткого скачка</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
     <value>Автономно управляет скоростью вентиляторов с помощью нечёткой логики по температуре и потреблению энергии в обход ручных кривых.</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>Пользовательская кривая вентиляторов отключена.</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>Оборудование не поддерживается.</value>
@@ -459,14 +486,38 @@
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
     <value>Неактивно (требуется Пользовательский режим или «Применить ко всем режимам питания»).</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>Высокая нагрузка</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>Простой</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>Лёгкая нагрузка</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>Энергопотребление:</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>Н/Д</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>Скорость вентилятора:</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>Холодно</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>Критично</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>Горячо</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>Тепловое состояние:</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>Тепло</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>Ускорение при запуске</value>

@@ -450,8 +450,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>决策：</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>主动散热</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>强力散热</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>均衡散热</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>最大散热覆盖</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>预先提速</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>随负载提速</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>保持静音策略</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>抑制短暂温度尖峰</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
     <value>基于实时温度和功耗使用模糊逻辑自主调节风扇转速并绕过手动曲线。</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>自定义风扇曲线已禁用。</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>硬件不支持。</value>
@@ -459,14 +486,38 @@
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
     <value>未激活 (需要自定义模式或启用“应用到所有性能模式”)。</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>高负载</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>空闲</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>轻负载</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>功耗负载：</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>不可用</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>风扇速度：</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>低温</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>过热</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>高温</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>温度状态：</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>偏温</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>加速启动</value>

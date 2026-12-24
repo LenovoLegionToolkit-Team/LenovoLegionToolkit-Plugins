@@ -450,8 +450,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>Karar:</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>Aktif Soğutma</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>Agresif Soğutma</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>Dengeli Soğutma</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>Maksimum Soğutma</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>Önleyici Hız Artışı</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>Yük İçin Hız Artırılıyor</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>Sessiz Profil Korunuyor</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>Kısa Sıcaklık Artışı Sönümleniyor</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
     <value>Manuel eğrileri atlayarak gerçek zamanlı sıcaklık ve güç tüketimine dayalı bulanık mantıkla fan hızlarını otonom olarak yönetir.</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>Özel Fan Eğrisi devre dışı.</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>Donanım desteklenmiyor.</value>
@@ -459,14 +486,38 @@
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
     <value>Etkin değil (Özel Mod veya "Tüm Güç Modlarına Uygula" gerektirir).</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>Yüksek Yük</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>Boşta</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>Hafif Yük</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>Güç Yükü:</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>Yok</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>Fan Hızı:</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>Soğuk</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>Kritik</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>Sıcak</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>Termal Durum:</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>Ilık</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>Başlangıç Hızlandırması</value>

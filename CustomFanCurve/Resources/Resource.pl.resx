@@ -450,8 +450,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>Decyzja:</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>Aktywne chłodzenie</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>Agresywne chłodzenie</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>Zrównoważone chłodzenie</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>Maksymalne chłodzenie</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>Wyprzedzające przyspieszenie</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>Zwiększanie obrotów pod obciążeniem</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>Utrzymywanie cichego profilu</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>Tłumienie krótkiego skoku</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
     <value>Autonomicznie steruje prędkością wentylatorów za pomocą logiki rozmytej według bieżącej temperatury i poboru mocy z pominięciem krzywych ręcznych.</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>Niestandardowa krzywa wentylatorów jest wyłączona.</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>Sprzęt nie jest obsługiwany.</value>
@@ -459,14 +486,38 @@
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
     <value>Nieaktywne (wymaga trybu niestandardowego lub opcji „Zastosuj do wszystkich trybów zasilania”).</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>Wysokie obciążenie</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>Bezczynność</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>Niskie obciążenie</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>Pobór mocy:</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>Brak</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>Prędkość wentylatora:</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>Chłodno</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>Krytyczna</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>Gorąco</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>Stan termiczny:</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>Ciepło</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>Wspomaganie rozruchu</value>

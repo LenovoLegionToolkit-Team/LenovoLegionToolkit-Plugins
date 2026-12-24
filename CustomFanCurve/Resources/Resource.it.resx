@@ -450,8 +450,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>Decisione:</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>Raffreddamento attivo</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>Raffreddamento aggressivo</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>Raffreddamento bilanciato</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>Raffreddamento massimo</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>Aumento preventivo</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>Aumento per carico</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>Mantenimento profilo silenzioso</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>Smorzamento picco breve</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
     <value>Gestisce autonomamente la velocità delle ventole con logica fuzzy da temperatura e consumi reali ignorando le curve manuali.</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>La curva ventola personalizzata è disattivata.</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>Hardware non supportato.</value>
@@ -459,14 +486,38 @@
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
     <value>Inattivo (richiede Modalità personalizzata o "Applica a tutte le modalità energetiche").</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>Carico elevato</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>Inattivo</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>Carico leggero</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>Carico energetico:</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>N/D</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>Velocità ventola:</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>Freddo</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>Critico</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>Caldo</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>Stato termico:</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>Tiepido</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>Spunto iniziale</value>

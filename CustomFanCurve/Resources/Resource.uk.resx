@@ -450,8 +450,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>Рішення:</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>Активне охолодження</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>Агресивне охолодження</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>Збалансоване охолодження</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>Максимальне охолодження</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>Випереджувальний розгін</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>Розгін під навантаженням</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>Підтримка тихого профілю</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>Згладжування короткого стрибка</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
     <value>Автономно керує швидкістю вентиляторів на основі нечіткої логіки за температурою та споживанням у реальному часі в обхід ручних кривих.</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>Власну криву вентиляторів вимкнено.</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>Обладнання не підтримується.</value>
@@ -459,14 +486,38 @@
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
     <value>Неактивно (потрібен користувацький режим або «Застосувати до всіх режимів живлення»).</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>Високе навантаження</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>Простій</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>Легке навантаження</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>Навантаження живлення:</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>Н/Д</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>Швидкість вентилятора:</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>Холодно</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>Критично</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>Гаряче</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>Тепловий стан:</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>Тепло</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>Розгін при старті</value>

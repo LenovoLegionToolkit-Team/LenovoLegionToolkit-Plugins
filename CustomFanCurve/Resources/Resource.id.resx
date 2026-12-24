@@ -450,8 +450,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>Keputusan:</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>Pendinginan Aktif</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>Pendinginan Agresif</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>Pendinginan Seimbang</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>Pendinginan Maksimal</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>Peningkatan Preventif</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>Meningkat untuk Beban</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>Mempertahankan Profil Senyap</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>Meredam Lonjakan Singkat</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
     <value>Mengatur kecepatan kipas secara otonom memakai logika fuzzy dari suhu dan konsumsi daya langsung sambil melewati kurva manual.</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>Kurva Kipas Kustom dinonaktifkan.</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>Perangkat keras tidak didukung.</value>
@@ -459,14 +486,38 @@
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
     <value>Tidak aktif (memerlukan Mode Kustom atau "Terapkan ke Semua Mode Daya").</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>Beban Berat</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>Diam</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>Beban Ringan</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>Beban Daya:</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>T/A</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>Kecepatan Kipas:</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>Dingin</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>Kritis</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>Panas</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>Status Termal:</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>Hangat</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>Dorongan Spin-Up</value>

@@ -450,8 +450,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>Rozhodnutí:</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>Aktivní chlazení</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>Agresivní chlazení</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>Vyvážené chlazení</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>Maximální chlazení</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>Preventivní zvýšení otáček</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>Zvyšování otáček podle zátěže</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>Udržování tichého profilu</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>Tlumení krátké špičky</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
     <value>Autonomně řídí rychlost ventilátorů pomocí fuzzy logiky podle aktuální teploty a spotřeby mimo ruční křivky.</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>Vlastní křivka ventilátoru je vypnuta.</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>Hardware není podporován.</value>
@@ -459,14 +486,38 @@
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
     <value>Neaktivní (vyžaduje Vlastní režim nebo zapnutí „Použít ve všech režimech napájení“).</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>Vysoká zátěž</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>Nečinnost</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>Nízká zátěž</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>Odběr energie:</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>N/A</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>Rychlost ventilátoru:</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>Chladno</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>Kritická</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>Horko</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>Tepelný stav:</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>Teplo</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>Rozběhové zvýšení</value>

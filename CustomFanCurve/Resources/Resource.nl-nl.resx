@@ -450,8 +450,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>Beslissing:</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>Actieve koeling</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>Agressieve koeling</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>Gebalanceerde koeling</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>Maximale koeling</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>Preventieve verhoging</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>Opschalen voor belasting</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>Stil profiel behouden</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>Korte piek dempen</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
     <value>Beheert ventilatorsnelheden autonoom met fuzzy-logica op basis van actuele temperatuur en stroomverbruik buiten handmatige curven om.</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>Aangepaste ventilatorcurve is uitgeschakeld.</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>Hardware niet ondersteund.</value>
@@ -459,14 +486,38 @@
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
     <value>Inactief (vereist Aangepaste modus of "Toepassen op alle energiemodi").</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>Zware belasting</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>Inactief</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>Lichte belasting</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>Vermogensbelasting:</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>N.v.t.</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>Ventilatorsnelheid:</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>Koud</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>Kritiek</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>Heet</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>Thermische status:</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>Warm</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>Opstartboost</value>

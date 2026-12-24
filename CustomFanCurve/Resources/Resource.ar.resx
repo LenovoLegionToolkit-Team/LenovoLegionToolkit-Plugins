@@ -450,8 +450,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>القرار:</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>تبريد نشط</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>تبريد مكثف</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>تبريد متوازن</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>تجاوز التبريد الأقصى</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>رفع استباقي للسرعة</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>زيادة السرعة مع الحمل</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>الحفاظ على الوضع الصامت</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>تخميد ارتفاع حراري عابر</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
     <value>يدير سرعات المراوح تلقائياً بالمنطق الضبابي اعتماداً على الحرارة واستهلاك الطاقة الفوريين متجاوزاً المنحنيات اليدوية.</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>منحنى المروحة المخصص معطل.</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>العتاد غير مدعوم.</value>
@@ -459,14 +486,38 @@
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
     <value>غير نشط (يتطلب الوضع المخصص أو تفعيل «تطبيق على جميع أوضاع الطاقة»).</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>حمل ثقيل</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>خامل</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>حمل خفيف</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>حمل الطاقة:</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>غير متاح</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>سرعة المروحة:</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>بارد</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>حرج</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>ساخن</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>الحالة الحرارية:</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>دافئ</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>دفعة بدء التشغيل</value>

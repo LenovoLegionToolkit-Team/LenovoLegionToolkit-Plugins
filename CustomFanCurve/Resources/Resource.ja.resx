@@ -450,8 +450,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>判定:</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>アクティブ冷却</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>強力冷却</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>バランス冷却</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>最大冷却オーバーライド</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>先行回転上昇</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>負荷に応じた上昇</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>静音プロファイル維持</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>一時的スパイク抑制</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
     <value>手動カーブをバイパスし、リアルタイムの温度と消費電力からファジー論理でファン速度を自律管理します。</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>カスタムファンカーブは無効です。</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>ハードウェアは非対応です。</value>
@@ -459,14 +486,38 @@
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
     <value>無効 (カスタムモードまたは「すべての電源モードに適用」が必要です)。</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>高負荷</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>アイドル</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>軽負荷</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>消費電力:</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>N/A</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>ファン速度:</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>低温</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>危険</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>高温</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>温度状態:</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>やや高温</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>スピンアップブースト</value>

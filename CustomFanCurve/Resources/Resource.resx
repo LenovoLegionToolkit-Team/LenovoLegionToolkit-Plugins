@@ -450,8 +450,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>Decision:</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>Active Cooling</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>Aggressive Cooling</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>Balanced Cooling</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>Max Cooling Override</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>Pre-emptive Ramp Up</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>Ramping for Load</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>Maintaining Silent Profile</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>Dampening Brief Spike</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
     <value>Autonomously manages fan speeds using fuzzy logic from real-time temperature and power consumption while bypassing manual curves.</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>Custom Fan Curve is disabled.</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>Hardware not supported.</value>
@@ -459,14 +486,38 @@
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
     <value>Inactive (requires Custom Mode or "Apply to All Power Modes" to be enabled).</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>Heavy Load</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>Idle</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>Light Load</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>Power Load:</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>N/A</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>Fan Speed:</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>Cold</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>Critical</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>Hot</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>Thermal State:</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>Warm</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>Spin-Up Boost</value>

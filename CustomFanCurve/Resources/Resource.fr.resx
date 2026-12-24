@@ -450,8 +450,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>Décision :</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>Refroidissement actif</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>Refroidissement agressif</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>Refroidissement équilibré</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>Refroidissement maximal</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>Montée préventive</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>Montée en charge</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>Maintien du profil silencieux</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>Atténuation d'un pic bref</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
     <value>Gère automatiquement la vitesse des ventilateurs par logique floue selon la température et la consommation en contournant les courbes manuelles.</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>La courbe de ventilation personnalisée est désactivée.</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>Matériel non pris en charge.</value>
@@ -459,14 +486,38 @@
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
     <value>Inactif (nécessite le Mode personnalisé ou « Appliquer à tous les modes d'alimentation »).</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>Forte charge</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>Inactif</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>Charge légère</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>Charge électrique :</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>N/D</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>Vitesse du ventilateur :</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>Froid</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>Critique</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>Chaud</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>État thermique :</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>Tiède</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>Impulsion de démarrage</value>

@@ -450,8 +450,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>Decizie:</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>Răcire activă</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>Răcire agresivă</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>Răcire echilibrată</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>Răcire maximă</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>Creștere preventivă</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>Creștere pentru sarcină</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>Menținere profil silențios</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>Atenuare vârf scurt</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
     <value>Gestionează autonom turația ventilatoarelor cu logică fuzzy din temperatura și consumul reale ocolind curbele manuale.</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>Curba personalizată a ventilatorului este dezactivată.</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>Hardware nesuportat.</value>
@@ -459,14 +486,38 @@
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
     <value>Inactiv (necesită Modul Personalizat sau „Aplică în toate modurile de alimentare”).</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>Sarcină mare</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>Inactiv</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>Sarcină ușoară</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>Consum energie:</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>N/A</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>Turație ventilator:</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>Rece</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>Critic</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>Fierbinte</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>Stare termică:</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>Cald</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>Impuls de pornire</value>

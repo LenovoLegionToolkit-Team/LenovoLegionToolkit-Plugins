@@ -450,8 +450,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>Entscheidung:</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>Aktive Kühlung</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>Aggressive Kühlung</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>Ausgewogene Kühlung</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>Maximale Kühlung</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>Präventiver Anstieg</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>Hochregeln für Last</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>Leises Profil beibehalten</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>Kurze Spitze abfangen</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
     <value>Regelt Lüfterdrehzahlen autonom per Fuzzy-Logik nach Temperatur und Leistungsaufnahme unter Umgehung manueller Kurven.</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>Benutzerdefinierte Lüfterkurve ist deaktiviert.</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>Hardware nicht unterstützt.</value>
@@ -459,14 +486,38 @@
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
     <value>Inaktiv (erfordert Benutzerdefinierten Modus oder „Auf alle Energiemodi anwenden“).</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>Hohe Last</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>Leerlauf</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>Leichte Last</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>Leistungsaufnahme:</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>k. A.</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>Lüfterdrehzahl:</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>Kalt</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>Kritisch</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>Heiß</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>Thermischer Zustand:</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>Warm</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>Anlauf-Boost</value>

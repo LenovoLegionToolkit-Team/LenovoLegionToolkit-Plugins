@@ -450,8 +450,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>Απόφαση:</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>Ενεργή ψύξη</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>Επιθετική ψύξη</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>Ισορροπημένη ψύξη</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>Μέγιστη ψύξη</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>Προληπτική αύξηση</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>Αύξηση για φορτίο</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>Διατήρηση αθόρυβου προφίλ</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>Απόσβεση σύντομης αιχμής</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
     <value>Διαχειρίζεται αυτόνομα τις ταχύτητες ανεμιστήρων με ασαφή λογική από τη θερμοκρασία και την κατανάλωση σε πραγματικό χρόνο παρακάμπτοντας τις χειροκίνητες καμπύλες.</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>Η προσαρμοσμένη καμπύλη ανεμιστήρα είναι απενεργοποιημένη.</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>Το υλικό δεν υποστηρίζεται.</value>
@@ -459,14 +486,38 @@
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
     <value>Ανενεργό (απαιτεί Προσαρμοσμένη λειτουργία ή «Εφαρμογή σε όλες τις λειτουργίες ισχύος»).</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>Υψηλό φορτίο</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>Αδράνεια</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>Ελαφρύ φορτίο</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>Φορτίο ισχύος:</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>Μ/Δ</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>Ταχύτητα ανεμιστήρα:</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>Κρύο</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>Κρίσιμη</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>Ζεστό</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>Θερμική κατάσταση:</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>Χλιαρό</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>Ώθηση εκκίνησης</value>

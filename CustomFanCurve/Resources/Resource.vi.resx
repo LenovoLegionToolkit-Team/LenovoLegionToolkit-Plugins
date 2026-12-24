@@ -450,8 +450,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>Quyết định:</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>Làm mát chủ động</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>Làm mát mạnh</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>Làm mát cân bằng</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>Làm mát tối đa</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>Tăng tốc đón đầu</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>Tăng tốc theo tải</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>Duy trì chế độ yên tĩnh</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>Giảm xung nhiệt ngắn</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
     <value>Tự động điều chỉnh tốc độ quạt bằng logic mờ dựa trên nhiệt độ và công suất thực tế mà không dùng đường cong thủ công.</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>Đường cong quạt tùy chỉnh đã tắt.</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>Phần cứng không được hỗ trợ.</value>
@@ -459,14 +486,38 @@
   <data name="SmartAutoInactiveRequiresCustom" xml:space="preserve">
     <value>Không hoạt động (yêu cầu Chế độ Tùy Chỉnh hoặc bật "Áp dụng cho mọi chế độ nguồn").</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>Tải nặng</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>Nhàn rỗi</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>Tải nhẹ</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>Tải công suất:</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>N/A</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>Tốc độ quạt:</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>Mát</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>Nguy cấp</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>Nóng</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>Trạng thái nhiệt:</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>Ấm</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>Tăng tốc khởi động</value>
