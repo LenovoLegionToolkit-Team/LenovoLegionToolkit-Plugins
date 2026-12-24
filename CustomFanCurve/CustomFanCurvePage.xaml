@@ -14,16 +14,16 @@
         <Style x:Key="ThermalStateTextStyle" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
             <Style.Triggers>
-                <DataTrigger Binding="{Binding DashboardThermalStateRaw}" Value="Critical">
+                <DataTrigger Binding="{Binding DashboardThermalLevel}" Value="Critical">
                     <Setter Property="Foreground" Value="#FF453A" />
                 </DataTrigger>
-                <DataTrigger Binding="{Binding DashboardThermalStateRaw}" Value="Hot">
+                <DataTrigger Binding="{Binding DashboardThermalLevel}" Value="Hot">
                     <Setter Property="Foreground" Value="#FF9F0A" />
                 </DataTrigger>
-                <DataTrigger Binding="{Binding DashboardThermalStateRaw}" Value="Warm">
+                <DataTrigger Binding="{Binding DashboardThermalLevel}" Value="Warm">
                     <Setter Property="Foreground" Value="#FFD60A" />
                 </DataTrigger>
-                <DataTrigger Binding="{Binding DashboardThermalStateRaw}" Value="Cold">
+                <DataTrigger Binding="{Binding DashboardThermalLevel}" Value="Cold">
                     <Setter Property="Foreground" Value="#30D158" />
                 </DataTrigger>
             </Style.Triggers>
@@ -32,13 +32,13 @@
         <Style x:Key="PowerLoadTextStyle" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
             <Style.Triggers>
-                <DataTrigger Binding="{Binding DashboardPowerLoadRaw}" Value="Heavy">
+                <DataTrigger Binding="{Binding DashboardPowerLevel}" Value="Heavy">
                     <Setter Property="Foreground" Value="#FF453A" />
                 </DataTrigger>
-                <DataTrigger Binding="{Binding DashboardPowerLoadRaw}" Value="Light">
+                <DataTrigger Binding="{Binding DashboardPowerLevel}" Value="Light">
                     <Setter Property="Foreground" Value="#FF9F0A" />
                 </DataTrigger>
-                <DataTrigger Binding="{Binding DashboardPowerLoadRaw}" Value="Idle">
+                <DataTrigger Binding="{Binding DashboardPowerLevel}" Value="Idle">
                     <Setter Property="Foreground" Value="#30D158" />
                 </DataTrigger>
             </Style.Triggers>
@@ -72,28 +72,41 @@
                         </Style>
                     </StackPanel.Resources>
                     
-                    <ComboBox x:Name="_fanSelector" Width="110" Height="36" MinHeight="36" VerticalAlignment="Center"
-                               ItemsSource="{Binding FanViewModels}"
-                               SelectedItem="{Binding SelectedFanViewModel, Mode=TwoWay}"
-                               IsEnabled="{Binding IsSettingsEnabled}" Padding="8,4" FontSize="13"
-                               VerticalContentAlignment="Center">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding DisplayName}" />
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                    
-                    <wpfui:Button x:Name="_addNodeButton" Appearance="Primary" Height="36" Width="36" Padding="0"
-                            VerticalAlignment="Center" Margin="6,0,0,0"
-                            Icon="Add24"
-                            Command="{Binding AddNodeCommand}" ToolTip="{x:Static res:Resource.AddNodeTooltip}"
-                            IsEnabled="{Binding IsSettingsEnabled}" />
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Visible" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsSmartAutoEnabled}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
 
-                    <Border Width="1" Height="48" Margin="12,0" VerticalAlignment="Center" Background="{DynamicResource ControlStrokeColorDefaultBrush}"/>
+                        <ComboBox x:Name="_fanSelector" Width="110" Height="36" MinHeight="36" VerticalAlignment="Center"
+                                   ItemsSource="{Binding FanViewModels}"
+                                   SelectedItem="{Binding SelectedFanViewModel, Mode=TwoWay}"
+                                   Padding="8,4" FontSize="13"
+                                   VerticalContentAlignment="Center">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding DisplayName}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        
+                        <wpfui:Button x:Name="_addNodeButton" Appearance="Primary" Height="36" Width="36" Padding="0"
+                                VerticalAlignment="Center" Margin="6,0,0,0"
+                                Icon="Add24"
+                                Command="{Binding AddNodeCommand}" ToolTip="{x:Static res:Resource.AddNodeTooltip}"
+                                IsEnabled="{Binding IsSettingsEnabled}" />
+
+                        <Border Width="1" Height="48" Margin="12,0" VerticalAlignment="Center" Background="{DynamicResource ControlStrokeColorDefaultBrush}"/>
+                    </StackPanel>
 
                     <wpfui:Button x:Name="_maxFanButton" Appearance="Secondary" Height="36" MinWidth="130" VerticalAlignment="Center"
-                            Command="{Binding ToggleFullSpeedCommand}" IsEnabled="{Binding IsSettingsEnabled}">
+                            Command="{Binding ToggleFullSpeedCommand}" IsEnabled="{Binding IsCustomFanEnabled}">
                         <wpfui:Button.Style>
                             <Style TargetType="wpfui:Button" BasedOn="{StaticResource {x:Type wpfui:Button}}">
                                 <Setter Property="ToolTip" Value="{x:Static res:Resource.MaxSpeedTooltip}" />
@@ -166,16 +179,16 @@
                             <Style TargetType="wpfui:SymbolIcon" BasedOn="{StaticResource {x:Type wpfui:SymbolIcon}}">
                                 <Setter Property="Foreground" Value="{DynamicResource PageAccentSecondaryBrush}"/>
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding DashboardThermalStateRaw}" Value="Critical">
+                                    <DataTrigger Binding="{Binding DashboardThermalLevel}" Value="Critical">
                                         <Setter Property="Foreground" Value="#FF453A" />
                                     </DataTrigger>
-                                    <DataTrigger Binding="{Binding DashboardThermalStateRaw}" Value="Hot">
+                                    <DataTrigger Binding="{Binding DashboardThermalLevel}" Value="Hot">
                                         <Setter Property="Foreground" Value="#FF9F0A" />
                                     </DataTrigger>
-                                    <DataTrigger Binding="{Binding DashboardThermalStateRaw}" Value="Warm">
+                                    <DataTrigger Binding="{Binding DashboardThermalLevel}" Value="Warm">
                                         <Setter Property="Foreground" Value="#FFD60A" />
                                     </DataTrigger>
-                                    <DataTrigger Binding="{Binding DashboardThermalStateRaw}" Value="Cold">
+                                    <DataTrigger Binding="{Binding DashboardThermalLevel}" Value="Cold">
                                         <Setter Property="Foreground" Value="#30D158" />
                                     </DataTrigger>
                                 </Style.Triggers>

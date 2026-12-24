@@ -1,21 +1,37 @@
-using System;
 using LenovoLegionToolkit.Lib.Messaging.Messages;
 
 namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 {
-    public class SmartAutoTelemetryMessage : IMessage
+    public enum SmartAutoThermalLevel
     {
-        public string ThermalState { get; }
-        public string PowerLoad { get; }
-        public string Decision { get; }
-        public string OutputState { get; }
+        Unknown,
+        Cold,
+        Warm,
+        Hot,
+        Critical
+    }
 
-        public SmartAutoTelemetryMessage(string thermalState, string powerLoad, string decision, string outputState)
-        {
-            ThermalState = thermalState;
-            PowerLoad = powerLoad;
-            Decision = decision;
-            OutputState = outputState;
-        }
+    public enum SmartAutoPowerLevel
+    {
+        Unknown,
+        Idle,
+        Light,
+        Heavy
+    }
+
+    public class SmartAutoTelemetryMessage(
+        SmartAutoThermalLevel thermalLevel,
+        SmartAutoPowerLevel powerLevel,
+        string thermalState,
+        string powerLoad,
+        string decision,
+        string outputState) : IMessage
+    {
+        public SmartAutoThermalLevel ThermalLevel { get; } = thermalLevel;
+        public SmartAutoPowerLevel PowerLevel { get; } = powerLevel;
+        public string ThermalState { get; } = thermalState;
+        public string PowerLoad { get; } = powerLoad;
+        public string Decision { get; } = decision;
+        public string OutputState { get; } = outputState;
     }
 }

@@ -468,7 +468,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             var fanSpeeds = await _sensorProvider.GetFanSpeedsAsync(_hardware.AvailableFanIds).ConfigureAwait(false);
 
             var results = new Dictionary<int, (bool ShouldWrite, int TargetRpm, int CurrentRpm, float Temp)>();
-            var criticalResults = new Dictionary<int, (int TargetRpm, int CurrentRpm)>();
+            var overrideResults = new Dictionary<int, (int TargetRpm, int CurrentRpm)>();
 
             var criticalTemp = _configManager.Settings.CriticalTemp;
             foreach (var entry in _configManager.GetAllEntries())
@@ -478,14 +478,15 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 if (!_isFullSpeed && criticalTemp > 0 && Math.Max(cpuTemp, gpuTemp) >= criticalTemp)
                 {
                     int currentRpm = await ProcessFullSpeed(entry, temp).ConfigureAwait(false);
-                    criticalResults[entry.FanId] = (_hardware.GetMaxRpm(entry.FanId), currentRpm);
+                    overrideResults[entry.FanId] = (_hardware.GetMaxRpm(entry.FanId), currentRpm);
                     Logger.Debug($"Fan{entry.FanId}: CRITICAL TEMP override (maxTemp={Math.Max(cpuTemp, gpuTemp):F0} >= criticalTemp={criticalTemp})");
                     continue;
                 }
 
                 if (_isFullSpeed)
                 {
-                    await ProcessFullSpeed(entry, temp).ConfigureAwait(false);
+                    int currentRpm = await ProcessFullSpeed(entry, temp).ConfigureAwait(false);
+                    overrideResults[entry.FanId] = (_hardware.GetMaxRpm(entry.FanId), currentRpm);
                 }
                 else
                 {
@@ -583,22 +584,33 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 }
             }
 
-            if (_configManager.Settings.IsSmartAutoEnabled && !_isFullSpeed)
+            if (_configManager.Settings.IsSmartAutoEnabled)
             {
-                var telemetry = FuzzyLogicFanController.GetGlobalTelemetryStrings(snapshot);
+                var telemetry = FuzzyLogicFanController.GetGlobalTelemetry(snapshot);
                 var telemetryFans = new Dictionary<int, (int TargetRpm, int CurrentRpm)>();
                 foreach (var kv in results)
                     telemetryFans[kv.Key] = (kv.Value.TargetRpm, kv.Value.CurrentRpm);
-                foreach (var kv in criticalResults)
+                foreach (var kv in overrideResults)
                     telemetryFans[kv.Key] = kv.Value;
 
-                var outputStr = string.Join(" | ", telemetryFans.OrderBy(kv => kv.Key).Select(kv => 
+                var availIds = _hardware.AvailableFanIds;
+                var outputStr = string.Join(" | ", telemetryFans.OrderBy(kv => kv.Key).Select(kv =>
                 {
-                    string fanName = kv.Key switch { 2 => "GPU Fan", 4 or 5 => "System Fan", 1 => "CPU Fan", _ => $"Fan {kv.Key}" };
-                    return $"{fanName}: {kv.Value.CurrentRpm} RPM (Target: {kv.Value.TargetRpm})";
+                    string fanName = FormatFanName(kv.Key, availIds);
+                    return $"{fanName}: {kv.Value.CurrentRpm} RPM ({Resources.Resource.TargetSpeed}: {kv.Value.TargetRpm})";
                 }));
-                MessagingCenter.Publish(new SmartAutoTelemetryMessage(telemetry.ThermalState, telemetry.PowerLoad, telemetry.Decision, outputStr));
+                var decision = _isFullSpeed ? Resources.Resource.FullSpeedActive : telemetry.Decision;
+                MessagingCenter.Publish(new SmartAutoTelemetryMessage(telemetry.ThermalLevel, telemetry.PowerLevel, telemetry.ThermalState, telemetry.PowerLoad, decision, outputStr));
             }
+        }
+
+        private static string FormatFanName(int fanId, IReadOnlyList<int> fanIds)
+        {
+            if (IsGpuFan(fanId, fanIds))
+                return Resources.Resource.GpuFan;
+            if (fanId is 4 or 5 || (fanIds.Count > 2 && fanId != fanIds[0]))
+                return Resources.Resource.SystemFan;
+            return Resources.Resource.CpuFan;
         }
 
         private static bool IsGpuFan(int fanId, IReadOnlyList<int> fanIds)
@@ -900,10 +912,12 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             var cpuTemp = Math.Max(0, snapshot[SensorItem.CpuTemperature]);
             var gpuTemp = Math.Max(0, snapshot[SensorItem.GpuCoreTemperature]);
 
-            foreach (var fanId in _hardware.AvailableFanIds)
+            var availIds = _hardware.AvailableFanIds;
+            var liveRpms = new Dictionary<int, int>();
+            foreach (var fanId in availIds)
             {
                 var entry = _configManager.GetEntry(fanId) ?? new CustomFanCurveEntry { FanId = fanId };
-                var temp = GetTemperatureForFan(entry, _hardware.AvailableFanIds, cpuTemp, gpuTemp);
+                var temp = GetTemperatureForFan(entry, availIds, cpuTemp, gpuTemp);
                 var rpm = 0;
                 try
                 {
@@ -911,16 +925,25 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 }
                 catch { /* Ignore */ }
 
+                liveRpms[fanId] = rpm;
                 _monitoring.Update(fanId, temp, rpm, _lastAppliedRpm.TryGetValue(fanId, out var tr) ? tr : 0, 0, _hardware.GetMinRpm(fanId), _hardware.GetMaxRpm(fanId), _hardware.GetRpmStep(fanId));
             }
 
             if (_configManager.Settings.IsSmartAutoEnabled)
             {
-                var telemetry = FuzzyLogicFanController.GetGlobalTelemetryStrings(snapshot);
-                var decision = _hardware.IsSupported 
-                    ? Resources.Resource.SmartAutoInactiveRequiresCustom 
-                    : Resources.Resource.SmartAutoHardwareNotSupported;
-                MessagingCenter.Publish(new SmartAutoTelemetryMessage(telemetry.ThermalState, telemetry.PowerLoad, decision, "-"));
+                var telemetry = FuzzyLogicFanController.GetGlobalTelemetry(snapshot);
+                string decision;
+                if (!_hardware.IsSupported)
+                    decision = Resources.Resource.SmartAutoHardwareNotSupported;
+                else if (!_configManager.Settings.IsCustomFanEnabled)
+                    decision = Resources.Resource.SmartAutoDisabled;
+                else
+                    decision = Resources.Resource.SmartAutoInactiveRequiresCustom;
+
+                var outputStr = liveRpms.Count > 0
+                    ? string.Join(" | ", liveRpms.OrderBy(kv => kv.Key).Select(kv => $"{FormatFanName(kv.Key, availIds)}: {kv.Value} RPM"))
+                    : "-";
+                MessagingCenter.Publish(new SmartAutoTelemetryMessage(telemetry.ThermalLevel, telemetry.PowerLevel, telemetry.ThermalState, telemetry.PowerLoad, decision, outputStr));
             }
         }
 

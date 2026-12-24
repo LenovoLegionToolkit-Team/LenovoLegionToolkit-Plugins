@@ -105,14 +105,14 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         private string _dashboardThermalState = "-";
         public string DashboardThermalState { get => _dashboardThermalState; set { _dashboardThermalState = value; OnPropertyChanged(); } }
 
-        private string _dashboardThermalStateRaw = "-";
-        public string DashboardThermalStateRaw { get => _dashboardThermalStateRaw; set { _dashboardThermalStateRaw = value; OnPropertyChanged(); } }
+        private SmartAutoThermalLevel _dashboardThermalLevel = SmartAutoThermalLevel.Unknown;
+        public SmartAutoThermalLevel DashboardThermalLevel { get => _dashboardThermalLevel; set { _dashboardThermalLevel = value; OnPropertyChanged(); } }
 
         private string _dashboardPowerLoad = "-";
         public string DashboardPowerLoad { get => _dashboardPowerLoad; set { _dashboardPowerLoad = value; OnPropertyChanged(); } }
 
-        private string _dashboardPowerLoadRaw = "-";
-        public string DashboardPowerLoadRaw { get => _dashboardPowerLoadRaw; set { _dashboardPowerLoadRaw = value; OnPropertyChanged(); } }
+        private SmartAutoPowerLevel _dashboardPowerLevel = SmartAutoPowerLevel.Unknown;
+        public SmartAutoPowerLevel DashboardPowerLevel { get => _dashboardPowerLevel; set { _dashboardPowerLevel = value; OnPropertyChanged(); } }
 
         private string _dashboardDecision = "-";
         public string DashboardDecision { get => _dashboardDecision; set { _dashboardDecision = value; OnPropertyChanged(); } }
@@ -203,25 +203,19 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             OnPropertyChanged(nameof(IsFullSpeed));
             OnPropertyChanged(nameof(IsSettingsEnabled));
             OnPropertyChanged(nameof(IsPowerModeWarningVisible));
-            if (IsSmartAutoEnabled && !IsCustomFanEnabled)
-            {
-                DashboardThermalState = "-";
-                DashboardPowerLoad = "-";
-                DashboardDecision = "Custom Fan Curve Disabled";
-                DashboardOutput = "-";
-                DashboardThermalStateRaw = "-";
-                DashboardPowerLoadRaw = "-";
-            }
         }
 
         private void OnSmartAutoTelemetry(SmartAutoTelemetryMessage msg)
         {
-            DashboardThermalState = msg.ThermalState;
-            DashboardPowerLoad = msg.PowerLoad;
-            DashboardDecision = msg.Decision;
-            DashboardOutput = msg.OutputState;
-            DashboardThermalStateRaw = msg.ThermalState.Split(' ')[0];
-            DashboardPowerLoadRaw = msg.PowerLoad.Split(' ')[0];
+            Application.Current?.Dispatcher.InvokeAsync(() =>
+            {
+                DashboardThermalState = msg.ThermalState;
+                DashboardPowerLoad = msg.PowerLoad;
+                DashboardDecision = msg.Decision;
+                DashboardOutput = msg.OutputState;
+                DashboardThermalLevel = msg.ThermalLevel;
+                DashboardPowerLevel = msg.PowerLevel;
+            });
         }
 
         public void Detach()
