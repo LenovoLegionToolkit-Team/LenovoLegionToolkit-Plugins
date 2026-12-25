@@ -28,7 +28,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             var changed = false;
             lock (_lock)
             {
-                if (_settings.Entries.Any(e => e.FanId == 0))
+                if (!fanIds.Contains(0) && _settings.Entries.Any(e => e.FanId == 0))
                 {
                     _settings.Entries.Clear();
                     changed = true;

@@ -30,9 +30,10 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             }
             set
             {
-                if (Math.Abs(_temperature - value) > 0.01f)
+                float clampedValue = Math.Clamp(value, 0f, 100f);
+                if (Math.Abs(_temperature - clampedValue) > 0.01f)
                 {
-                    _temperature = value;
+                    _temperature = clampedValue;
                     OnPropertyChanged();
                     
                     TargetPercent = _targetPercent;

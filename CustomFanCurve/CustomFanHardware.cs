@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Management;
+using System.Threading;
 using System.Threading.Tasks;
 using LenovoLegionToolkit.Lib;
 using LenovoLegionToolkit.Lib.System.Management;
@@ -16,7 +18,8 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         bool DidProbeFans { get; }
         IReadOnlyList<int> AvailableFanIds { get; }
         Dictionary<int, int> MaxRpms { get; }
-        Task InitializeAsync(Dictionary<int, int> savedMaxRpms);
+        Task InitializeAsync(IReadOnlyDictionary<int, int> savedMaxRpms);
+        Dictionary<int, int> GetDiscoveredMaxRpms();
         int GetMaxRpm(int fanId);
         int GetMinRpm(int fanId);
         Task SetFanRpmAsync(int fanId, int rpm);
@@ -28,14 +31,14 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
     internal class CustomFanHardware : ICustomFanHardware
     {
-        private readonly Dictionary<int, int> _maxRpms = new();
-        private readonly Dictionary<int, int> _minRpms = new();
-        private readonly Dictionary<int, CapabilityID> _capabilityIds = new();
-        private readonly List<int> _fanIds = new();
+        private readonly ConcurrentDictionary<int, int> _maxRpms = new();
+        private readonly ConcurrentDictionary<int, int> _minRpms = new();
+        private readonly ConcurrentDictionary<int, CapabilityID> _capabilityIds = new();
+        private int[] _fanIds = Array.Empty<int>();
 
-        private readonly Dictionary<int, int> _tableMaxRpms = new();
-        private readonly Dictionary<int, int> _tableMinRpms = new();
-        private readonly Dictionary<int, int> _tableRpmSteps = new();
+        private readonly ConcurrentDictionary<int, int> _tableMaxRpms = new();
+        private readonly ConcurrentDictionary<int, int> _tableMinRpms = new();
+        private readonly ConcurrentDictionary<int, int> _tableRpmSteps = new();
 
         private const int FanSpeedUnitRpm = 100;
 
@@ -43,7 +46,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         public bool IsSupported { get; private set; }
         public bool DefaultWriteRpmInHundreds { get; private set; }
         public bool DidProbeFans { get; private set; }
-        public IReadOnlyList<int> AvailableFanIds => _fanIds;
+        public IReadOnlyList<int> AvailableFanIds => Volatile.Read(ref _fanIds);
         public Dictionary<int, int> MaxRpms => new(_maxRpms);
 
         private void ReadFanTableData()
@@ -86,9 +89,9 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             }
         }
 
-        private bool _initialized;
+        private volatile bool _initialized;
 
-        public async Task InitializeAsync(Dictionary<int, int> savedMaxRpms)
+        public async Task InitializeAsync(IReadOnlyDictionary<int, int> savedMaxRpms)
         {
             if (_initialized)
             {
@@ -97,6 +100,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             }
 
             var fanTestDataWorks = false;
+            var discoveredFanIds = new List<int>();
 
             ReadFanTableData();
             var machineInfo = await Compatibility.GetMachineInformationAsync().ConfigureAwait(false);
@@ -113,7 +117,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                     if (maxRpm > 0)
                     {
                         fanTestDataWorks = true;
-                        if (!_fanIds.Contains(fanId)) _fanIds.Add(fanId);
+                        if (!discoveredFanIds.Contains(fanId)) discoveredFanIds.Add(fanId);
                         _maxRpms[fanId] = maxRpm;
 
                         var minRpm = await WMI.LenovoFanTestData.GetFanMinSpeedAsync(fanId).ConfigureAwait(false);
@@ -132,24 +136,20 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             if (fanTestDataWorks)
             {
                 Logger.Debug($"Fan discovery: WMI test data succeeded ({_maxRpms.Count} fan(s)): [{string.Join(", ", _maxRpms.Select(kv => $"Fan{kv.Key}={_minRpms.GetValueOrDefault(kv.Key)}..{kv.Value}rpm"))}]");
-                foreach (var kv in _maxRpms)
-                {
-                    savedMaxRpms[kv.Key] = kv.Value;
-                }
             }
             else if (savedMaxRpms.Count > 0)
             {
                 Logger.Debug($"Fan discovery: WMI fan test data failed, using {savedMaxRpms.Count} saved fallback RPM(s): [{string.Join(", ", savedMaxRpms.Select(kv => $"Fan{kv.Key}={kv.Value}rpm"))}]");
                 foreach (var kv in savedMaxRpms)
                 {
-                    if (!_fanIds.Contains(kv.Key)) _fanIds.Add(kv.Key);
+                    if (!discoveredFanIds.Contains(kv.Key)) discoveredFanIds.Add(kv.Key);
                     _maxRpms[kv.Key] = kv.Value;
                 }
             }
             else
             {
                 Logger.Debug("Fan discovery: WMI fan test data failed and no saved RPMs, starting slow probe...");
-                await ProbeFansAsync();
+                await ProbeFansAsync(discoveredFanIds);
                 DidProbeFans = true;
                 if (_maxRpms.Count > 0)
                 {
@@ -159,23 +159,23 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 {
                     Logger.Debug("Fan discovery: slow probe found NO fans!");
                 }
-                foreach (var kv in _maxRpms)
-                {
-                    savedMaxRpms[kv.Key] = kv.Value;
-                }
             }
 
-            foreach (var fanId in _fanIds)
+            foreach (var fanId in discoveredFanIds)
             {
                 _capabilityIds[fanId] = GetCapabilityForFanId(fanId);
             }
 
+            Volatile.Write(ref _fanIds, discoveredFanIds.ToArray());
+
             IsSupported = await CheckSupportAsync().ConfigureAwait(false);
-            Logger.Debug($"Discovery complete: supported={IsSupported} defaultWriteRpmInHundreds={DefaultWriteRpmInHundreds} fans=[{string.Join(", ", _fanIds.Select(id => $"Fan{id}({_capabilityIds[id]})"))}]");
+            Logger.Debug($"Discovery complete: supported={IsSupported} defaultWriteRpmInHundreds={DefaultWriteRpmInHundreds} fans=[{string.Join(", ", Volatile.Read(ref _fanIds).Select(id => $"Fan{id}({_capabilityIds[id]})"))}]");
             _initialized = true;
         }
 
-        private async Task ProbeFansAsync()
+        public Dictionary<int, int> GetDiscoveredMaxRpms() => new(_maxRpms);
+
+        private async Task ProbeFansAsync(List<int> discoveredFanIds)
         {
             Logger.Debug("Slow probe: scanning fan IDs 1, 2, 4 sequentially...");
             foreach (var fanId in new[] { 1, 2, 4 })
@@ -191,7 +191,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
                     if (maxRpm > 0)
                     {
-                        if (!_fanIds.Contains(fanId)) _fanIds.Add(fanId);
+                        if (!discoveredFanIds.Contains(fanId)) discoveredFanIds.Add(fanId);
                         _maxRpms[fanId] = maxRpm;
                     }
                 }
@@ -380,7 +380,8 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
         public async Task RestoreAutoAsync()
         {
-            foreach (var fanId in _fanIds)
+            var fanIds = Volatile.Read(ref _fanIds);
+            foreach (var fanId in fanIds)
             {
                 try
                 {
