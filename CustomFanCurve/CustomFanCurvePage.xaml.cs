@@ -1,3 +1,4 @@
+using System;
 using System.Threading;
 using System.Windows;
 using System.Windows.Markup;
@@ -10,6 +11,8 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
     {
         private CustomFanCurvePageViewModel? _viewModel;
         private CustomFanCurveConfigManager? _configManager;
+        private int _loadVersion;
+        private bool _uiOpened;
 
         public CustomFanCurvePage()
         {
@@ -24,31 +27,52 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         {
             if (Runtime.Provider is not CustomFanCurveProvider provider) return;
 
-            _configManager = provider.ConfigManager;
-            provider.ControlService.OnUIOpened();
-
-            _viewModel = new CustomFanCurvePageViewModel(_configManager, provider.ControlService, provider.Monitoring);
-            DataContext = _viewModel;
-
-            await provider.ControlService.InitializationTask;
-            
-            if (!this.IsLoaded)
+            int version = ++_loadVersion;
+            try
             {
-                return;
+                _configManager = provider.ConfigManager;
+                if (!_uiOpened)
+                {
+                    provider.ControlService.OnUIOpened();
+                    _uiOpened = true;
+                }
+
+                _viewModel?.Detach();
+                _viewModel = new CustomFanCurvePageViewModel(_configManager, provider.ControlService, provider.Monitoring);
+                DataContext = _viewModel;
+
+                await provider.ControlService.InitializationTask;
+
+                if (!this.IsLoaded || version != _loadVersion)
+                {
+                    return;
+                }
+
+                _viewModel.LoadFans(provider.AvailableFanIds);
+
+                _viewModel.IsProbing = false;
             }
-            
-            _viewModel.LoadFans(provider.AvailableFanIds);
-            
-            _viewModel.IsProbing = false;
+            catch (Exception ex)
+            {
+                Logger.Error("Loading CustomFanCurvePage failed", ex);
+                if (version == _loadVersion && _viewModel != null)
+                {
+                    _viewModel.IsProbing = false;
+                }
+            }
         }
 
         private void OnUnloaded(object sender, RoutedEventArgs e)
         {
-            if (Runtime.Provider is CustomFanCurveProvider provider)
+            ++_loadVersion;
+            if (_uiOpened && Runtime.Provider is CustomFanCurveProvider provider)
             {
                 provider.ControlService?.OnUIClosed();
+                _uiOpened = false;
             }
             _viewModel?.Detach();
+            _viewModel = null;
+            DataContext = null;
         }
 
         private void Settings_Click(object sender, RoutedEventArgs e)

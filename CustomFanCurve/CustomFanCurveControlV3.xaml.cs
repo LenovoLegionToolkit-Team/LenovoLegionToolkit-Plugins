@@ -49,6 +49,8 @@ public partial class CustomFanCurveControlV3 : UserControl
         else
         {
             _viewModel = null;
+            _canvas.Children.Clear();
+            _safetyLegend.Visibility = Visibility.Collapsed;
         }
     }
 

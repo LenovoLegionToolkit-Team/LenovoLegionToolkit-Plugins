@@ -47,6 +47,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             {
                 _selectedFanViewModel = value;
                 OnPropertyChanged();
+                OnPropertyChanged(nameof(IsSettingsEnabled));
                 if (value != null)
                 {
                     _lastSelectedFanId = value.FanId;
@@ -87,7 +88,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         public bool IsUiEnabled => !_isProbing;
 
         public bool IsSmartAutoEnabled => _configManager?.Settings.IsSmartAutoEnabled ?? false;
-        public bool IsSettingsEnabled => IsCustomFanEnabled && !IsSmartAutoEnabled;
+        public bool IsSettingsEnabled => IsCustomFanEnabled && !IsSmartAutoEnabled && SelectedFanViewModel != null;
 
         public bool IsFullSpeed
         {
@@ -189,11 +190,26 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 }
                 SelectedFanViewModel = selected;
             }
+            else
+            {
+                SelectedFanViewModel = null;
+            }
         }
+
+        private volatile bool _detached;
 
         private void OnControlStateChanged()
         {
-            Application.Current?.Dispatcher.InvokeAsync(() => OnPropertyChanged(nameof(IsPowerModeWarningVisible)));
+            if (_detached)
+                return;
+
+            Application.Current?.Dispatcher.InvokeAsync(() =>
+            {
+                if (!_detached)
+                {
+                    OnPropertyChanged(nameof(IsPowerModeWarningVisible));
+                }
+            });
         }
 
         private void OnSettingsChanged()
@@ -220,6 +236,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
         public void Detach()
         {
+            _detached = true;
             MessagingCenter.Unsubscribe<SmartAutoTelemetryMessage>(this);
             if (_configManager != null) _configManager.SettingsChanged -= OnSettingsChanged;
             if (_controlService != null) _controlService.StateChanged -= OnControlStateChanged;

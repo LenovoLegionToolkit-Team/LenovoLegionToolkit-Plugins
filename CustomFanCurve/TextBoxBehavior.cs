@@ -33,7 +33,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
         private static void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
         {
-            e.Handled = !Regex.IsMatch(e.Text, "^[0-9.]+$");
+            e.Handled = !Regex.IsMatch(e.Text, "^[0-9.,]+$");
         }
 
         private static void OnPasting(object sender, DataObjectPastingEventArgs e)
@@ -41,7 +41,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             if (e.DataObject.GetDataPresent(DataFormats.Text))
             {
                 var text = (string)e.DataObject.GetData(DataFormats.Text);
-                if (Regex.IsMatch(text, "^[0-9.]+$")) return;
+                if (Regex.IsMatch(text, "^[0-9.,]+$")) return;
             }
             e.CancelCommand();
         }
